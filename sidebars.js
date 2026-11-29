@@ -56,6 +56,7 @@ module.exports = {
         'bee/install/docker',
         'bee/install/package-manager-install',
         'bee/install/build-from-source',
+        { type: 'ref', id: 'develop/get-started/ai-agent-skills' },
       ],
       collapsed: false
     },
