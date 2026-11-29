@@ -1,6 +1,6 @@
 ---
 title: bee-factory
-id: bee-dev-mode
+id: local-development
 description: Documentation for bee-factory, the recommended local Swarm development stack for testing and prototyping Bee applications.
 ---
 

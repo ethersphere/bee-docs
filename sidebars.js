@@ -78,6 +78,7 @@ module.exports = {
       items: [
         'bee/operate/introduction',
         'bee/operate/bee-api',
+        'bee/operate/run-a-gateway',
         'bee/operate/staking',
         'bee/operate/cashing-out',
         'bee/operate/monitoring',
@@ -120,49 +121,88 @@ module.exports = {
     },
   ],
   develop: [
+    'develop/introduction',
     {
       type: 'category',
-      label: 'Develop',
+      label: 'Get started',
       items: [
-        'develop/introduction',
-        'develop/upload-and-download',
-        'develop/host-your-website',
-        'develop/files',
-        'develop/routing',
-        'develop/gateway-proxy',
-        'develop/dynamic-content',
-        'develop/multi-author-blog',
-        'develop/act',
-        'develop/resources',
+        'develop/get-started/ai-agent-skills',
+        'develop/get-started/local-development',
+        'develop/get-started/starting-a-test-network',
       ],
       collapsed: false
     },
-
+    {
+      type: 'category',
+      label: 'Store data',
+      items: [
+        'develop/store-data/upload-and-download',
+        'develop/store-data/files',
+        'develop/store-data/buy-a-stamp-batch',
+        'develop/store-data/store-with-encryption',
+        'develop/store-data/act',
+        'develop/store-data/pinning',
+        'develop/store-data/erasure-coding',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Host websites',
+      items: [
+        'develop/websites/host-your-website',
+        'develop/websites/routing',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Updatable content',
+      items: [
+        'develop/feeds/dynamic-content',
+        'develop/feeds/multi-author-blog',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Messaging',
+      items: [
+        'develop/messaging/pss',
+        'develop/messaging/gsoc',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'How it works',
+      items: [
+        'develop/how-it-works/chunk-types',
+        'develop/how-it-works/manifests',
+        'develop/how-it-works/feeds',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Reference',
+      items: [
+        'develop/reference/swarm-cli',
+        'develop/reference/cheatsheets',
+        'develop/reference/resources',
+      ],
+      collapsed: false
+    },
     {
       type: 'category',
       label: 'Tools and Features',
       items: [
         'develop/tools-and-features/introduction',
-        'develop/tools-and-features/ai-agent-skills',
-        'develop/tools-and-features/cheatsheets',
-        'develop/tools-and-features/buy-a-stamp-batch',
         'develop/tools-and-features/bee-js',
-        'develop/reference/swarm-cli',
         'develop/tools-and-features/gateway-proxy',
-        'develop/tools-and-features/chunk-types',
-        'develop/tools-and-features/feeds',
-        'develop/tools-and-features/manifests',
-        'develop/tools-and-features/pss',
-        'develop/tools-and-features/gsoc',
-        'develop/tools-and-features/pinning',
-        'develop/tools-and-features/erasure-coding',
-        'develop/tools-and-features/store-with-encryption',
-        'develop/tools-and-features/bee-dev-mode',
-        'develop/tools-and-features/starting-a-test-network',
       ],
       collapsed: false
     },
-
   ],
   References: [
     'references/smart-contracts',

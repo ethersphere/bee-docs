@@ -1,6 +1,6 @@
 ---
 title: Run a Gateway
-id: gateway-proxy
+id: run-a-gateway
 description: Run a Bee node as a public HTTP gateway so anyone can access Swarm-hosted content from an ordinary web browser.
 ---
 
@@ -153,7 +153,7 @@ Expected output:
 }
 ```
 
-If the JSON is returned, your gateway is correctly fetching and serving content from Swarm. To serve your own content, upload a file or website through your Bee node (see the [Upload and Download](/docs/develop/upload-and-download) and [Host a Webpage](/docs/develop/host-your-website) guides) and use the resulting reference in place of the one above.
+If the JSON is returned, your gateway is correctly fetching and serving content from Swarm. To serve your own content, upload a file or website through your Bee node (see the [Upload and Download](/docs/develop/store-data/upload-and-download) and [Host a Webpage](/docs/develop/websites/host-your-website) guides) and use the resulting reference in place of the one above.
 
 ### 7. Optional: restrict uploads using authentication
 
@@ -300,7 +300,3 @@ You can also verify that HTTP is redirected to HTTPS:
 ```bash
 curl -I http://your-domain.example/health
 ```
-
----
-
-**Next:** [Dynamic Content](/docs/develop/dynamic-content) — return to app development and learn how feeds add a mutable pointer layer on top of Swarm's immutable storage.

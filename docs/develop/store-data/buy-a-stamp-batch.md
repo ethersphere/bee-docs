@@ -13,14 +13,14 @@ import { globalVariables } from '/src/config/globalVariables'
 
 
 
-A postage batch is required to upload data to Swarm. Postage stamp batches represent _right to write_ data on Swarm's [DISC (Distributed Immutable Store of Chunks)](./../../concepts/DISC/DISC.mdx). The parameters which control the duration and quantity of data that can be stored by a postage batch are `depth` and `amount`, with `depth` determining data volume that can be uploaded by the batch and `amount` determining storage duration of data uploaded with the batch. 
+A postage batch is required to upload data to Swarm. Postage stamp batches represent _right to write_ data on Swarm's [DISC (Distributed Immutable Store of Chunks)](../../concepts/DISC/DISC.mdx). The parameters which control the duration and quantity of data that can be stored by a postage batch are `depth` and `amount`, with `depth` determining data volume that can be uploaded by the batch and `amount` determining storage duration of data uploaded with the batch. 
 
 :::info
-      The storage volume and duration are both non-deterministic. Volume is non-deterministic due to the details of how [postage stamp batch utilization](./../../concepts/incentives/postage-stamps.md#batch-utilisation) works. While duration is non-deterministic due to price changes made by the [price oracle contract](../../bee/how-it-works/price-oracle.md).
+      The storage volume and duration are both non-deterministic. Volume is non-deterministic due to the details of how [postage stamp batch utilization](../../concepts/incentives/postage-stamps.md#batch-utilisation) works. While duration is non-deterministic due to price changes made by the [price oracle contract](../../bee/how-it-works/price-oracle.md).
 
       **Storage volume and `depth`:**
 
-      When purchasing stamp batches for larger volumes of data (by increasing the `depth` value), the amount of data which can be stored becomes increasingly more predictable. For example, at `depth` 22 a batch can store between 2.28 GB (encrypted, paranoid erasure coding) and 17.18 GB (theoretical max), while at `depth` 28, a batch can store between 292.67 GB and 1.1 TB of data, and at higher depths the difference between the minimum and maximum storage volumes approach the same value. The effective volume also depends on the encryption and erasure coding settings used. See the [effective utilisation tables](./../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) for the full details.
+      When purchasing stamp batches for larger volumes of data (by increasing the `depth` value), the amount of data which can be stored becomes increasingly more predictable. For example, at `depth` 22 a batch can store between 2.28 GB (encrypted, paranoid erasure coding) and 17.18 GB (theoretical max), while at `depth` 28, a batch can store between 292.67 GB and 1.1 TB of data, and at higher depths the difference between the minimum and maximum storage volumes approach the same value. The effective volume also depends on the encryption and erasure coding settings used. See the [effective utilisation tables](../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) for the full details.
 
       **Storage duration and `amount`:** 
 
@@ -50,7 +50,7 @@ A postage batch is required to upload data to Swarm. Postage stamp batches repre
       :::
 
 
-For a deeper understanding of how `depth` and `amount` parameters determine the data volume and storage duration of a postage batch, see the [postage stamp page](./../../concepts/incentives/postage-stamps.md).
+For a deeper understanding of how `depth` and `amount` parameters determine the data volume and storage duration of a postage batch, see the [postage stamp page](../../concepts/incentives/postage-stamps.md).
 
 ## Fund your node's wallet.
 
@@ -130,12 +130,12 @@ When purchasing a batch of stamps there are several parameters and options which
 ### Choosing *depth*
 
 :::caution
-The minimum value for `depth` is 17, however a higher depth value is recommended for most use cases due to the [mechanics of stamp batch utilisation](./../../concepts/incentives/postage-stamps.md#batch-utilisation). See [the depths utilisation table](./../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) to help decide which depth is best for your use case.
+The minimum value for `depth` is 17, however a higher depth value is recommended for most use cases due to the [mechanics of stamp batch utilisation](../../concepts/incentives/postage-stamps.md#batch-utilisation). See [the depths utilisation table](../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) to help decide which depth is best for your use case.
 :::
 
 One notable aspect of batch utilisation is that the entire batch is considered fully utilised as soon as any one of its buckets are filled. This means that the actual amount of chunks storable by a batch is less than the nominal maximum amount. 
 
-See the [postage stamp page](./../../concepts/incentives/postage-stamps.md) for a more complete explanation of how batch utilisation works and a [table](./../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) with the specific amounts of data which can be safely uploaded for each `depth` value. 
+See the [postage stamp page](../../concepts/incentives/postage-stamps.md) for a more complete explanation of how batch utilisation works and a [table](../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) with the specific amounts of data which can be safely uploaded for each `depth` value. 
 
 ### Choosing *amount*
 
@@ -143,18 +143,18 @@ See the [postage stamp page](./../../concepts/incentives/postage-stamps.md) for 
 The minimum `amount` value for purchasing stamps is required to be at least enough to pay for 24 hours of storage. To find this value multiply the lastPrice value from the postage stamp contract times 17280 (the number of blocks in 24 hours). You can also use the [calculator](#calculators) below. This requirement is in place in order to prevent spamming the network.
 :::
 
-The `amount` parameter determines how much xBZZ is assigned per chunk for a postage stamp batch. You can use the calculators below to find the appropriate `amount` value for your target duration of storage and can also preview the price. For more information see the [postage stamp](./../../concepts/incentives/postage-stamps.md#batch-depth-and-batch-amount) page where a more complete description is included.
+The `amount` parameter determines how much xBZZ is assigned per chunk for a postage stamp batch. You can use the calculators below to find the appropriate `amount` value for your target duration of storage and can also preview the price. For more information see the [postage stamp](../../concepts/incentives/postage-stamps.md#batch-depth-and-batch-amount) page where a more complete description is included.
 
 ### Mutable or Immutable?
 
-Depending on the use case, uploaders may desire to use mutable or immutable batches. The fundamental difference between immutable and mutable batches is that immutable batches become unusable once their capacity is filled, while for mutable batches, once their capacity is filled, they may continue to be used, however older chunks of data will be overwritten with the newer once over capacity. The default batch type is immutable. In order to set the batch type to mutable, the `immutable` header should be set to `false`. See [this section on postage stamp batch utilisation](./../../concepts/incentives/postage-stamps.md#which-type-of-batch-to-use) to learn more about mutable vs immutable batches, and about which type may be right for your use case.
+Depending on the use case, uploaders may desire to use mutable or immutable batches. The fundamental difference between immutable and mutable batches is that immutable batches become unusable once their capacity is filled, while for mutable batches, once their capacity is filled, they may continue to be used, however older chunks of data will be overwritten with the newer once over capacity. The default batch type is immutable. In order to set the batch type to mutable, the `immutable` header should be set to `false`. See [this section on postage stamp batch utilisation](../../concepts/incentives/postage-stamps.md#which-type-of-batch-to-use) to learn more about mutable vs immutable batches, and about which type may be right for your use case.
 
 ## Calculators
 
 The following postage batch calculators allow you to conveniently find the depth and amount values for a given storage duration and storage volume, or to find the storage duration and storage volume for a given depth and amount. The results will display the cost in xBZZ for the postage batch. The current pricing information is sourced from the Swarmscan API and will vary over time. 
 
 :::info
-The 'effective volume' is the volume of data that can be safely stored for each batch depth, with a failure rate of less than 0.1%. The 'theoretical max volume' is significantly higher than the effective volume at lower depths, and the two values trend towards the same value at higher depths. Effective volumes are available for all depths from 17 to 41, and depend on the encryption and erasure coding settings selected. For example, at depth 17, the effective volume ranges from 13.17 kB (encrypted, paranoid) to 44.70 kB (unencrypted, no erasure coding). [Learn more here](./../../concepts/incentives/postage-stamps.md#effective-utilisation-tables). 
+The 'effective volume' is the volume of data that can be safely stored for each batch depth, with a failure rate of less than 0.1%. The 'theoretical max volume' is significantly higher than the effective volume at lower depths, and the two values trend towards the same value at higher depths. Effective volumes are available for all depths from 17 to 41, and depend on the encryption and erasure coding settings selected. For example, at depth 17, the effective volume ranges from 13.17 kB (encrypted, paranoid) to 44.70 kB (unencrypted, no erasure coding). [Learn more here](../../concepts/incentives/postage-stamps.md#effective-utilisation-tables). 
 :::
 
 ### Depth & Amount to Time & Volume Calculator
@@ -163,7 +163,7 @@ The 'effective volume' is the volume of data that can be safely stored for each 
 
 ### Time & Volume to Depth & Amount Calculator
 
-The recommended depth in this calculator's results is the lowest depth value whose [effective volume](./../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) is greater than the entered volume. 
+The recommended depth in this calculator's results is the lowest depth value whose [effective volume](../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) is greater than the entered volume. 
 
 <AmountAndDepthCalc />
 
@@ -237,7 +237,7 @@ It is not possible to reupload unencrypted content which was stamped using an ex
 At present, TTL is a primitive calculation based on the current storage price and the assumption that storage price will remain static in the future. As more data is uploaded into Swarm, the price of storage will begin to increase. For data that it is important to keep alive, make sure your batches have plenty of time to live!
 :::
 
-In order to make sure your *batch* has sufficient *remaining balance* to be stored and served by nodes in its [*area of responsibility*](./../../references/glossary.md#2-area-of-responsibility-related-depths), you must regularly check on its _time to live_ and act accordingly. The *time to live* is the number of seconds before the chunks will be considered for garbage collection by nodes in the network.
+In order to make sure your *batch* has sufficient *remaining balance* to be stored and served by nodes in its [*area of responsibility*](../../references/glossary.md#2-area-of-responsibility-related-depths), you must regularly check on its _time to live_ and act accordingly. The *time to live* is the number of seconds before the chunks will be considered for garbage collection by nodes in the network.
 
 The remaining *time to live* in seconds is shown in the API in the returned json object as the value for `batchTTL`, and with Swarm CLI you will see the formatted TTL as the `TTL` value.
 

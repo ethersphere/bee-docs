@@ -441,8 +441,8 @@ curl -s localhost:1633/peers | jq ".peers | length"
 Perfect! We are accumulating peers, this means you are connected to
 the network, and ready to start [using
 Bee](/docs/develop/introduction) to [upload and
-download](/docs/develop/upload-and-download) content or host
-and browse [websites](../../develop/host-your-website.md) hosted
+download](/docs/develop/store-data/upload-and-download) content or host
+and browse [websites](../../develop/websites/host-your-website.md) hosted
 on the Swarm network.
 
 Welcome to the swarm! 🐝 🐝 🐝 🐝 🐝

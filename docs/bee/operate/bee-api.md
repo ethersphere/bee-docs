@@ -20,7 +20,7 @@ Detailed information about Bee API endpoints can be found in the [API reference 
 
 ## Interacting With the API
 
-You can interact with the Bee API using standard HTTP requests, allowing you to programmatically access all of your Bee node's various functions such as [purchasing stamp batches](../../develop/tools-and-features/buy-a-stamp-batch.md), [uploading and downloading](../../develop/upload-and-download.md), [staking](./staking.md), and more.
+You can interact with the Bee API using standard HTTP requests, allowing you to programmatically access all of your Bee node's various functions such as [purchasing stamp batches](../../develop/store-data/buy-a-stamp-batch.md), [uploading and downloading](../../develop/store-data/upload-and-download.md), [staking](./staking.md), and more.
 
 ### Alternatives for Working with the API
 

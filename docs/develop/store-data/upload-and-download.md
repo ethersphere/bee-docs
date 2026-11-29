@@ -297,7 +297,7 @@ The Bee API exposes three HTTP endpoints:
 
 ### Upload with **/bzz**
 
-While `bee-js` allows postage stamp batches to be purchased by specifying storage duration and data size, the raw Bee API requires `amount` and `depth` parameters directly. The relationship between these parameters and the storage size and duration of the batch is complex, so `bee-js` is strongly encouraged for newcomers. [Learn more](./tools-and-features/buy-a-stamp-batch.md).
+While `bee-js` allows postage stamp batches to be purchased by specifying storage duration and data size, the raw Bee API requires `amount` and `depth` parameters directly. The relationship between these parameters and the storage size and duration of the batch is complex, so `bee-js` is strongly encouraged for newcomers. [Learn more](./buy-a-stamp-batch.md).
 
 1. Buy a postage batch:
 
@@ -331,4 +331,4 @@ curl http://localhost:1633/bzz/<REFERENCE> -o output.txt
 
 ---
 
-**Next:** [Host a Webpage](/docs/develop/host-your-website) — upload a static website and serve it through `/bzz/<reference>/`.
+**Next:** [Host a Webpage](/docs/develop/websites/host-your-website) — upload a static website and serve it through `/bzz/<reference>/`.

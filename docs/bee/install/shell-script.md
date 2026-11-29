@@ -430,7 +430,7 @@ version: 2.2.0-06a0aca7 - planned to be supported until 11 December 2024, please
 
 Here we can see that after our node has been funded, it was able to issue the transactions for deploying the chequebook contract, which is a prerequisite for running a staking node.
 
-Next your node will begin to sync [postage stamp data](../../develop/tools-and-features/buy-a-stamp-batch.md), which can take ~5 to 10 minutes. You will see this log message while your node is syncing postage stamp data:
+Next your node will begin to sync [postage stamp data](../../develop/store-data/buy-a-stamp-batch.md), which can take ~5 to 10 minutes. You will see this log message while your node is syncing postage stamp data:
 
 ```bash
 "time"="2024-09-24 22:21:19.664897" "level"="info" "logger"="node" "msg"="waiting to sync postage contract data, this may take a while... more info available in Debug loglevel"
