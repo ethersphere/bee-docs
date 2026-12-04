@@ -20,6 +20,14 @@ An [awesome list](/docs/references/awesome-list) on anything awesome related to 
 
 To see the most up to date list or submit an addition to it, make sure to check the [awesome-swarm repo](https://github.com/ethersphere/awesome-swarm).
 
+## Swarm Foundation
+
+The [Swarm Foundation](https://www.ethswarm.org/foundation) is dedicated to advancing open-source technology for decentralized data storage and exchange. It fosters a sustainable, independent ecosystem by supporting the development of free and open-source software (FLOSS) and empowering a community built around crypto-economic incentives for processing, distributing, and storing data.
+
+Its mission is to champion digital freedom by promoting the Swarm network as the foundational layer of the fair data economy, while nurturing the community that sustains it.
+
+To achieve this, Swarm Foundation provides financial grants and other forms of support, evaluated on a case-by-case basis.
+
 ## Grants and Bounties
 
 Swarm grants support many interesting projects that are already building their products on top of Swarm. Swarm bounties extend the ecosystem with tooling and infrastructure. 
