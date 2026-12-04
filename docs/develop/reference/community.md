@@ -29,7 +29,7 @@ Learn more about grants for building on Swarm at the [EthSwarm homepage](https:/
 
 ## Awesome Swarm
 
-[Awesome Swarm](/docs/references/awesome-list) is a curated list of free and open-source projects, tools and resources from the Swarm ecosystem.
+[Awesome Swarm](/docs/develop/reference/awesome-list) is a curated list of free and open-source projects, tools and resources from the Swarm ecosystem.
 It also links to the GitHub repository, where you can add your project.
 
 ## Official Links

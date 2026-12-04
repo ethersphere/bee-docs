@@ -153,12 +153,10 @@ export default {
         excludeImports: true,
         removeDuplicateHeadings: true,
         includeOrder: [
-          'docs/concepts/**',
           ...BEE_GROUPS,
           ...DEVELOP_GROUPS,
           'docs/develop/**',
           'docs/desktop/**',
-          'docs/references/**',
         ],
         customLLMFiles: [
           {
@@ -238,21 +236,6 @@ export default {
       title: '',
       logo: { alt: 'Swarm', src: 'img/swarm-logo-on-light.svg', srcDark: 'img/swarm-logo-on-dark.svg' },
       items: [
-        { 
-          type: 'dropdown',
-          activeBasePath: 'concepts',
-          label: 'Concepts',
-          position: 'left',
-          className: 'inter',
-          items: [
-            { to: '/docs/concepts/introduction', label: 'Introduction' },
-            { to: '/docs/concepts/what-is-swarm', label: 'What is Swarm?' },
-            { to: '/docs/concepts/DISC/', label: 'DISC Storage' },
-            { to: '/docs/bee/how-it-works/incentives', label: 'Incentives' },
-            { to: '/docs/concepts/pss', label: 'PSS' },
-            { to: '/docs/concepts/access-control', label: 'Access Control' },
-          ]
-        },
         {
           type: 'dropdown',
           activeBasePath: 'bee',
@@ -291,21 +274,6 @@ export default {
             { to: '/docs/desktop/backup-restore', label: 'Backup and Restore' },
             { to: '/docs/desktop/publish-a-website', label: 'Publish a Static Website' },
             { to: '/docs/desktop/start-a-blog', label: 'Start a Blog' }
-          ]
-        },
-        { 
-          type: 'dropdown',
-          activeBasePath: 'references',
-          label: 'References',
-          position: 'left',
-          items: [
-            { to: '/docs/references/smart-contracts', label: 'Smart Contracts' },
-            { to: '/docs/references/tokens', label: 'Tokens' },
-            { to: '/docs/references/community', label: 'Community' },
-            { to: '/docs/references/glossary', label: 'Glossary' },
-            { to: '/docs/references/fair-data-society', label: 'Fair Data Society' },
-            { to: '/docs/references/awesome-list', label: 'Awesome Swarm' },
-            { to: '/docs/references/faq', label: 'FAQ' },
           ]
         },
         { to: '/api/', activeBasePath: '/api/', label: 'API Specification', position: 'left' },
