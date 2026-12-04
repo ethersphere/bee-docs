@@ -6,7 +6,12 @@ description: Details Swarm's four-layer architecture including underlay overlay 
 
 import bos_fig_1_1 from '/static/img/bos_fig_1_1.jpg';
 
-Swarm is a peer-to-peer network of nodes which work together to provide decentralised storage and communication infrastructure.
+Swarm is a decentralized server — a network for hosting data and apps, publishing, and communicating without a single provider in control.
+It is a peer-to-peer network of Bee nodes: content is distributed across independent nodes, so its availability does not depend on a single provider.
+Its incentive system runs on smart contracts on Gnosis Chain, where xBZZ pays for storage and rewards node operators.
+
+Bee is a Swarm client written in Go.
+To run a Bee node yourself, start with [Getting started](../../bee/get-started/getting-started.md).
 
 The complete vision of Swarm is described in detail in [The Book of Swarm](https://papers.ethswarm.org/p/book-of-swarm/) written by Swarm founder Viktor Tron, with further high level details described in the [whitepaper](https://papers.ethswarm.org/p/whitepaper/). More in depth low level implementation details can be found in the [Swarm Specification paper](https://papers.ethswarm.org/p/swarm-protocol-spec/). The latest research and technical papers from Swarm can be found on the ["Papers" section](https://papers.ethswarm.org/) of the Ethswarm homepage.
 
@@ -39,9 +44,9 @@ As the [libp2p](https://libp2p.io/) library meets all these requirements it has 
 
 ### 2. Overlay Network
 
-The second part of Swarm is an overlay network with protocols powering the [Distributed Immutable Store of Chunks (DISC)](./DISC/DISC.mdx). This layer is responsible for storing and retrieving data in a decentralised and secure manner.
+The second part of Swarm is an overlay network with protocols powering the [Distributed Immutable Store of Chunks (DISC)](./disc.mdx). This layer is responsible for storing and retrieving data in a decentralised and secure manner.
 
-Swarm's overlay network is built on top of the underlay transport layer and uses [Kademlia](../bee/how-it-works/kademlia.mdx) overlay routing to enable efficient and scalable communication between nodes. Kademlia is a distributed hash table (DHT) algorithm that allows nodes to locate each other in the network based on their unique identifier or hash.
+Swarm's overlay network is built on top of the underlay transport layer and uses [Kademlia](../../bee/how-it-works/kademlia.mdx) overlay routing to enable efficient and scalable communication between nodes. Kademlia is a distributed hash table (DHT) algorithm that allows nodes to locate each other in the network based on their unique identifier or hash.
 
 Swarm's DISC is an implementation of a Kademlia DHT optimized for storage. While the use of DHTs in distributed data storage protocols is common, for many implementations DHTs are used only for indexing file references. Swarm's DISC distinguishes itself from other implementations by instead breaking files into chunks and storing the chunks themselves directly within the DHT.
 
@@ -49,14 +54,14 @@ Each chunk has a fixed size of 4kb and is distributed across the network using t
 
 Swarm's distributed immutable storage provides several benefits, including data redundancy, tamper-proofing, and fault tolerance. Because data is stored across multiple nodes in the network, it can be retrieved even if some nodes fail or go offline. 
 
-Built on top of the overlay network is also an [incentives layer](../bee/how-it-works/incentives.mdx) which guarantees that node operators which share their resources with the network are fairly rewarded for their services.
+Built on top of the overlay network is also an [incentives layer](../../bee/how-it-works/incentives.mdx) which guarantees that node operators which share their resources with the network are fairly rewarded for their services.
 
 ### 3. Data Access Layer
 
 The third part of Swarm is a component that provides high-level data access and defines APIs for base-layer features. This layer is responsible for providing an easy-to-use interface for developers to interact with Swarm's underlying storage and communication infrastructure.
 
-Swarm's high-level data access component provides [APIs that allow developers to perform various operations](/api/) on the network, including [uploading and downloading data](../develop/store-data/upload-and-download.md) and searching for content. These APIs are designed to be simple and intuitive, making it easy for developers to build decentralised applications on top of Swarm.
+Swarm's high-level data access component provides [APIs that allow developers to perform various operations](/api/) on the network, including [uploading and downloading data](../store-data/upload-and-download.md) and searching for content. These APIs are designed to be simple and intuitive, making it easy for developers to build decentralised applications on top of Swarm.
 
 ### 4. Application Layer 
 
-The fourth part of Swarm is an application layer that defines standards and outlines best practices for more elaborate use cases. This layer is responsible for providing guidance to developers on [how to build complex applications](./../develop/introduction.md) on top of Swarm's underlying infrastructure.
+The fourth part of Swarm is an application layer that defines standards and outlines best practices for more elaborate use cases. This layer is responsible for providing guidance to developers on [how to build complex applications](../introduction.md) on top of Swarm's underlying infrastructure.

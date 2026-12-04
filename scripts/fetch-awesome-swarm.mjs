@@ -1,5 +1,5 @@
-// Fetch Awesome Swarm README and emit a doc under docs/references.
-// Result: docs/references/awesome-list.mdx (visible to Docs plugin + sidebars)
+// Fetch Awesome Swarm README and emit a doc under docs/develop/reference.
+// Result: docs/develop/reference/awesome-list.mdx (visible to Docs plugin + sidebars)
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
@@ -7,7 +7,7 @@ import { resolve, dirname } from 'node:path';
 const SOURCE_URL =
   'https://raw.githubusercontent.com/ethersphere/awesome-swarm/refs/heads/main/README.md';
 
-const OUT_PATH = resolve(process.cwd(), 'docs/references/awesome-list.mdx');
+const OUT_PATH = resolve(process.cwd(), 'docs/develop/reference/awesome-list.mdx');
 
 const REPO_HTTP_BASE = 'https://github.com/ethersphere/awesome-swarm/blob/main/';
 const RAW_HTTP_BASE  = 'https://raw.githubusercontent.com/ethersphere/awesome-swarm/main/';
@@ -69,7 +69,7 @@ async function main() {
 title: Awesome Swarm
 sidebar_label: Awesome Swarm
 description: Curated list of community resources tools and projects related to Swarm.
-# Do NOT set 'id' here; we want the doc id to be 'references/awesome-list' from the path
+# Do NOT set 'id' here; we want the doc id to be 'develop/reference/awesome-list' from the path
 ---
 
 *Contribute to the Awesome Swarm list on [GitHub](https://github.com/ethersphere/awesome-swarm).*

@@ -131,7 +131,7 @@ Only stake your xBZZ if you intend to participate as a full node, as withdrawals
 
 ### Minimum Deposit
 
-Starting with Bee v2.8.3, the [`GET /stake`](/api/#tag/Staking/paths/~1stake/get) endpoint also returns `minimumDeposit`, the smallest amount in [PLUR](../../references/glossary.md#plur) that your node can deposit as its next stake:
+Starting with Bee v2.8.3, the [`GET /stake`](/api/#tag/Staking/paths/~1stake/get) endpoint also returns `minimumDeposit`, the smallest amount in [PLUR](../../develop/reference/glossary.md#plur) that your node can deposit as its next stake:
 
 ```bash
 curl -s http://localhost:1633/stake | jq
@@ -197,7 +197,7 @@ curl -X GET http://localhost:1633/redistributionstate | jq
 * `"lastPlayedRound": <integer>` - Number of the last round where node's neighborhood was selected to participate in redistribution game.
 * `"lastFrozenRound": <integer>` The number the round when node was last frozen. 
 * `"block": <integer>` - Gnosis block of the current redistribution game.
-* `"reward": <string (BigInt)>` - Record of total reward received in [PLUR](../../references/glossary.md#plur).
+* `"reward": <string (BigInt)>` - Record of total reward received in [PLUR](../../develop/reference/glossary.md#plur).
 * `"fees": <string (BigInt)>` - Record of total spent in 1E-18 xDAI on all redistribution related transactions.
 * `"enabled": <bool>` - Whether the node will commit in new rounds of the redistribution game. See [Pause Redistribution Participation](#pause-redistribution-participation).
 * `"hasCommittedThisRound": <bool>` - Whether the node has committed in the current round.

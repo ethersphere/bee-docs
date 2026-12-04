@@ -66,7 +66,7 @@ Storer nodes are responsible for storing chunks with addresses whose leading bit
 > Chunk A address: `da49a42926015cd1e2bc552147c567b1ca13e8d4302c9e6026e79a24de328b65`   
 > Chunk B address: `da696a3dfb0f7f952872eb33e0e2a1435c61f111ff361e64203b5348cc06dc8a`   
 
-As the address of the chunk shown above shares the same ten leading binary bits as the nodes in our example neighborhood, it falls into that neighborhood's [area of responsibility](../../references/glossary.md#2-area-of-responsibility-related-depths), and all the nodes in that neighborhood are required to store that chunk:
+As the address of the chunk shown above shares the same ten leading binary bits as the nodes in our example neighborhood, it falls into that neighborhood's [area of responsibility](../../develop/reference/glossary.md#2-area-of-responsibility-related-depths), and all the nodes in that neighborhood are required to store that chunk:
 
 > da49 --> <u>1101101001</u>001001  
 > da69 --> <u>1101101001</u>101001 
