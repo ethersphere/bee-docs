@@ -34,7 +34,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
         </a>
       </li>
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/tools-and-features/ai-agent-skills">
+        <a class="hub-card__link" href="/docs/develop/get-started/ai-agent-skills">
           <h3 class="hub-card__title">Onboard with AI Skills</h3>
           <p class="hub-card__desc">
             Use the Swarm Quickstart Skills in Claude Code — type <code>/swarm</code> for guided, prerequisite-checking steps to set up a node and start building.
@@ -43,7 +43,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
         </a>
       </li>
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/tools-and-features/cheatsheets">
+        <a class="hub-card__link" href="/docs/develop/reference/cheatsheets">
           <h3 class="hub-card__title">Swarm Cheatsheet</h3>
           <p class="hub-card__desc">
             A dense, printable quick-reference for building on Swarm — what it is, its limits, and curated links to get started fast.
@@ -62,7 +62,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
   <div class="container">
     <ul class="hub-grid">
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/upload-and-download">
+        <a class="hub-card__link" href="/docs/develop/store-data/upload-and-download">
           <h3 class="hub-card__title">Upload and Download</h3>
           <p class="hub-card__desc">
             Learn how to upload and download a variety of data types from Swarm (with support for both browser and Node.js environments).
@@ -71,7 +71,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
         </a>
       </li>
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/host-your-website">
+        <a class="hub-card__link" href="/docs/develop/websites/host-your-website">
           <h3 class="hub-card__title">Host a Webpage</h3>
           <p class="hub-card__desc">
              Host a website on Swarm and link it to your ENS domain for easy access at through gateways and Bee nodes. 
@@ -80,7 +80,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
         </a>
       </li>
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/files">
+        <a class="hub-card__link" href="/docs/develop/store-data/files">
           <h3 class="hub-card__title">Manage Files</h3>
           <p class="hub-card__desc">
             Learn about how manifests enable a virtual "filesystem" on Swarm, and how to manipulate the manifest to re-write virtual paths to add, remove, or move content. 
@@ -89,7 +89,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
         </a>
       </li>
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/routing">
+        <a class="hub-card__link" href="/docs/develop/websites/routing">
           <h3 class="hub-card__title">Website Routing</h3>
           <p class="hub-card__desc">
             Learn about routing on Swarm and the various options at your disposal for approaching website routing.
@@ -98,7 +98,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
         </a>
       </li>
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/gateway-proxy">
+        <a class="hub-card__link" href="/docs/bee/operate/run-a-gateway">
           <h3 class="hub-card__title">Run a Gateway</h3>
           <p class="hub-card__desc">
             Run your own Swarm HTTP gateway to serve content from the network and make it accessible to browsers and other HTTP clients.
@@ -107,7 +107,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
         </a>
       </li>
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/dynamic-content">
+        <a class="hub-card__link" href="/docs/develop/feeds/dynamic-content">
           <h3 class="hub-card__title">Dynamic Content</h3>
           <p class="hub-card__desc">
             Learn how to use feeds to create updatable content on Swarm — with a complete example project that builds a dynamic note board.
@@ -116,7 +116,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
         </a>
       </li>
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/multi-author-blog">
+        <a class="hub-card__link" href="/docs/develop/feeds/multi-author-blog">
           <h3 class="hub-card__title">Multi-Author Blog</h3>
           <p class="hub-card__desc">
             Build a decentralized multi-author blog where each author controls their own feed and an admin index feed links them all together.
@@ -126,7 +126,7 @@ This is the go-to starting point for web3 developers who want to build with Swar
       </li>
       <!--  
       <li class="hub-card">
-        <a class="hub-card__link" href="/docs/develop/act">
+        <a class="hub-card__link" href="/docs/develop/store-data/act">
           <h3 class="hub-card__title">Add Access Control</h3>
           <p class="hub-card__desc">
             Control who is able to view your uploaded content, such as a list of paid newsletter or blog subscribers.

@@ -3,6 +3,26 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import redirects from './redirects.mjs';
 
+// Task-group folders in sidebar order. The llms files list each section's pages group by group in this order.
+const BEE_GROUPS = [
+  'docs/bee/get-started/**',
+  'docs/bee/install/**',
+  'docs/bee/configure/**',
+  'docs/bee/operate/**',
+  'docs/bee/how-it-works/**',
+  'docs/bee/reference/**',
+  'docs/bee/contribute/**',
+];
+const DEVELOP_GROUPS = [
+  'docs/develop/get-started/**',
+  'docs/develop/store-data/**',
+  'docs/develop/websites/**',
+  'docs/develop/feeds/**',
+  'docs/develop/messaging/**',
+  'docs/develop/how-it-works/**',
+  'docs/develop/reference/**',
+];
+
 // Code block colours. The ethswarm.org design system has no syntax palette, so these are built
 // from its tokens (see src/css/custom.css): greens and greys, no orange (orange marks actions).
 const prismDark = {
@@ -134,13 +154,8 @@ export default {
         removeDuplicateHeadings: true,
         includeOrder: [
           'docs/concepts/**',
-          'docs/bee/get-started/**',
-          'docs/bee/install/**',
-          'docs/bee/configure/**',
-          'docs/bee/operate/**',
-          'docs/bee/how-it-works/**',
-          'docs/bee/reference/**',
-          'docs/bee/contribute/**',
+          ...BEE_GROUPS,
+          ...DEVELOP_GROUPS,
           'docs/develop/**',
           'docs/desktop/**',
           'docs/references/**',
@@ -149,27 +164,10 @@ export default {
           {
             filename: 'llms-api.txt',
             includePatterns: [
-              'docs/develop/upload-and-download.md',
-              'docs/develop/files.md',
-              'docs/develop/tools-and-features/buy-a-stamp-batch.md',
-              'docs/develop/tools-and-features/feeds.md',
-              'docs/develop/tools-and-features/pss.md',
-              'docs/develop/tools-and-features/gsoc.md',
-              'docs/develop/tools-and-features/chunk-types.md',
-              'docs/develop/tools-and-features/manifests.md',
-              'docs/develop/tools-and-features/pinning.md',
-              'docs/develop/tools-and-features/store-with-encryption.md',
-              'docs/develop/tools-and-features/erasure-coding.md',
-              'docs/develop/tools-and-features/bee-js.md',
-              'docs/develop/tools-and-features/gateway-proxy.md',
-              'docs/develop/access-control.md',
-              'docs/develop/dynamic-content.md',
-              'docs/bee/configure/ultra-light-nodes.md',
-              'docs/develop/host-your-website.md',
-              'docs/develop/routing.md',
-              'docs/develop/multi-author-blog.md',
-              'docs/develop/resources-md.md',
+              'docs/develop/**',
             ],
+            orderPatterns: DEVELOP_GROUPS,
+            includeUnmatchedLast: true,
             fullContent: true,
             title: 'Swarm API & Development',
             description: 'API usage, uploads, downloads, stamps, feeds, chunks, and integration patterns — for agents building on Swarm.',
@@ -180,6 +178,8 @@ export default {
             includePatterns: [
               'docs/bee/**',
             ],
+            orderPatterns: BEE_GROUPS,
+            includeUnmatchedLast: true,
             fullContent: true,
             title: 'Swarm Node Operations',
             description: 'Installation, configuration, monitoring, staking, backups, and troubleshooting — for DevOps and sysadmin agents.',

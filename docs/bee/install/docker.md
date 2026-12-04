@@ -203,7 +203,7 @@ inability to use, or your interaction with other nodes or the software.
 "time"="2024-09-24 22:21:19.664897" "level"="info" "logger"="node" "msg"="waiting to sync postage contract data, this may take a while... more info available in Debug loglevel"
 ```
 
-Your node will take some time to finish [syncing postage contract data](https://docs.ethswarm.org/docs/develop/tools-and-features/buy-a-stamp-batch/) as indicated by the final line:
+Your node will take some time to finish [syncing postage contract data](https://docs.ethswarm.org/docs/develop/store-data/buy-a-stamp-batch/) as indicated by the final line:
 
 ```bash
 "msg"="waiting to sync postage contract data, this may take a while... more info available in Debug loglevel"

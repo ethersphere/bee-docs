@@ -23,13 +23,13 @@ Bee can operate in different modes, each tailored to specific use cases:
 
 | Feature                                                                 | Full Node | Light Node | Ultra-Light Node |
 | ----------------------------------------------------------------------- | --------- | ---------- | ---------------- |
-| Free tier [downloads](../../develop/upload-and-download.md)                                                     | ✅        | ✅         | ✅               |
-| [Uploading](../../develop/upload-and-download.md) (Can purchase [postage stamp batches](../../develop/tools-and-features/buy-a-stamp-batch.md))                          | ✅        | ✅         | ❌               |
+| Free tier [downloads](../../develop/store-data/upload-and-download.md)                                                     | ✅        | ✅         | ✅               |
+| [Uploading](../../develop/store-data/upload-and-download.md) (Can purchase [postage stamp batches](../../develop/store-data/buy-a-stamp-batch.md))                          | ✅        | ✅         | ❌               |
 | Can exceed free tier downloads                                          | ✅        | ✅         | ❌               |
 | Storage sharing                                                         | ✅        | ❌         | ❌               |
 | [Storage incentives](../operate/staking.md)               | ✅        | ❌         | ❌               |
 | [Bandwidth incentives](../how-it-works/bandwidth-incentives.md) | ✅        | ❌         | ❌               |
-| [PSS messaging](../../develop/tools-and-features/pss.md)                   | ✅        | ❌         | ❌               |
+| [PSS messaging](../../develop/messaging/pss.md)                   | ✅        | ❌         | ❌               |
 
 
 ## What is a full node? {#full-node}

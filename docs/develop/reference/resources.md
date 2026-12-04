@@ -22,29 +22,29 @@ description: A curated list of Swarm developer resources — docs, SDKs, example
 
 - [DISC](/docs/concepts/DISC/) — How data is stored and retrieved across the network
 - [Incentives & BZZ](/docs/bee/how-it-works/incentives) — Economic model and token mechanics
-- [Postage stamps](/docs/develop/tools-and-features/buy-a-stamp-batch) — Pay for storage with stamp batches
-- [Feeds](/docs/develop/tools-and-features/feeds) — Mutable content pointers for updatable data
-- [Manifests](/docs/develop/tools-and-features/manifests) — Directory and routing structure on Swarm
-- [Chunk types](/docs/develop/tools-and-features/chunk-types) — Content-addressed and single-owner chunks
+- [Postage stamps](/docs/develop/store-data/buy-a-stamp-batch) — Pay for storage with stamp batches
+- [Feeds](/docs/develop/how-it-works/feeds) — Mutable content pointers for updatable data
+- [Manifests](/docs/develop/how-it-works/manifests) — Directory and routing structure on Swarm
+- [Chunk types](/docs/develop/how-it-works/chunk-types) — Content-addressed and single-owner chunks
 - [Node types](/docs/bee/get-started/node-types) — Full, light, and ultra-light participation levels
 
 ### Developer Guides
 
-- [Upload and download files](/docs/develop/upload-and-download) — Basic file operations via the API
-- [Host a website on Swarm](/docs/develop/host-your-website) — Deploy static sites to decentralised storage
-- [Work with files and directories](/docs/develop/files) — Manifest operations for virtual paths
-- [Routing manifests for SPAs](/docs/develop/routing) — Single-page app routing on Swarm
-- [Dynamic content with feeds](/docs/develop/dynamic-content) — Build updatable content with feed primitives
-- [Multi-author blog](/docs/develop/multi-author-blog) — Combine per-author feeds with a shared index
-- [Access control (ACT)](/docs/develop/act) — Restrict who can read your uploaded content
-- [PSS messaging](/docs/develop/tools-and-features/pss) — Send encrypted messages over the network
-- [GSOC messaging](/docs/develop/tools-and-features/gsoc) — Graffiti single-owner chunk messaging
-- [Encrypt uploads](/docs/develop/tools-and-features/store-with-encryption) — Client-side encryption before uploading
-- [Erasure coding](/docs/develop/tools-and-features/erasure-coding) — Redundant storage for fault tolerance
-- [Pinning content](/docs/develop/tools-and-features/pinning) — Keep content locally pinned to your node
+- [Upload and download files](/docs/develop/store-data/upload-and-download) — Basic file operations via the API
+- [Host a website on Swarm](/docs/develop/websites/host-your-website) — Deploy static sites to decentralised storage
+- [Work with files and directories](/docs/develop/store-data/files) — Manifest operations for virtual paths
+- [Routing manifests for SPAs](/docs/develop/websites/routing) — Single-page app routing on Swarm
+- [Dynamic content with feeds](/docs/develop/feeds/dynamic-content) — Build updatable content with feed primitives
+- [Multi-author blog](/docs/develop/feeds/multi-author-blog) — Combine per-author feeds with a shared index
+- [Access control (ACT)](/docs/develop/store-data/act) — Restrict who can read your uploaded content
+- [PSS messaging](/docs/develop/messaging/pss) — Send encrypted messages over the network
+- [GSOC messaging](/docs/develop/messaging/gsoc) — Graffiti single-owner chunk messaging
+- [Encrypt uploads](/docs/develop/store-data/store-with-encryption) — Client-side encryption before uploading
+- [Erasure coding](/docs/develop/store-data/erasure-coding) — Redundant storage for fault tolerance
+- [Pinning content](/docs/develop/store-data/pinning) — Keep content locally pinned to your node
 - [Run a local gateway proxy](/docs/develop/tools-and-features/gateway-proxy) — Serve Swarm content over HTTP
-- [Start a private test network](/docs/develop/tools-and-features/starting-a-test-network) — Local multi-node dev environment
-- [bee-factory](/docs/develop/tools-and-features/bee-dev-mode) — Local Swarm dev stack, no real funds needed
+- [Start a private test network](/docs/develop/get-started/starting-a-test-network) — Local multi-node dev environment
+- [bee-factory](/docs/develop/get-started/local-development) — Local Swarm dev stack, no real funds needed
 
 ## Examples
 

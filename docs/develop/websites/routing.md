@@ -5,9 +5,9 @@ description: Explains message routing protocols and peer discovery mechanisms in
 ---
 
 
-In the [Manage Files](/docs/develop/files) guide you saw that a directory upload creates a manifest — a data structure mapping paths to content. Routing on Swarm is a direct consequence: every URL your site serves must correspond to an entry in that manifest. This guide covers the two main strategies for giving your site clean, navigable URLs.
+In the [Manage Files](/docs/develop/store-data/files) guide you saw that a directory upload creates a manifest — a data structure mapping paths to content. Routing on Swarm is a direct consequence: every URL your site serves must correspond to an entry in that manifest. This guide covers the two main strategies for giving your site clean, navigable URLs.
 
-Swarm does not behave like a traditional web server — there is no server-side routing, and every route must correspond to a real file inside the site [manifest](./tools-and-features/manifests.md).
+Swarm does not behave like a traditional web server — there is no server-side routing, and every route must correspond to a real file inside the site [manifest](../how-it-works/manifests.md).
 
 If you try to use typical "clean URLs" like:
 
@@ -448,7 +448,7 @@ Once you understand manifest-based routing, you can dynamically:
 
 ---
 
-**Next:** [Run a Gateway](/docs/develop/gateway-proxy) — expose your Swarm-hosted site to the public web through an HTTP gateway.
+**Next:** [Dynamic Content](/docs/develop/feeds/dynamic-content) — learn how feeds add a mutable pointer layer on top of Swarm's immutable storage.
 
 
 

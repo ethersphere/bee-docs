@@ -5,7 +5,7 @@ description: Comprehensive guide for uploading and hosting websites on Swarm wit
 ---
 
 
-In the [Upload and Download](/docs/develop/upload-and-download) guide you uploaded individual files and got back Swarm reference hashes. A website is just a collection of files — an HTML page, a stylesheet, maybe an image. When you upload a directory, Bee automatically builds a [manifest](/docs/develop/tools-and-features/manifests) that maps each relative path to its content. Set an `indexDocument` and the root URL resolves to your homepage.
+In the [Upload and Download](/docs/develop/store-data/upload-and-download) guide you uploaded individual files and got back Swarm reference hashes. A website is just a collection of files — an HTML page, a stylesheet, maybe an image. When you upload a directory, Bee automatically builds a [manifest](/docs/develop/how-it-works/manifests) that maps each relative path to its content. Set an `indexDocument` and the root URL resolves to your homepage.
 
 This guide shows how to upload a static site and open it through `/bzz/<reference>/`.
 
@@ -16,7 +16,7 @@ The example website used in this guide is in [`examples/website`](https://github
 
 ## Prerequisites
 
-* A running Bee node (either a [standard installation](../bee/get-started/quick-start.md) or [Swarm Desktop](./../desktop/install.md))
+* A running Bee node (either a [standard installation](../../bee/get-started/quick-start.md) or [Swarm Desktop](../../desktop/install.md))
 * A valid postage stamp batch
 * Node.js (18+) and `@ethersphere/bee-js` installed in your project
 * Static website files (HTML, CSS, etc.) — feel free to use the [provided example site](https://github.com/ethersphere/examples/tree/main/website)
@@ -60,7 +60,7 @@ http://localhost:1633/bzz/<SWARM_HASH>/
 ## Advanced: Keep Your URL Stable Across Updates
 
 :::note Prerequisite
-This section uses feeds — the concept of a mutable pointer on top of Swarm's immutable storage. Feeds are explained from scratch in the [Dynamic Content](/docs/develop/dynamic-content) guide. You can complete this guide without this section and come back after you have worked through Dynamic Content.
+This section uses feeds — the concept of a mutable pointer on top of Swarm's immutable storage. Feeds are explained from scratch in the [Dynamic Content](/docs/develop/feeds/dynamic-content) guide. You can complete this guide without this section and come back after you have worked through Dynamic Content.
 :::
 
 Every time you re-upload a site to Swarm, you get a new reference hash. If you want a single stable URL that always points to the latest version of your site — useful for ENS integration or sharing a permanent link — publish each upload as a feed entry and share the feed manifest hash instead of the content hash.
@@ -220,4 +220,4 @@ You do not need to encode the hash or use any additional tools. `bzz://<hash>` i
 
 ---
 
-**Next:** [Manage Files](/docs/develop/files) — learn how manifests provide filesystem-like path mapping and how to add, move, or remove files without re-uploading everything.
+**Next:** [Manage Files](/docs/develop/store-data/files) — learn how manifests provide filesystem-like path mapping and how to add, move, or remove files without re-uploading everything.

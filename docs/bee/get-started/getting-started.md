@@ -144,3 +144,7 @@ If your home network happens to be using [CGNAT (Carrier-Grade NAT)](https://en.
 
 ### [Building from Source](../install/build-from-source.md)
 - Most flexible, but requires advanced setup.
+
+### [AI Agent Skills](../../develop/get-started/ai-agent-skills.md)
+- After installing the skills, type `/swarm` in Claude Code and it installs and starts a light node for you.
+- Best for developers who already use Claude Code.

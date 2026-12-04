@@ -8,12 +8,12 @@ description: Learn how to use feeds to create updateable content on Swarm — wi
 
 Every upload to Swarm produces a unique content hash — change one byte and you get a different address. This is great for data integrity, but it means there is no built-in way to give someone a single, stable link that always shows the latest version of your content. Feeds solve this problem. A feed acts as a mutable pointer on top of Swarm's immutable storage, giving you a permanent address that always resolves to whatever content you last pointed it at.
 
-If you followed the [Host a Webpage](/docs/develop/host-your-website) guide, you already used feeds to enable seamless website updates without changing your ENS content hash. This guide explains how feeds actually work under the hood and walks through building a simple dynamic application from scratch.
+If you followed the [Host a Webpage](/docs/develop/websites/host-your-website) guide, you already used feeds to enable seamless website updates without changing your ENS content hash. This guide explains how feeds actually work under the hood and walks through building a simple dynamic application from scratch.
 
 ## Prerequisites
 
 * A running Bee node ([install guide](/docs/bee/get-started/quick-start))
-* A valid postage stamp batch ([how to get one](/docs/develop/tools-and-features/buy-a-stamp-batch))
+* A valid postage stamp batch ([how to get one](/docs/develop/store-data/buy-a-stamp-batch))
 * Node.js 18+ and `@ethersphere/bee-js` installed
 
 
@@ -83,7 +83,7 @@ A feed is identified by two things: an **owner** (an Ethereum address derived fr
 The feed owner can write Swarm references to the feed sequentially — first at index 0, then index 1, and so on. Anyone who knows the owner and topic can read the feed and retrieve the latest reference. The feed itself does not store your content directly; it stores a *pointer* (a Swarm reference) to content that you uploaded separately.
 
 :::info
-Feeds are built on top of [single-owner chunks](/docs/develop/tools-and-features/chunk-types#single-owner-chunks), a special chunk type in Swarm where the address is derived from an identity rather than the content. For a deeper look at how this works, see the [bee-js SOC and Feeds documentation](https://bee-js.ethswarm.org/docs/soc-and-feeds/).
+Feeds are built on top of [single-owner chunks](/docs/develop/how-it-works/chunk-types#single-owner-chunks), a special chunk type in Swarm where the address is derived from an identity rather than the content. For a deeper look at how this works, see the [bee-js SOC and Feeds documentation](https://bee-js.ethswarm.org/docs/soc-and-feeds/).
 :::
 
 :::warning Always use immutable stamp batches with feeds
@@ -185,7 +185,7 @@ You can now access the content through a stable URL:
 http://localhost:1633/bzz/FEED_MANIFEST_HASH/
 ```
 
-Every time you update the feed, the same URL serves the new content — no URL change needed. This is also the hash you would register in ENS as your content hash (see [Host a Webpage - Connect to ENS](/docs/develop/host-your-website#optional-connect-site-to-ens-domain)).
+Every time you update the feed, the same URL serves the new content — no URL change needed. This is also the hash you would register in ENS as your content hash (see [Host a Webpage - Connect to ENS](/docs/develop/websites/host-your-website#optional-connect-site-to-ens-domain)).
 
 :::tip
 A feed manifest only needs to be created once. After that, just update the feed and the manifest URL will always resolve to the latest content.
@@ -543,4 +543,4 @@ Key takeaways:
 
 ---
 
-**Next:** [Multi-Author Blog](/docs/develop/multi-author-blog) — extend feeds into a multi-publisher system where each author controls their own feed and a shared index links them together.
+**Next:** [Multi-Author Blog](/docs/develop/feeds/multi-author-blog) — extend feeds into a multi-publisher system where each author controls their own feed and a shared index links them together.

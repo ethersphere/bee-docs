@@ -6,9 +6,9 @@ description: Upload, download, and manage files, directories, and collections on
 ---
 
 
-In the [Host a Webpage](/docs/develop/host-your-website) guide you uploaded a directory and got back a single Swarm reference that serves your site. That reference points to a **manifest** — a data structure that maps relative paths to content. This guide explores manifests directly: how to inspect them, add a file without re-uploading everything, and move a file by remapping a path.
+In the [Host a Webpage](/docs/develop/websites/host-your-website) guide you uploaded a directory and got back a single Swarm reference that serves your site. That reference points to a **manifest** — a data structure that maps relative paths to content. This guide explores manifests directly: how to inspect them, add a file without re-uploading everything, and move a file by remapping a path.
 
-Swarm does not have a traditional filesystem — there are no mutable directories, in-place updates, or a built-in directory structure that preserves relationships between files. Instead, these capabilities are provided through the use of [manifests](./tools-and-features/manifests.md), which map relative paths (such as `/images/cat.jpg`) to immutable Swarm content references. When you upload a directory, Bee creates a manifest automatically and returns its reference. Files can then be accessed using paths that are relative to that manifest reference, based on the original directory structure. This provides filesystem-like behavior for your data, and the directory structure can later be changed by publishing a new version of the manifest with the desired updates.
+Swarm does not have a traditional filesystem — there are no mutable directories, in-place updates, or a built-in directory structure that preserves relationships between files. Instead, these capabilities are provided through the use of [manifests](../how-it-works/manifests.md), which map relative paths (such as `/images/cat.jpg`) to immutable Swarm content references. When you upload a directory, Bee creates a manifest automatically and returns its reference. Files can then be accessed using paths that are relative to that manifest reference, based on the original directory structure. This provides filesystem-like behavior for your data, and the directory structure can later be changed by publishing a new version of the manifest with the desired updates.
 
 ## Usage and Example Scripts
 
@@ -21,7 +21,7 @@ The full working scripts are available in the [examples](https://github.com/ethe
 * [`script-03.js`](https://github.com/ethersphere/examples/blob/main/filesystem/script-03.js)
 
 :::info Website routing
-Manifests are also used for website routing (index documents, clean URLs, error pages, redirects). If you are building a website, see the [Routing guide](./routing.md).
+Manifests are also used for website routing (index documents, clean URLs, error pages, redirects). If you are building a website, see the [Routing guide](../websites/routing.md).
 :::
 
 ### Prerequisites
@@ -213,7 +213,7 @@ await node.loadRecursively(bee)
 printManifestJson(node)
 ```
 
-This produces a tree showing how paths map to Swarm references. To better understand the tree shown in the terminal output, refer to the [Manifests](./tools-and-features/manifests.md) page.
+This produces a tree showing how paths map to Swarm references. To better understand the tree shown in the terminal output, refer to the [Manifests](../how-it-works/manifests.md) page.
 
 
 ```bash
@@ -441,4 +441,4 @@ With these tools, you can treat Swarm directories much like a filesystem — whi
 
 ---
 
-**Next:** [Website Routing](/docs/develop/routing) — put manifest path mapping to practical use by setting up clean URL routing for a Swarm-hosted site.
+**Next:** [Website Routing](/docs/develop/websites/routing) — put manifest path mapping to practical use by setting up clean URL routing for a Swarm-hosted site.
