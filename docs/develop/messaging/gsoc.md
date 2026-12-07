@@ -142,7 +142,7 @@ To run both nodes and send messages from the writer node to the service node you
 :::warning  
 Only ***mutable*** postage stamp batches should be used for GSOC.
 
-Since each GSOC update utilizes one slot within the ***same*** [postage batch bucket](../../concepts/incentives/postage-stamps.md#batch-utilisation), immutable batches will fill up very quickly (e.g., at depth 18, four GSOC messages exhaust the batch).  
+Since each GSOC update utilizes one slot within the ***same*** [postage batch bucket](../how-it-works/postage-stamps.md#batch-utilisation), immutable batches will fill up very quickly (e.g., at depth 18, four GSOC messages exhaust the batch).  
 
 Mutable batches allow updates to overwrite older ones, preventing full utilization and enabling indefinite GSOC messaging as long as the batch still has remaining TTL.  
 :::  

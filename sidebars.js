@@ -1,30 +1,4 @@
 module.exports = {
-  concepts: [
-    'concepts/introduction',
-    'concepts/what-is-swarm',
-    {
-      type: 'category',
-      label: 'DISC Storage',
-      items: [
-        'concepts/DISC/disc',
-        'concepts/DISC/erasure-coding',
-      ],
-      collapsed: false
-    },
-    {
-      type: 'category',
-      label: 'Incentives',
-      items: [
-        'concepts/incentives/postage-stamps',
-        
-      ],
-      collapsed: false
-    },
-    'concepts/pss',
-    'concepts/access-control',
-    
-   
-  ],
   desktop: [
     'desktop/introduction',
     'desktop/install',
@@ -108,6 +82,10 @@ module.exports = {
       label: 'Reference',
       items: [
         'bee/reference/bee-faq',
+        'bee/reference/general-faq',
+        'bee/reference/glossary',
+        'bee/reference/tokens',
+        'bee/reference/smart-contracts',
       ],
       collapsed: false
     },
@@ -178,9 +156,15 @@ module.exports = {
       type: 'category',
       label: 'How it works',
       items: [
+        'develop/how-it-works/what-is-swarm',
+        'develop/how-it-works/disc',
         'develop/how-it-works/chunk-types',
         'develop/how-it-works/manifests',
         'develop/how-it-works/feeds',
+        'develop/how-it-works/postage-stamps',
+        'develop/how-it-works/erasure-coding',
+        'develop/how-it-works/pss',
+        'develop/how-it-works/access-control',
       ],
       collapsed: false
     },
@@ -191,6 +175,9 @@ module.exports = {
         'develop/reference/swarm-cli',
         'develop/reference/cheatsheets',
         'develop/reference/resources',
+        'develop/reference/community',
+        'develop/reference/awesome-list',
+        'develop/reference/fair-data-society',
       ],
       collapsed: false
     },
@@ -205,13 +192,4 @@ module.exports = {
       collapsed: false
     },
   ],
-  References: [
-    'references/smart-contracts',
-    'references/tokens',
-    'references/glossary',
-    'references/community',
-    'references/fair-data-society',
-    'references/faq',
-    'references/awesome-list',
-     ],
 };

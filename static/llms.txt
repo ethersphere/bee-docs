@@ -79,22 +79,22 @@ This is the documentation for [Swarm](https://www.ethswarm.org/) and its referen
 
 ## Understand Swarm concepts
 
-- [What is Swarm?](https://docs.ethswarm.org/docs/concepts/what-is-swarm): Architecture overview and design goals
-- [DISC](https://docs.ethswarm.org/docs/concepts/DISC/): Distributed Immutable Store for Chunks
+- [What is Swarm?](https://docs.ethswarm.org/docs/develop/how-it-works/what-is-swarm): Architecture overview and design goals
+- [DISC](https://docs.ethswarm.org/docs/develop/how-it-works/disc): Distributed Immutable Store for Chunks
 - [Kademlia](https://docs.ethswarm.org/docs/bee/how-it-works/kademlia): Distributed hash table and routing
 - [Neighborhoods](https://docs.ethswarm.org/docs/bee/how-it-works/neighborhoods): Address space, proximity, and storage responsibility
-- [Erasure Coding (theory)](https://docs.ethswarm.org/docs/concepts/DISC/erasure-coding): Reed-Solomon redundancy for chunk reliability
+- [Erasure Coding (theory)](https://docs.ethswarm.org/docs/develop/how-it-works/erasure-coding): Reed-Solomon redundancy for chunk reliability
 - [Incentives Overview](https://docs.ethswarm.org/docs/bee/how-it-works/incentives): Economic model for storage and bandwidth
 - [Redistribution Game](https://docs.ethswarm.org/docs/bee/how-it-works/redistribution-game): Staking and rewards for storage providers
-- [Postage Stamps (theory)](https://docs.ethswarm.org/docs/concepts/incentives/postage-stamps): Prepaid storage with batch depth and amount
-- [PSS (theory)](https://docs.ethswarm.org/docs/concepts/pss): Postal Service over Swarm messaging layer
-- [Access Control (theory)](https://docs.ethswarm.org/docs/concepts/access-control): ACT-based encryption and grantee management
+- [Postage Stamps (theory)](https://docs.ethswarm.org/docs/develop/how-it-works/postage-stamps): Prepaid storage with batch depth and amount
+- [PSS (theory)](https://docs.ethswarm.org/docs/develop/how-it-works/pss): Postal Service over Swarm messaging layer
+- [Access Control (theory)](https://docs.ethswarm.org/docs/develop/how-it-works/access-control): ACT-based encryption and grantee management
 
 ## Reference
 
-- [Smart Contracts](https://docs.ethswarm.org/docs/references/smart-contracts): Deployed contract addresses and ABIs
-- [Tokens](https://docs.ethswarm.org/docs/references/tokens): BZZ, xBZZ, and bridging between chains
-- [Glossary](https://docs.ethswarm.org/docs/references/glossary): Key terms and definitions
+- [Smart Contracts](https://docs.ethswarm.org/docs/bee/reference/smart-contracts): Deployed contract addresses and ABIs
+- [Tokens](https://docs.ethswarm.org/docs/bee/reference/tokens): BZZ, xBZZ, and bridging between chains
+- [Glossary](https://docs.ethswarm.org/docs/bee/reference/glossary): Key terms and definitions
 
 ## Optional
 
@@ -115,7 +115,7 @@ This is the documentation for [Swarm](https://www.ethswarm.org/) and its referen
 - [Price Oracle](https://docs.ethswarm.org/docs/bee/how-it-works/price-oracle): On-chain price feed for storage costs
 - [Contributing](https://docs.ethswarm.org/docs/bee/contribute/introduction): How to contribute to Swarm
 - [Protocols](https://docs.ethswarm.org/docs/bee/contribute/protocols): Swarm protocol specifications
-- [Community](https://docs.ethswarm.org/docs/references/community): Official channels and resources
-- [Fair Data Society](https://docs.ethswarm.org/docs/references/fair-data-society): Fair data principles and ecosystem
-- [General FAQ](https://docs.ethswarm.org/docs/references/faq): Frequently asked questions about Swarm
-- [Awesome Swarm](https://docs.ethswarm.org/docs/references/awesome-list): Curated list of Swarm projects and tools
+- [Community](https://docs.ethswarm.org/docs/develop/reference/community): Official channels and resources
+- [Fair Data Society](https://docs.ethswarm.org/docs/develop/reference/fair-data-society): Fair data principles and ecosystem
+- [General FAQ](https://docs.ethswarm.org/docs/bee/reference/general-faq): Frequently asked questions about Swarm
+- [Awesome Swarm](https://docs.ethswarm.org/docs/develop/reference/awesome-list): Curated list of Swarm projects and tools

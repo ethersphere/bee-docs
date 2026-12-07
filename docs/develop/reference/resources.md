@@ -10,7 +10,7 @@ description: A curated list of Swarm developer resources — docs, SDKs, example
 
 ### Get Started
 
-- [What is Swarm](/docs/concepts/what-is-swarm) — Introduction to the decentralised storage network
+- [What is Swarm](/docs/develop/how-it-works/what-is-swarm) — Introduction to the decentralised storage network
 - [Developer introduction](/docs/develop/introduction) — Overview of building on Swarm
 - [Bee node quickstart](/docs/bee/get-started/quick-start) — Get a node running in minutes
 - [Full installation guide](/docs/bee/get-started/getting-started) — Step-by-step setup for all platforms
@@ -20,7 +20,7 @@ description: A curated list of Swarm developer resources — docs, SDKs, example
 
 ### Key Concepts
 
-- [DISC](/docs/concepts/DISC/) — How data is stored and retrieved across the network
+- [DISC](/docs/develop/how-it-works/disc) — How data is stored and retrieved across the network
 - [Incentives & BZZ](/docs/bee/how-it-works/incentives) — Economic model and token mechanics
 - [Postage stamps](/docs/develop/store-data/buy-a-stamp-batch) — Pay for storage with stamp batches
 - [Feeds](/docs/develop/how-it-works/feeds) — Mutable content pointers for updatable data
@@ -130,5 +130,5 @@ description: A curated list of Swarm developer resources — docs, SDKs, example
 - [Awesome Swarm ↗](https://github.com/ethersphere/awesome-swarm) — Curated ecosystem list
 - [Blog ↗](https://blog.ethswarm.org) — News, updates, and deep dives
 - [Website ↗](https://ethswarm.org) — Main Swarm website
-- [FAQ](/docs/references/faq/) — Frequently asked questions
+- [FAQ](/docs/bee/reference/general-faq) — Frequently asked questions
 - [SWIPs ↗](https://github.com/ethersphere/SWIPs) — Swarm Improvement Proposals, follow or contribute to protocol direction

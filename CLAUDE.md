@@ -43,8 +43,12 @@ The `prebuild` npm hook runs automatically before `build` and does these things,
 
 ## Architecture / where things live
 
-- **`docs/`** — all documentation content, grouped into top-level sections: `bee/`, `concepts/`, `desktop/`, `develop/`, `references/`. Page ordering and the sidebar tree are defined manually in **`sidebars.js`** (not auto-generated) — adding a doc file requires adding it to `sidebars.js`.
-- **`docusaurus.config.mjs`** — single source of site config: plugins, presets, redirects (`@docusaurus/plugin-client-redirects`), the OpenAPI integration (`redocusaurus`), and three `docusaurus-plugin-llms` slice configs (`llms-api.txt`, `llms-node-ops.txt`, etc.).
+- **`docs/`** — all documentation content, in three top-level sections: `develop/` (for builders), `bee/` (for node operators) and `desktop/` (Swarm Desktop).
+  Develop and Bee Node pages live in task-group folders, `docs/<section>/<group>/<page>`, and a page's URL is its folder path plus its `id` (frontmatter `id`, or the file name if there is none; for example `docs/develop/store-data/files.md` is served at `/docs/develop/store-data/files`).
+  Develop groups: `get-started`, `store-data`, `websites`, `feeds`, `messaging`, `how-it-works`, `reference`; Bee Node groups: `get-started`, `install`, `configure`, `operate`, `how-it-works`, `reference`, `contribute`.
+  Moving a page changes its URL, so add a redirect from the old URL in `redirects.mjs`.
+  Page ordering and the sidebar tree are defined manually in **`sidebars.js`** (not auto-generated) — adding a doc file requires adding it to `sidebars.js`.
+- **`docusaurus.config.mjs`** — single source of site config: plugins, presets, redirects (`@docusaurus/plugin-client-redirects`, with the redirect list in `redirects.mjs`), the OpenAPI integration (`redocusaurus`), and three `docusaurus-plugin-llms` slice configs (`llms-api.txt`, `llms-node-ops.txt`, etc.).
 - **`openapi/`** — `Swarm.yaml` + `SwarmCommon.yaml`. The API reference page is compiled from these at build time via redocusaurus. Kept in sync with the [OpenAPI specs in the Bee repo](https://github.com/ethersphere/bee/tree/master/openapi) by the `update-openapi` workflow (see below) — they are **not** edited by hand.
 - **`.github/workflows/`** — `build.yaml` (build on push/PR), `gh-pages.yaml` (deploy on `v*.*.*` tag push), and two Bee-sync workflows: `update-openapi.yaml` (daily; pulls openapi specs + bumps version strings from the latest stable Bee tag and opens a PR labelled `openapi-auto-update`) and `tag-on-openapi-merge.yaml` (tags the merge commit `vX.Y.Z` when that PR merges, triggering the deploy). Both need the `BOT_PAT` secret and fail loudly without it.
 - **`src/components/`** — interactive calculators embedded in docs via MDX (e.g. `AmountAndDepthCalc.js`, `RedundancyCalc.js`, `VolumeAndDurationCalc.js`). `src/config/globalVariables.js` holds shared constants.

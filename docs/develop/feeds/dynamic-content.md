@@ -87,7 +87,7 @@ Feeds are built on top of [single-owner chunks](/docs/develop/how-it-works/chunk
 :::
 
 :::warning Always use immutable stamp batches with feeds
-When a [mutable batch](/docs/concepts/incentives/postage-stamps#mutable-batches) fills up, new chunks overwrite the oldest chunks in each bucket. If feed entry chunks get overwritten, the sequential indexing scheme that feeds depend on breaks — lookups will fail because earlier indices are no longer reachable. Always use an **immutable** batch when working with feeds.
+When a [mutable batch](/docs/develop/how-it-works/postage-stamps#mutable-batches) fills up, new chunks overwrite the oldest chunks in each bucket. If feed entry chunks get overwritten, the sequential indexing scheme that feeds depend on breaks — lookups will fail because earlier indices are no longer reachable. Always use an **immutable** batch when working with feeds.
 :::
 
 ### Create a Publisher Key

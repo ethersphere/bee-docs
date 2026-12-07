@@ -519,11 +519,11 @@ function FetchPriceComponent() {
               </tr>
               <tr>
                 <td style={{ fontWeight: 500, padding: '8px', border: '1px solid var(--sw-line-default)' }}>Suggested Safe Depth</td>
-                <td style={{ padding: '8px', border: '1px solid var(--sw-line-default)' }}>{`${depth} (for an `}<a href="/docs/concepts/incentives/postage-stamps#effective-utilisation-table">effective volume</a>{` of ${getEffectiveVolumeLabel(depth)})`}</td>
+                <td style={{ padding: '8px', border: '1px solid var(--sw-line-default)' }}>{`${depth} (for an `}<a href="/docs/develop/how-it-works/postage-stamps#effective-utilisation-tables">effective volume</a>{` of ${getEffectiveVolumeLabel(depth)})`}</td>
               </tr>
               <tr>
                 <td style={{ fontWeight: 500, padding: '8px', border: '1px solid var(--sw-line-default)' }}>Suggested Minimum Depth</td>
-                <td style={{ padding: '8px', border: '1px solid var(--sw-line-default)' }}>{minimumDepth} (see <a href="/docs/concepts/incentives/postage-stamps#effective-utilisation-table">batch utilisation</a> - may require <a href="#dilute-your-batch">dilution</a>)</td>
+                <td style={{ padding: '8px', border: '1px solid var(--sw-line-default)' }}>{minimumDepth} (see <a href="/docs/develop/how-it-works/postage-stamps#effective-utilisation-tables">batch utilisation</a> - may require <a href="#dilute-your-batch">dilution</a>)</td>
               </tr>
               <tr>
                 <td style={{ fontWeight: 500, padding: '8px', border: '1px solid var(--sw-line-default)' }}>Batch Cost for Safe Depth</td>

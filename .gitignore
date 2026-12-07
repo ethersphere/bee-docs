@@ -13,7 +13,7 @@ resources
 /static/.well-known/agent.json
 /static/cheatsheets
 test
-docs/references/awesome-list.mdx
+docs/develop/reference/awesome-list.mdx
 *.zip
 *.csv
 link-reports/
