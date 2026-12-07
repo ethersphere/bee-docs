@@ -38,7 +38,7 @@ Note that due how buckets fill as described above, a batch can become fully util
 
 ## Batch Depth and Batch Amount
 
-Each batch of stamps has two key parameters, `batch depth` and `amount`, which are recorded on Gnosis Chain at issuance. Note that these "depths" do not refer to the depth terms used to describe topology which are outlined [here in the glossary](../reference/glossary.md#depth-types).
+Each batch of stamps has two key parameters, `batch depth` and `amount`, which are recorded on Gnosis Chain at issuance. Note that these "depths" do not refer to the depth terms used to describe topology which are outlined [here in the glossary](../../bee/reference/glossary.md#depth-types).
 
 ### Batch Depth 
 

@@ -82,6 +82,10 @@ module.exports = {
       label: 'Reference',
       items: [
         'bee/reference/bee-faq',
+        'bee/reference/general-faq',
+        'bee/reference/glossary',
+        'bee/reference/tokens',
+        'bee/reference/smart-contracts',
       ],
       collapsed: false
     },
@@ -171,10 +175,6 @@ module.exports = {
         'develop/reference/swarm-cli',
         'develop/reference/cheatsheets',
         'develop/reference/resources',
-        'develop/reference/glossary',
-        'develop/reference/tokens',
-        'develop/reference/smart-contracts',
-        'develop/reference/faq',
         'develop/reference/community',
         'develop/reference/awesome-list',
         'develop/reference/fair-data-society',

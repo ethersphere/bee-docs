@@ -26,7 +26,7 @@ Neighborhoods play a key role in providing data redundancy for chunks stored on 
 
 In the DISC model, **chunks** are the basic storage unit of the network layer. 
 When a file is uploaded to Swarm, it gets broken down into chunks - pieces of at most 4KB, each with a small metadata header. 
-Every chunk gets its own address, and each chunk is stored by the nodes whose [overlay addresses](../reference/glossary.md#overlay) are closest to that chunk address. 
+Every chunk gets its own address, and each chunk is stored by the nodes whose [overlay addresses](../../bee/reference/glossary.md#overlay) are closest to that chunk address. 
 Chunk addressing is *deterministic, collision-free, and uniformly distributed,* which is what gives Swarm local validity, integrity guarantee, and load balancing across nodes. 
 There are two fundamental chunk types: content-addressed chunks and single-owner chunks. 
 

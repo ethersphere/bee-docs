@@ -92,9 +92,9 @@ This is the documentation for [Swarm](https://www.ethswarm.org/) and its referen
 
 ## Reference
 
-- [Smart Contracts](https://docs.ethswarm.org/docs/develop/reference/smart-contracts): Deployed contract addresses and ABIs
-- [Tokens](https://docs.ethswarm.org/docs/develop/reference/tokens): BZZ, xBZZ, and bridging between chains
-- [Glossary](https://docs.ethswarm.org/docs/develop/reference/glossary): Key terms and definitions
+- [Smart Contracts](https://docs.ethswarm.org/docs/bee/reference/smart-contracts): Deployed contract addresses and ABIs
+- [Tokens](https://docs.ethswarm.org/docs/bee/reference/tokens): BZZ, xBZZ, and bridging between chains
+- [Glossary](https://docs.ethswarm.org/docs/bee/reference/glossary): Key terms and definitions
 
 ## Optional
 
@@ -117,5 +117,5 @@ This is the documentation for [Swarm](https://www.ethswarm.org/) and its referen
 - [Protocols](https://docs.ethswarm.org/docs/bee/contribute/protocols): Swarm protocol specifications
 - [Community](https://docs.ethswarm.org/docs/develop/reference/community): Official channels and resources
 - [Fair Data Society](https://docs.ethswarm.org/docs/develop/reference/fair-data-society): Fair data principles and ecosystem
-- [General FAQ](https://docs.ethswarm.org/docs/develop/reference/faq): Frequently asked questions about Swarm
+- [General FAQ](https://docs.ethswarm.org/docs/bee/reference/general-faq): Frequently asked questions about Swarm
 - [Awesome Swarm](https://docs.ethswarm.org/docs/develop/reference/awesome-list): Curated list of Swarm projects and tools

@@ -95,7 +95,7 @@ A reliable, high-speed internet connection is recommended when running a full no
 ***Free public RPC endpoints are discouraged*** since they may enforce rate limiting or may not store the historical smart contract data required by Bee nodes. [Read more](../configure/configuration.md#setting-blockchain-rpc-endpoint).
 :::
 
-An [RPC (Remote Procedure Call) endpoint](../../develop/reference/glossary.md#rpc-endpoint) is required to allow your node to interact with **Gnosis Chain**, which is required for transactions like purchasing postage stamps, staking xBZZ, and storage incentives related transactions.  
+An [RPC (Remote Procedure Call) endpoint](../reference/glossary.md#rpc-endpoint) is required to allow your node to interact with **Gnosis Chain**, which is required for transactions like purchasing postage stamps, staking xBZZ, and storage incentives related transactions.  
 
 Bee nodes use the **`--blockchain-rpc-endpoint`** configuration option to specify which Gnosis Chain RPC service to connect to. 
 

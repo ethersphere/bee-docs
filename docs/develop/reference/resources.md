@@ -130,5 +130,5 @@ description: A curated list of Swarm developer resources — docs, SDKs, example
 - [Awesome Swarm ↗](https://github.com/ethersphere/awesome-swarm) — Curated ecosystem list
 - [Blog ↗](https://blog.ethswarm.org) — News, updates, and deep dives
 - [Website ↗](https://ethswarm.org) — Main Swarm website
-- [FAQ](/docs/develop/reference/faq/) — Frequently asked questions
+- [FAQ](/docs/bee/reference/general-faq) — Frequently asked questions
 - [SWIPs ↗](https://github.com/ethersphere/SWIPs) — Swarm Improvement Proposals, follow or contribute to protocol direction
