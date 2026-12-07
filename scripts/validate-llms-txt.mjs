@@ -43,7 +43,7 @@ function getFrontmatterId(filePath) {
  *
  * When a file's basename matches its parent directory (case-insensitive),
  * Docusaurus treats it as a category index and serves it at the directory
- * URL (with trailing slash).  e.g. DISC/DISC.mdx → "concepts/DISC/"
+ * URL (with trailing slash).  e.g. section/foo/foo.md → "section/foo/"
  */
 function getUrlPath(filePath) {
   const relDir = relative(DOCS_DIR, dirname(filePath));

@@ -34,7 +34,7 @@ The accepted values for the `swarm-redundancy-level` header range from the defau
 | 3                | Insane    | 
 | 4                | Paranoid  | 
 
-For more details about each level of protection refer to the [erasure coding page](../how-it-works/erasure-coding.md) in the learn section and refer to the [erasure coding paper](https://papers.ethswarm.org/p/erasure/) for an even deeper dive.
+For more details about each level of protection refer to the [erasure coding page](../how-it-works/erasure-coding.md) in How it works and refer to the [erasure coding paper](https://papers.ethswarm.org/p/erasure/) for an even deeper dive.
 
 ## Cost Calculator Widget
 

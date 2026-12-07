@@ -1,7 +1,7 @@
 ---
 title: Community
 id: community
-description: Where to find the Swarm community — Discord, forums, social channels, and ways to contribute.
+description: The Swarm Foundation, fellowships, grants, Awesome Swarm, and official Swarm channels.
 ---
 
 
