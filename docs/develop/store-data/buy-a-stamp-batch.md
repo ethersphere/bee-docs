@@ -54,15 +54,71 @@ For a deeper understanding of how `depth` and `amount` parameters determine the 
 
 ## Fund your node's wallet.
 
-In order to purchase a postage stamp batch, your node's Gnosis Chain address needs to be funded with sufficient xDAI to pay gas for transaction fees on Gnosis Chain as well as sufficient xBZZ to pay for the cost of the postage stamp batch itself.
-
-xBZZ can be obtained from a variety of different centralized and decentralized exchanges. You can find more information on [where to obtain xBZZ](https://www.ethswarm.org/get-bzz#how-to-get-bzz) on the Ethswarm homepage.
-
-xDAI can be obtained from a wide range of centralized and decentralized exchanges. See [this list of exchanges](https://docs.gnosischain.com/about/tokens/xdai) from the Gnosis Chain documentation to get started.
-
-You can learn more details from the [Fund Your Node](../../bee/get-started/fund-your-node.md) section.
+Your node's wallet on Gnosis Chain pays for the batch in xBZZ and for the transaction in xDAI.
+[Fund your node](../../bee/get-started/fund-your-node.md) explains how much you need and where to get both tokens.
 
 ## Buying a stamp batch
+
+The bee-js examples need bee-js 13 or later.
+
+### Buy by size and duration
+
+Tell swarm-cli or bee-js how much data the batch should hold and how long it should last, and they work out `depth` and `amount` from the current storage price.
+
+<Tabs groupId="tool">
+<TabItem value="swarm-cli" label="swarm-cli">
+
+```bash
+swarm-cli stamp create --capacity 1MB --ttl 1d --label my-batch --yes
+```
+
+```text
+You have provided the following parameters:
+Capacity: 1.049 MB
+TTL: 24 hours
+
+Cost: 0.0954340251271168 xBZZ
+Type: Immutable
+- Creating postage batch. This may take up to 5 minutes.
+Stamp ID: fd58005472d54f686b7baa2bcfeff2941d056afeb5b9d348cb7be9fbb5662325
+```
+
+Leave out `--yes` to review the cost and confirm before you buy.
+
+</TabItem>
+<TabItem value="bee-js" label="bee-js">
+
+```js
+import { Bee, Size, Duration } from '@ethersphere/bee-js'
+
+const bee = new Bee('http://localhost:1633')
+
+const size = Size.fromMegabytes(1)
+const duration = Duration.fromDays(1)
+
+// Check the price first.
+const cost = await bee.storage.getCost(size, duration)
+console.log('Cost:', cost.toDecimalString(), 'xBZZ')
+
+// Buy the batch.
+const batchId = await bee.storage.buy(size, duration, { label: 'my-batch' })
+console.log('Batch ID:', batchId.toHex())
+```
+
+```text
+Cost: 0.0954285026443264 xBZZ
+Batch ID: 985a9296d9497b53ff34c31a4b4bcf06be2fa1c139db54a12e5744cb72174750
+```
+
+`bee.storage.buy` returns once the batch is usable, which can take a few minutes.
+
+</TabItem>
+</Tabs>
+
+### Buy by depth and amount
+
+Set `depth` and `amount` yourself when you need exact control over the batch.
+[Setting stamp batch parameters](#setting-stamp-batch-parameters-and-options) explains how to choose them, and the [calculators](#calculators) convert them to and from size and duration.
 
 When interacting with the Bee API directly, `amount` and `depth` are passed as path parameters:
 
@@ -70,50 +126,63 @@ When interacting with the Bee API directly, `amount` and `depth` are passed as p
 curl -s -X POST http://localhost:1633/stamps/<amount>/<depth>
 ```
 
-And with Swarm CLI, they are set using option flags:
+With swarm-cli, they are set using option flags:
 
 ```bash
 swarm-cli stamp buy --depth <depth value> --amount <amount value>
 ```
 
-<Tabs
-defaultValue="api"
-values={[
-{label: 'API', value: 'api'},
-{label: 'Swarm CLI', value: 'swarm-cli'},
-]}>
-<TabItem value="api">
+And in bee-js, they are the arguments of `bee.stamp.create(amount, depth)`.
+
+<Tabs groupId="tool">
+<TabItem value="api" label="API">
 
 ```bash
-curl -s -X POST http://localhost:1633/stamps/100000000/20
+curl -s -X POST http://localhost:1633/stamps/4000000000/17
 ```
 
-```bash
-{
-  "batchID": "8fcec40c65841e0c3c56679315a29a6495d32b9ed506f2757e03cdd778552c6b",
-  "txHash": "0x51c77ac171efd930eca8f3a77e3fcd5aca0a7353b84d5562f8e9c13f5907b675"
-}
+```json
+{"batchID":"83c514fe6c84bb3944c0795dc690b7bbdf73a90aa8329e924764ecf0fe25da4c","txHash":"0xeff8622e023785419a409347689fb4268e48ec9795bb4ac7af15f228bcc7bbfc"}
 ```
 
 </TabItem>
-
-<TabItem value="swarm-cli">
-
-```bash
-swarm-cli stamp buy --depth 20 --amount 100000000
-```
+<TabItem value="swarm-cli" label="swarm-cli">
 
 ```bash
-Estimated cost: 0.010 BZZ
-Estimated capacity: 4.00 GB
-Estimated TTL: 5 hours 47 minutes 13 seconds
-Type: Mutable
-When a mutable stamp reaches full capacity, it still permits new content uploads. However, this comes with the caveat of overwriting previously uploaded content associated with the same stamp.
-? Confirm the purchase Yes
-Stamp ID: f4b9830676f4eeed4982c051934e64113dc348d7f5d2ab4398d371be0fbcdbf5
+swarm-cli stamp buy --depth 17 --amount 4000000000 --yes
 ```
+
+```text
+Estimated cost: 0.0524288000000000 xBZZ
+Estimated capacity: 39.932 KB
+Estimated TTL: 26 hours
+Type: Immutable
+At full capacity, an immutable stamp no longer allows new content uploads.
+- Creating postage batch. This may take up to 5 minutes.
+Stamp ID: 506f73e3a518516c44806eba41f648c45e4befce04a738c885e6c8065993f93f
+```
+
+</TabItem>
+<TabItem value="bee-js" label="bee-js">
+
+```js
+import { Bee } from '@ethersphere/bee-js'
+
+const bee = new Bee('http://localhost:1633')
+
+const batchId = await bee.stamp.create('4000000000', 17, { label: 'my-batch' })
+console.log('Batch ID:', batchId.toHex())
+```
+
+```text
+Batch ID: 20a40a60bcc2fc67a52abfae57749278498e327356f8ccdc295c47e7fe69dda7
+```
+
 </TabItem>
 </Tabs>
+
+An `amount` of 4000000000 lasted about 26 hours at the storage price when this was written.
+The amount has to cover at least 24 hours at the current price: see [Choosing amount](#choosing-amount).
 
 
 
