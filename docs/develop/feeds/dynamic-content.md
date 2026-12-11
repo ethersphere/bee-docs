@@ -12,7 +12,7 @@ If you followed the [Host a Webpage](/docs/develop/websites/host-your-website) g
 
 ## Prerequisites
 
-* A running Bee node ([install guide](/docs/bee/get-started/quick-start))
+* A running Bee node ([install guide](/docs/develop/get-started/quickstart))
 * A valid postage stamp batch ([how to get one](/docs/develop/store-data/buy-a-stamp-batch))
 * Node.js 18+ and `@ethersphere/bee-js` installed
 

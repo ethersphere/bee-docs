@@ -12,7 +12,7 @@ description: A curated list of Swarm developer resources — docs, SDKs, example
 
 - [What is Swarm](/docs/develop/how-it-works/what-is-swarm) — Introduction to the decentralised storage network
 - [Developer introduction](/docs/develop/introduction) — Overview of building on Swarm
-- [Bee node quickstart](/docs/bee/get-started/quick-start) — Get a node running in minutes
+- [Quickstart](/docs/develop/get-started/quickstart) — Run a light node and buy your first postage stamp batch
 - [Full installation guide](/docs/bee/get-started/getting-started) — Step-by-step setup for all platforms
 - [Swarm papers ↗](https://papers.ethswarm.org) — Technical whitepapers and research
 - [The Book of Swarm ↗](https://docs.ethswarm.org/the-book-of-swarm.pdf) — Full technical book on Swarm's architecture and design
