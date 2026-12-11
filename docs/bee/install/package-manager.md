@@ -440,7 +440,7 @@ curl -s localhost:1633/peers | jq ".peers | length"
 
 Perfect! We are accumulating peers, this means you are connected to
 the network, and ready to start [using
-Bee](/docs/develop/introduction) to [upload and
+Bee](/docs/develop/get-started/quickstart) to [upload and
 download](/docs/develop/store-data/upload-and-download) content or host
 and browse [websites](../../develop/websites/host-your-website.md) hosted
 on the Swarm network.
@@ -471,7 +471,7 @@ Storage incentive rewards are only available for full nodes which are providing 
 
 
 ### Access the Swarm
-If you'd like to start uploading or downloading files to Swarm, [start here](../../develop/introduction.md).
+If you'd like to start uploading or downloading files to Swarm, [start here](../../develop/get-started/quickstart.md).
 
 ### Explore the API
 The [Bee API](../operate/bee-api.md) is the primary method for interacting with Bee and getting information about Bee. After installing Bee and getting it up and running, it's a good idea to start getting familiar with the API.
@@ -480,6 +480,6 @@ The [Bee API](../operate/bee-api.md) is the primary method for interacting with 
 If you would like to run a hive of many Bees, check out the [hive operators](../configure/hive.md) section for information on how to operate and monitor many Bees at once.
 
 ### Start building DAPPs on Swarm
-If you would like to start building decentralised applications on Swarm, check out our section for [developing with Bee](../../develop/introduction.md).
+If you would like to start building decentralised applications on Swarm, check out our section for [developing with Bee](../../develop/get-started/quickstart.md).
 
 

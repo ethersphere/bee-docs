@@ -100,7 +100,6 @@ module.exports = {
     },
   ],
   develop: [
-    'develop/introduction',
     {
       type: 'category',
       label: 'Get started',
@@ -187,8 +186,6 @@ module.exports = {
       type: 'category',
       label: 'Tools and Features',
       items: [
-        'develop/tools-and-features/introduction',
-        'develop/tools-and-features/bee-js',
         'develop/tools-and-features/gateway-proxy',
       ],
       collapsed: false

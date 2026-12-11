@@ -24,7 +24,7 @@ You can interact with the Bee API using standard HTTP requests, allowing you to 
 
 ### Alternatives for Working with the API
 
-For developers, the [Bee JS library](../../develop/tools-and-features/bee-js.md) offers a more convenient way to interact with the API in a NodeJS environment.
+For developers, the [Bee JS library](../../develop/get-started/choose-a-tool.md) offers a more convenient way to interact with the API in a NodeJS environment.
 
 For many other common use cases, you may prefer to make use of the [Swarm CLI](../../develop/reference/swarm-cli.md) tool, as it offers a convenient command line based interface for interacting with your node's API.
 

@@ -61,7 +61,7 @@ While not strictly required, these tools will *greatly* simplify your experience
 - **[`jq`](https://jqlang.org/)**: Formats JSON responses (recommended for API users).
 - **[`curl`](https://curl.se/)**: Used for sending API requests (required for API interactions).
 - **[Swarm CLI](../../develop/reference/swarm-cli.md)**: Terminal-based Bee node management.
-- **[Bee JS](../../develop/tools-and-features/bee-js.md)**: JavaScript library for programmatic API access.
+- **[Bee JS](../../develop/get-started/choose-a-tool.md)**: JavaScript library for programmatic API access.
 
 ### Hardware Requirements
 
