@@ -105,6 +105,8 @@ module.exports = {
       type: 'category',
       label: 'Get started',
       items: [
+        'develop/get-started/quickstart',
+        'develop/get-started/choose-a-tool',
         'develop/get-started/ai-agent-skills',
         'develop/get-started/local-development',
         'develop/get-started/starting-a-test-network',

@@ -61,6 +61,8 @@ This is the documentation for [Swarm](https://www.ethswarm.org/) and its referen
 
 ## Build applications on Swarm
 
+- [Quickstart](https://docs.ethswarm.org/docs/develop/get-started/quickstart): Run a Bee light node, fund it and buy a first postage stamp batch with swarm-cli
+- [Choose a Tool](https://docs.ethswarm.org/docs/develop/get-started/choose-a-tool): Compare bee-js, swarm-cli, the Bee HTTP API and AI tools, and where to start with each
 - [Bee JS](https://docs.ethswarm.org/docs/develop/tools-and-features/bee-js): JavaScript/TypeScript SDK for Swarm
 - [AI Agent Skills](https://docs.ethswarm.org/docs/develop/get-started/ai-agent-skills): Claude Code skills that guide Swarm setup and building
 - [Swarm Cheatsheet](https://docs.ethswarm.org/cheatsheets/overview/): Printable quick-reference — what Swarm is/isn't, limitations, quickstart, and curated links for building on Swarm
