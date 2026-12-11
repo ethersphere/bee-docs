@@ -18,7 +18,7 @@ GSOC was initially introduced in a [SWIP](https://github.com/ethersphere/SWIPs/b
 
 ## *bee-js* GSOC Methods
 
-While you can interact with GSOC directly via the `/gsoc/subscribe/{address}` endpoint, the [bee-js](../tools-and-features/bee-js.md) library is the recommended way for most users. The library includes three methods which make it easy to get started with GSOC:
+While you can interact with GSOC directly via the `/gsoc/subscribe/{address}` endpoint, the [bee-js](../get-started/choose-a-tool.md) library is the recommended way for most users. The library includes three methods which make it easy to get started with GSOC:
 
 ### `Bee.gsocMine()`
 

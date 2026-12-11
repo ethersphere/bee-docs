@@ -253,9 +253,9 @@ export default {
           label: 'Develop',
           position: 'left',
           items: [
-            { to: '/docs/develop/introduction', label: 'Getting Started' },  
-            { to: '/docs/develop/introduction', label: 'Building on Swarm' },
-            { to: '/docs/develop/tools-and-features/introduction', label: 'Tools and Features' },
+            { to: '/docs/develop/get-started/quickstart', label: 'Getting Started' },  
+            { to: '/docs/develop/get-started/quickstart', label: 'Building on Swarm' },
+            { to: '/docs/develop/get-started/choose-a-tool', label: 'Tools and Features' },
             { to: '/docs/bee/contribute/introduction', label: 'Contribute to Bee Development' },
           ]
         },

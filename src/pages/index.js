@@ -56,7 +56,7 @@ function Home() {
             <p className={styles.description}>Operate a Bee node to connect with other peers all over the world to become part of Swarm network.</p>
           </div>
         </a>
-        <a className={styles.sectionButton} href="/docs/develop/introduction">
+        <a className={styles.sectionButton} href="/docs/develop/get-started/quickstart">
           <div className={styles.sectionButtonInner}>
             <img className={styles.sectionImageDevelopDark} src="img/develop-dark.svg"></img>
             <img className={styles.sectionImageDevelopLight} src="img/develop-light.svg"></img>

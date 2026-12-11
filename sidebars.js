@@ -100,11 +100,12 @@ module.exports = {
     },
   ],
   develop: [
-    'develop/introduction',
     {
       type: 'category',
       label: 'Get started',
       items: [
+        'develop/get-started/quickstart',
+        'develop/get-started/choose-a-tool',
         'develop/get-started/ai-agent-skills',
         'develop/get-started/local-development',
         'develop/get-started/starting-a-test-network',
@@ -185,8 +186,6 @@ module.exports = {
       type: 'category',
       label: 'Tools and Features',
       items: [
-        'develop/tools-and-features/introduction',
-        'develop/tools-and-features/bee-js',
         'develop/tools-and-features/gateway-proxy',
       ],
       collapsed: false

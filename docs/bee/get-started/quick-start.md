@@ -233,4 +233,4 @@ Total xBZZ: 0.0000000000000000
 
 ## Next Steps
 
-With your node now fully synced, you're ready start start learning how to [develop on Swarm](../../develop/introduction.md).
+With your node now fully synced, you're ready start start learning how to [develop on Swarm](../../develop/get-started/quickstart.md).

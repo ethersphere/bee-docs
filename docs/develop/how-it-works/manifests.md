@@ -118,7 +118,7 @@ Manifests are immutable. When you add, remove, or move a file, Bee writes new ma
 
 To provide a stable entry point even as the manifest changes, you can combine manifests with feeds. A feed acts as an updateable pointer: publish each new manifest reference to the feed, and users access the feed hash instead of individual manifest hashes.
 
-You can find examples of this in the [Building on Swarm](../introduction.md) page.
+You can find examples of this in [Dynamic Content](../feeds/dynamic-content.md#feed-manifests--stable-urls).
 
 ## Serving Files From a Manifest
 
