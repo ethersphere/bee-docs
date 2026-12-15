@@ -128,6 +128,21 @@ Only stake your xBZZ if you intend to participate as a full node, as withdrawals
 - A [full node](./node-types.md) - see full node [recommend specs](./node-types.md#full-node-specifications).  
 - A [high-performance RPC endpoint](./configuration.md#setting-blockchain-rpc-endpoint) connection to Gnosis Chain.
 - A minimum of 10 xBZZ to be used as ***non-refundable*** stake (the requirement is increased if [reserve doubling](./staking.md#reserve-doubling) is used).
+- Bee v2.8.4 or later from mainnet round 329983 (see [Redistribution contract change in Bee v2.8.4](#redistribution-contract-change-in-bee-v284)).
+
+### Redistribution contract change in Bee v2.8.4
+
+Bee v2.8.4 moves the redistribution game to a new contract, which fixes a flaw in how the old contract checks reveals.
+
+- **Mainnet:** Nodes change to the new contract at round 329983 (block 50157416), expected around 2027-01-05 01:13 UTC.
+  The new contract address on Gnosis Chain is `0xf33A7b949C077b5c88534180B84876E07F8A4d06`.
+- **Testnet:** Nodes changed to a new testnet contract at round 81023, on 2026-12-11.
+
+Before the change round, v2.8.4 nodes keep using the old contract, and from that round they use the new one, without a restart.
+Your stake stays where it is, so you do not need to stake again or change your configuration.
+
+Nodes on older versions keep using the old contract, so they stop taking part in redistribution and earn no rewards until they upgrade.
+For the same reason, do not downgrade a staked node to a version older than v2.8.4 after the change round.
 
 ### Minimum Deposit
 
@@ -191,6 +206,7 @@ curl -X GET http://localhost:1633/redistributionstate | jq
 * `"hasSufficientFunds": <bool>` - Shows whether the node has enough xDAI balance to submit at least five storage incentives redistribution related transactions.  If `false` the node will not be permitted to participate in next round.
 * `"isFrozen": <bool>` - Shows node frozen status.
 * `"isFullySynced": <bool>` - Shows whether node's localstore has completed full historical syncing with all connected peers.
+  From Bee v2.8.4, it covers only the node's storage radius, and a node with [reserve doubling](#reserve-doubling) can take part in a round while it is `false`.
 * `"phase": <string>` - Current phase of [redistribution game](./../../concepts/incentives/redistribution-game.md) (`commit`, `reveal`, or `claim`).
 * `"round": <integer>` - Current round of redistribution game. The round number is determined by dividing the current Gnosis Chain block height by the number of blocks in one round. One round takes 152 blocks, so using the "block" output from the example above we can confirm that the round number is 176319 (block 26800488 / 152 blocks = round 176319).   
 * `"lastWonRound": <integer>` - Number of round last won by this node.
@@ -352,6 +368,10 @@ curl -s  http://localhost:1633/stake | jq
 After ensuring the node has at least 20 xBZZ staked and the `reserve-capacity-doubling` option has been set to `1`, restart the node.
 
 After restarting your node, it should then begin syncing chunks from its sister neighborhood. 
+
+Filling the sister neighborhood can take hours.
+From Bee v2.8.4, the node only needs to be synced in the part of its reserve that a round samples, so it keeps taking part in rounds while the rest fills.
+After the last new chunk arrives, the node becomes eligible again in about 10 minutes.
 
 The `/status/neighborhoods` endpoint can be used to confirm that the node has doubled its reserve and is now syncing with its sister neighborhood:
 
