@@ -12,7 +12,7 @@ The key insight is that a feed entry does not have to point to HTML content — 
 
 ## Prerequisites
 
-* A running Bee node ([install guide](/docs/bee/get-started/quick-start))
+* A running Bee node ([install guide](/docs/develop/get-started/quickstart))
 * A valid postage stamp batch ([how to get one](/docs/develop/store-data/buy-a-stamp-batch))
 * Node.js 18+ and `@ethersphere/bee-js` installed
 * Familiarity with the [Dynamic Content](/docs/develop/feeds/dynamic-content) guide and feeds

@@ -354,7 +354,7 @@ You may also check out the [configuration guide](../configure/configuration.md),
 
 
 ### Access the Swarm
-If you'd like to start uploading or downloading files to Swarm, [start here](../../develop/introduction.md).
+If you'd like to start uploading or downloading files to Swarm, [start here](../../develop/get-started/quickstart.md).
 
 ### Explore the API
 The [Bee API](../operate/bee-api.md) is the primary method for interacting with Bee and getting information about Bee. After installing Bee and getting it up and running, it's a good idea to start getting familiar with the API.
@@ -363,4 +363,4 @@ The [Bee API](../operate/bee-api.md) is the primary method for interacting with 
 If you would like to run a hive of many Bees, check out the [hive operators](../configure/hive.md) section for information on how to operate and monitor many Bees at once.
 
 ### Start building DApps on Swarm
-If you would like to start building decentralised applications on Swarm, check out our section for [developing with Bee](../../develop/introduction.md).
+If you would like to start building decentralised applications on Swarm, check out our section for [developing with Bee](../../develop/get-started/quickstart.md).

@@ -95,6 +95,7 @@ jobs:
             docs/bee/operate/bee-api.md
             docs/bee/configure/configuration.md
             docs/bee/operate/staking.md
+            docs/develop/get-started/quickstart.md
           )
           # Literal substring swap of the semver. This deliberately also rewrites the
           # vX.Y.Z, bee:X.Y.Z and X.Y.Z-<hash> forms (the version is a substring of each),
