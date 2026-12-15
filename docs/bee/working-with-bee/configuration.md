@@ -763,6 +763,84 @@ nat-addr: "123.123.123.123:1634"
 
 Ensure `nat-addr` and `nat-wss-addr` if used are set to valid `host:port` values — invalid values prevent the node from starting.
 
+## Private network addresses
+
+With the default `allow-private-cidrs: false`, Bee does not advertise private IP addresses to the network.
+From Bee v2.8.4, it also does not dial peers at private addresses, including DNS names that resolve to private addresses.
+
+If your nodes reach each other over a private network, for example on a LAN, with docker-compose, or in Kubernetes, set:
+
+```yaml
+# bee.yaml
+allow-private-cidrs: true
+```
+
+The equivalent flag is `--allow-private-cidrs` and the environment variable is `BEE_ALLOW_PRIVATE_CIDRS`.
+
+## CORS allowed origins
+
+The `cors-allowed-origins` option lists the browser origins that may call the Bee API from a different origin.
+Each entry is a full origin with scheme, host, and port, such as `http://localhost:3000`, and `*` allows every origin.
+
+```yaml
+# bee.yaml
+cors-allowed-origins: ["http://localhost:3000"]
+```
+
+From Bee v2.8.4, a browser app on an origin that is not listed gets `403` for `POST`, `PUT`, `PATCH`, and `DELETE` requests.
+A page on a different port of the same host counts as a different origin.
+Read requests and requests from clients other than browsers, such as `curl` or a Node.js script, are not affected.
+
+The equivalent flag is `--cors-allowed-origins` and the environment variable is `BEE_CORS_ALLOWED_ORIGINS`.
+
+## Transaction fee priority (Optional)
+
+From Bee v2.8.4, Bee can set transaction fees from recent network fees, read with `eth_feeHistory` over the last `fee-history-block-count` blocks (default `100`).
+There are three priority levels: `low`, `market`, and `aggressive`.
+Nothing changes unless you use them.
+
+- API clients choose a level per request with the `Fee-Priority` header, on endpoints that send transactions.
+  `transaction-fee-priority-min` (default `low`) and `transaction-fee-priority-max` (default `aggressive`) limit which levels the header can ask for.
+- Full node operators set the level for redistribution game transactions with `redistribution-game-fee-priority`.
+  Leave it empty to keep the default tip suggestion.
+
+```yaml
+# bee.yaml
+redistribution-game-fee-priority: market
+```
+
+:::warning
+`aggressive` raises the amount of xDAI your node needs to take part in a redistribution round.
+A node that holds less than that amount skips the round.
+:::
+
+## Postage snapshot file (Optional)
+
+Bee ships with a built-in snapshot of postage batch data, so a new node does not need to sync it all from the chain.
+From Bee v2.8.4, the `postage-snapshot-file` option loads a snapshot from a file instead, such as one made with [batch-export](https://github.com/ethersphere/batch-export).
+The file is NDJSON and can be gzip-compressed.
+
+```yaml
+# bee.yaml
+postage-snapshot-file: /path/to/snapshot.ndjson.gz
+```
+
+## PubSub broker (Optional)
+
+Bee v2.8.4 adds broker pub/sub (BPS, SWIP-74), for real-time messages between apps.
+A broker is a full node that relays a channel's messages to the nodes that listen on it.
+It uses bandwidth but stores nothing and spends no postage.
+
+To run your full node as a broker, set:
+
+```yaml
+# bee.yaml
+bps-broker: true
+```
+
+The equivalent flag is `--bps-broker` and the environment variable is `BEE_BPS_BROKER`.
+Apps subscribe through their own node with [`GET /bps/feeds/subscribe/{principal}/{topic}`](/api/#tag/BPS/paths/~1bps~1feeds~1subscribe~1{principal}~1{topic}/get).
+
 ## ENS Resolution (Optional)
 
 The [ENS](https://ens.domains/) domain resolution system is used to host websites on Bee, and in order to use this your Bee must be connected to a mainnet Ethereum blockchain node. We recommend you run your own ethereum node. An option for resource restricted devices is geth+nimbus and a guide can be found [here](https://ethereum-on-arm-documentation.readthedocs.io/en/latest/). Other options include [dappnode](https://dappnode.com/), [nicenode](https://www.nicenode.xyz/), [stereum](https://stereum.net/) and [avado](https://ava.do/). 
@@ -773,6 +851,11 @@ If you do not wish to run your own Ethereum node, you may use a blockchain RPC s
 # bee.yaml
 resolver-options: ["https://mainnet.infura.io/v3/<<your-api-key>>"]
 ```
+
+From Bee v2.8.4, Bee resolves ENS names through the ENS Universal Resolver.
+A contract address in `resolver-options` (the `contract-addr@` part) is now read as a Universal Resolver address, not an ENS registry address.
+If you pinned the ENS registry address there, replace it with the Universal Resolver address `0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe`, or remove it to use the default.
+Names that need off-chain resolution (CCIP-Read) are not supported and return `503`.
 
 ## Sepolia Testnet Configuration 
 
