@@ -10,7 +10,8 @@ When running without a blockchain connection, bandwidth incentive payments (SWAP
 
 ## Configuration
 
-To run Bee as an ultra-light node `full-node` and `swap-enable` must both be set to `false`, and the `blockchain-rpc-endpoint` value should be set to an empty string `""` or commented out in the [configuration](./../bee/working-with-bee/configuration.md).
+To run Bee as an ultra-light node, set `node-mode` to `ultra-light` and leave `swap-enable` unset or `false` in the [configuration](./../bee/working-with-bee/configuration.md#how-to-set-node-type).
+An ultra-light node does not use `blockchain-rpc-endpoint`.
 
 ## Mode of Operation
 

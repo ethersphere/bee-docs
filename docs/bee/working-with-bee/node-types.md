@@ -69,9 +69,10 @@ A full node must also be connected to Gnosis Chain and hold enough funds to cove
 
 To run Bee as a full node, set:
 
-- `full-node: true`
-- `swap-enable: true`
+- `node-mode: full`, which also turns on SWAP, the chequebook, and storage incentives
 - `blockchain-rpc-endpoint` to a valid Gnosis Chain RPC URL
+
+See [How to Set Node Type](./configuration.md#how-to-set-node-type) for the options each mode turns on and for configurations from before Bee v2.8.4.
 
 **Key characteristics:**
 
@@ -104,7 +105,7 @@ No specific hardware is required to run a light node. It can run well on practic
 
 To run Bee as a light node, set:
 
-- `full-node: false`
+- `node-mode: light`
 - `swap-enable: true`
 - `blockchain-rpc-endpoint` to a valid Gnosis Chain RPC URL
 
@@ -146,9 +147,8 @@ As with the light node, there are no specific requirements to run an ultra-light
 
 Bee will start in ultra-light mode by default, but in order to explicitly configure your node to run as an ultra-light node, use the following options:
 
-- Set `full-node: false`
-- Set `blockchain-rpc-endpoint` to an empty string "" (or comment it out / remove it).
-- Set `swap-enable: false`
+- Set `node-mode: ultra-light`
+- Leave `swap-enable` unset or set it to `false`
 
 **Key characteristics:**
 
