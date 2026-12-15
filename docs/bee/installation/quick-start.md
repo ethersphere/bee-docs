@@ -74,6 +74,7 @@ Start Bee with a secure password:
 bee start \
   --password YOUR_SECURE_PASSWORD \
   --verbosity 5 \
+  --node-mode light \
   --swap-enable \
   --api-addr 127.0.0.1:1633 \
   --blockchain-rpc-endpoint https://xdai.fairdatasociety.org

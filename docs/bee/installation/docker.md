@@ -34,8 +34,7 @@ docker run -d --name bee-1 \
   -p 127.0.0.1:1633:1633 \
   -p 1634:1634 \
   -e BEE_API_ADDR=":1633" \
-  -e BEE_FULL_NODE="true" \
-  -e BEE_SWAP_ENABLE="true" \
+  -e BEE_NODE_MODE="full" \
   -e BEE_PASSWORD="flummoxedgranitecarrot" \
   -e BEE_BLOCKCHAIN_RPC_ENDPOINT="https://xdai.fairdatasociety.org" \
   -v bee-1:/home/bee/.bee \
@@ -45,7 +44,7 @@ docker run -d --name bee-1 \
 Here is the same command in a single line in case you run into issues with the line breaks in the command above:
 
 ```bash
-docker run -d --name bee-1 --restart always -p 127.0.0.1:1633:1633 -p 1634:1634 -e BEE_API_ADDR=":1633" -e BEE_FULL_NODE="true" -e BEE_SWAP_ENABLE="true" -e BEE_PASSWORD="flummoxedgranitecarrot" -e BEE_BLOCKCHAIN_RPC_ENDPOINT="https://xdai.fairdatasociety.org" -v bee-1:/home/bee/.bee ethersphere/bee:2.8.5 start
+docker run -d --name bee-1 --restart always -p 127.0.0.1:1633:1633 -p 1634:1634 -e BEE_API_ADDR=":1633" -e BEE_NODE_MODE="full" -e BEE_PASSWORD="flummoxedgranitecarrot" -e BEE_BLOCKCHAIN_RPC_ENDPOINT="https://xdai.fairdatasociety.org" -v bee-1:/home/bee/.bee ethersphere/bee:2.8.5 start
 ```
 
 #### Command explained:
@@ -56,8 +55,7 @@ docker run -d --name bee-1 --restart always -p 127.0.0.1:1633:1633 -p 1634:1634 
 - **`-p 127.0.0.1:1633:1633`**: Exposes the API on port 1633, only accessible locally.
 - **`-p 1634:1634`**: Exposes the P2P port 1634 to the public.
 - **`-e BEE_API_ADDR=":1633"`**: Sets the Bee API to use port 1633.
-- **`-e BEE_FULL_NODE="true"`**: Runs as a full node.
-- **`-e BEE_SWAP_ENABLE="true"`**: Enables the SWAP protocol for payments.
+- **`-e BEE_NODE_MODE="full"`**: Runs as a full node, which also enables the SWAP protocol for payments.
 - **`-e BEE_PASSWORD="flummoxedgranitecarrot"`**: Sets the keystore password, make sure to replace with your own.
 - **`-e BEE_BLOCKCHAIN_RPC_ENDPOINT="https://xdai.fairdatasociety.org"`**: Connects to the Gnosis Chain.
 - **`-v bee-1:/home/bee/.bee`**: Persists node data in the `bee-1` volume.
