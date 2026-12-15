@@ -120,24 +120,11 @@ Batch ID: 985a9296d9497b53ff34c31a4b4bcf06be2fa1c139db54a12e5744cb72174750
 Set `depth` and `amount` yourself when you need exact control over the batch.
 [Setting stamp batch parameters](#setting-stamp-batch-parameters-and-options) explains how to choose them, and the [calculators](#calculators) convert them to and from size and duration.
 
-When interacting with the Bee API directly, `amount` and `depth` are passed as path parameters:
-
-```bash
-curl -s -X POST http://localhost:1633/stamps/<amount>/<depth>
-```
-
-With swarm-cli, they are set using option flags:
-
-```bash
-swarm-cli stamp buy --depth <depth value> --amount <amount value>
-```
-
-And in bee-js, they are the arguments of `bee.stamp.create(amount, depth)`.
-
 <Tabs groupId="tool">
 <TabItem value="api" label="API">
 
 ```bash
+# amount: 4000000000 PLUR per chunk, depth: 17 (the minimum)
 curl -s -X POST http://localhost:1633/stamps/4000000000/17
 ```
 
@@ -149,6 +136,7 @@ curl -s -X POST http://localhost:1633/stamps/4000000000/17
 <TabItem value="swarm-cli" label="swarm-cli">
 
 ```bash
+# amount: 4000000000 PLUR per chunk, depth: 17 (the minimum)
 swarm-cli stamp buy --depth 17 --amount 4000000000 --yes
 ```
 
@@ -170,6 +158,7 @@ import { Bee } from '@ethersphere/bee-js'
 
 const bee = new Bee('http://localhost:1633')
 
+// amount: 4000000000 PLUR per chunk, depth: 17 (the minimum)
 const batchId = await bee.stamp.create('4000000000', 17, { label: 'my-batch' })
 console.log('Batch ID:', batchId.toHex())
 ```
