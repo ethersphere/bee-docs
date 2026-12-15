@@ -126,6 +126,12 @@ Bee buffers up to 256 pending messages per subscription.
 If your client reads messages more slowly than they arrive, Bee discards the oldest pending messages in favor of the newest ones.
 :::
 
+:::info
+From Bee v2.8.4, a node delivers a GSOC message to its subscribers only after it has checked the message's postage stamp and stored the chunk.
+A node that only forwards a message no longer delivers it to its own subscribers.
+Other nodes in the neighborhood may still receive the message later through syncing.
+:::
+
 ## Example Scripts
 
 The service node and writer node scripts below are a minimalistic example of how to use `bee-js` to set up a service node to listen for GSOC messages, and a writer node to send GSOC messages.
