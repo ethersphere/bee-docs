@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 5.0.0
+  version: 5.2.0
   title: Common Data Types
   description: Common data structures and types used throughout the Bee API
 
@@ -124,7 +124,7 @@ components:
       type: object
       properties:
         ref:
-          $ref: "#/components/schemas/SwarmEncryptedReference"
+          $ref: "#/components/schemas/SwarmGranteeListReference"
         historyref:
           $ref: "#/components/schemas/SwarmEncryptedReference"
 
@@ -136,9 +136,17 @@ components:
         balance:
           $ref: "#/components/schemas/BigInt"
         thresholdreceived:
-          $ref: "#/components/schemas/BigInt"
+          description: Not set by this endpoint, always `null`. Payment thresholds per peer are available from `GET /accounting`.
+          type: string
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/BigInt"
         thresholdgiven:
-          $ref: "#/components/schemas/BigInt"
+          description: Not set by this endpoint, always `null`. Payment thresholds per peer are available from `GET /accounting`.
+          type: string
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/BigInt"
 
     Balances:
       type: object
@@ -186,6 +194,7 @@ components:
                 type: integer
               disconnectedPeers:
                 type: array
+                nullable: true
                 items:
                   type: object
                   properties:
@@ -195,6 +204,7 @@ components:
                       $ref: "#/components/schemas/PeerMetricsView"
               connectedPeers:
                 type: array
+                nullable: true
                 items:
                   type: object
                   properties:
@@ -228,9 +238,17 @@ components:
         peer:
           $ref: "#/components/schemas/SwarmAddress"
         lastreceived:
-          $ref: "#/components/schemas/Cheque"
+          description: Null when no cheque has been received from the peer.
+          type: object
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Cheque"
         lastsent:
-          $ref: "#/components/schemas/Cheque"
+          description: Null when no cheque has been sent to the peer.
+          type: object
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Cheque"
 
     ChequebookBalance:
       type: object
@@ -263,9 +281,10 @@ components:
       example: 30.5
 
     EthereumAddress:
+      description: Ethereum address with the `0x` prefix, in EIP-55 checksum case.
       type: string
-      pattern: "^[A-Fa-f0-9]{40}$"
-      example: "36b7efd913ca4cf880b8eeac5093fa27b0825906"
+      pattern: "^0x[A-Fa-f0-9]{40}$"
+      example: "0x36b7EFd913CA4cF880B8eEAc5093FA27B0825906"
 
     FileName:
       type: string
@@ -277,8 +296,18 @@ components:
       maximum: 18446744073709551615
 
     GasPrice:
-      description: Gas price refers to the amount you’re willing to pay for every unit of gas.
+      description: Gas price in wei refers to the amount you’re willing to pay for every unit of gas. Must be between 0 and 1000 gwei.
       type: integer
+      minimum: 0
+      maximum: 1000000000000
+
+    FeePriority:
+      description: Fee priority used to price a transaction from eth_feeHistory.
+      type: string
+      enum:
+        - low
+        - market
+        - aggressive
 
     Hash:
       type: object
@@ -312,8 +341,9 @@ components:
         uid:
           $ref: "#/components/schemas/Uid"
         address:
-          $ref: "#/components/schemas/SwarmAddress"
-          description: Root reference associated with the tag once the upload is finalized; zero value before that.
+          type: string
+          pattern: "^([A-Fa-f0-9]{64})?$"
+          description: Root reference associated with the tag once the upload is finalized; empty string before that.
         startedAt:
           $ref: "#/components/schemas/DateTime"
         split:
@@ -424,10 +454,14 @@ components:
           type: string
         reasons:
           type: array
-          nullable: true
           description: List of reasons for the error message.
           items:
-            type: string
+            type: object
+            properties:
+              field:
+                type: string
+              error:
+                type: string
 
     ReferenceResponse:
       type: object
@@ -590,7 +624,9 @@ components:
         start:
           type: integer
         owner:
-          $ref: "#/components/schemas/EthereumAddress"
+          description: Ethereum address of the batch owner, as lowercase hex without the `0x` prefix.
+          type: string
+          pattern: "^[A-Fa-f0-9]{40}$"
         depth:
           type: integer
         bucketDepth:
@@ -666,6 +702,30 @@ components:
       pattern: "^[A-Fa-f0-9]{128}$"
       example: "36b7efd913ca4cf880b8eeac5093fa27b0825906c600685b6abdd6566e6cfe8f2d2810619d29b5dbefd5d74abce25d58b81b251baddb9c3871cf0d6967deaae2"
 
+    SwarmActReference:
+      description: "Reference encrypted under an ACT access key: the encrypted 64-byte reference, its 16-byte nonce and the version byte 0x10 (version 1). ACT uploads return this form; 64-byte references returned by earlier ACT uploads still decrypt."
+      type: string
+      pattern: "^[A-Fa-f0-9]{162}$"
+      example: "36b7efd913ca4cf880b8eeac5093fa27b0825906c600685b6abdd6566e6cfe8f2d2810619d29b5dbefd5d74abce25d58b81b251baddb9c3871cf0d6967deaae29a1d8b5ce3a1a9d1e2f76c8a3d0e4b5f10"
+
+    SwarmGranteeListReference:
+      description: "Publisher-encrypted grantee list reference: the encrypted 64-byte reference, its 16-byte nonce and the version byte 0x10 (version 1)."
+      type: string
+      pattern: "^[A-Fa-f0-9]{162}$"
+      example: "36b7efd913ca4cf880b8eeac5093fa27b0825906c600685b6abdd6566e6cfe8f2d2810619d29b5dbefd5d74abce25d58b81b251baddb9c3871cf0d6967deaae29a1d8b5ce3a1a9d1e2f76c8a3d0e4b5f10"
+
+    SwarmLegacyGranteeListReference:
+      description: "Grantee list reference without a nonce, as returned before version 1. Accepted for existing grantee lists only."
+      deprecated: true
+      type: string
+      pattern: "^[A-Fa-f0-9]{128}$"
+      example: "36b7efd913ca4cf880b8eeac5093fa27b0825906c600685b6abdd6566e6cfe8f2d2810619d29b5dbefd5d74abce25d58b81b251baddb9c3871cf0d6967deaae2"
+
+    SwarmGranteeListReferenceParam:
+      oneOf:
+        - $ref: "#/components/schemas/SwarmGranteeListReference"
+        - $ref: "#/components/schemas/SwarmLegacyGranteeListReference"
+
     DomainName:
       type: string
       pattern: '^[A-Za-z0-9]+\.[A-Za-z0-9]+$'
@@ -683,6 +743,7 @@ components:
           $ref: "#/components/schemas/BigInt"
         minimumDeposit:
           description: Absent (null) when the stake is known but the price oracle cannot be read, so the commitment gap is unknown.
+          type: string
           nullable: true
           allOf:
             - $ref: "#/components/schemas/BigInt"
@@ -696,6 +757,17 @@ components:
           type: string
         minimumDeposit:
           $ref: "#/components/schemas/BigInt"
+
+    ReceiptTimeoutResponse:
+      type: object
+      description: The transaction was broadcast, but no receipt arrived before the wait timed out. It may still be mined. txHash is omitted when the timed-out transaction was only the token approval, because resending that approval does not complete the operation.
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        txHash:
+          $ref: "#/components/schemas/TransactionHash"
 
     GetWithdrawableResponse:
       type: object
@@ -739,6 +811,7 @@ components:
       oneOf:
         - $ref: "#/components/schemas/SwarmAddress"
         - $ref: "#/components/schemas/SwarmEncryptedReference"
+        - $ref: "#/components/schemas/SwarmActReference"
         - $ref: "#/components/schemas/DomainName"
 
     SwapCashoutResult:
@@ -779,6 +852,18 @@ components:
         transactionHash:
           $ref: "#/components/schemas/TransactionHash"
 
+    TransactionResendResponse:
+      type: object
+      properties:
+        transactionHash:
+          $ref: "#/components/schemas/TransactionHash"
+        nonce:
+          type: integer
+        previousTransactionHashes:
+          type: array
+          items:
+            $ref: "#/components/schemas/TransactionHash"
+
     TransactionInfo:
       type: object
       properties:
@@ -798,6 +883,8 @@ components:
           type: integer
         gasFeeCap:
           $ref: "#/components/schemas/BigInt"
+        feePriority:
+          $ref: "#/components/schemas/FeePriority"
         data:
           type: string
         created:
@@ -903,10 +990,6 @@ components:
         welcomeMessage:
           type: string
 
-    FeedType:
-      type: string
-      pattern: "^(sequence|epoch)$"
-
     IsRetrievableResponse:
       type: object
       properties:
@@ -924,7 +1007,11 @@ components:
       nullable: true
       properties:
         /:
-          $ref: "#/components/schemas/LoggerTreeNode"
+          # Kept free-form on purpose: a $ref back to LoggerTreeNode would make
+          # the schema circular, which breaks tools that dereference the spec.
+          type: object
+          additionalProperties: true
+          description: Child loggers of this node. Same shape as LoggerTreeNode, nested to any depth.
         +:
           type: array
           items:
@@ -956,6 +1043,7 @@ components:
           $ref: "#/components/schemas/LoggerTreeNode"
         loggers:
           type: array
+          nullable: true
           items:
             $ref: "#/components/schemas/Logger"
 
@@ -1167,6 +1255,29 @@ components:
       required: false
       description: "Gas price for transaction"
 
+    GasFeeBumpPercentParameter:
+      in: header
+      name: gas-fee-bump-percent
+      schema:
+        type: integer
+        minimum: 15
+        maximum: 100
+      required: false
+      description: "Raise the fees of the current transaction by this percent, but not below the market price. Without it the fees are the higher of the market price and 15% above the current fees."
+
+    FeePriorityParameter:
+      in: header
+      name: fee-priority
+      schema:
+        $ref: "SwarmCommon.yaml#/components/schemas/FeePriority"
+      required: false
+      description: >
+        Fee priority for this transaction: low, market, or aggressive.
+        A priority outside the node's transaction-fee-priority-min and
+        transaction-fee-priority-max is rejected.
+        It cannot be combined with the gas-price header.
+        When omitted, the node keeps its default gas price suggestion.
+
     GasLimitParameter:
       in: header
       name: gas-limit
@@ -1297,6 +1408,8 @@ components:
       name: swarm-lookahead-buffer-size
       schema:
         type: integer
+        minimum: 0
+        maximum: 4194304
       required: false
       description: >
         Override the lookahead buffer size used during retrieval, in bytes. When unset the node
@@ -1426,36 +1539,60 @@ components:
     "400":
       description: Bad request
       content:
-        application/problem+json:
+        application/json:
           schema:
             $ref: "#/components/schemas/ProblemDetails"
     "401":
       description: Unauthorized
       content:
-        application/problem+json:
+        application/json:
           schema:
             $ref: "#/components/schemas/ProblemDetails"
     "402":
       description: Payment Required
       content:
-        application/problem+json:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    "403":
+      description: Forbidden. Returned for a POST, PUT, PATCH or DELETE request sent by a browser from an origin that is not listed in cors-allowed-origins.
+      content:
+        application/json:
           schema:
             $ref: "#/components/schemas/ProblemDetails"
     "404":
       description: Not Found
       content:
-        application/problem+json:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    "409":
+      description: Conflict
+      content:
+        application/json:
           schema:
             $ref: "#/components/schemas/ProblemDetails"
     "429":
       description: Too many requests
       content:
-        application/problem+json:
+        application/json:
           schema:
             $ref: "#/components/schemas/ProblemDetails"
     "500":
       description: Internal Server Error
       content:
-        application/problem+json:
+        application/json:
           schema:
             $ref: "#/components/schemas/ProblemDetails"
+    "503":
+      description: Service Unavailable
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    "504":
+      description: The transaction was broadcast, but no receipt arrived before the wait timed out. It may still be mined.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ReceiptTimeoutResponse"
