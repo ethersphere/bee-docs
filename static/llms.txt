@@ -21,7 +21,7 @@ This is the documentation for [Swarm](https://www.ethswarm.org/) and its referen
 ## Install and run a Bee node
 
 - [Getting Started](https://docs.ethswarm.org/docs/bee/get-started/getting-started): Overview of node requirements and installation options
-- [Quickstart](https://docs.ethswarm.org/docs/bee/get-started/quick-start): Fastest path to a running Bee node
+- [Quickstart](https://docs.ethswarm.org/docs/bee/get-started/quick-start): Run a Bee full node with the shell script, fund and sync it, and optionally stake xBZZ
 - [Shell Script Install](https://docs.ethswarm.org/docs/bee/install/shell-script-install): Automated install script for Linux
 - [Docker Install](https://docs.ethswarm.org/docs/bee/install/docker): Run Bee in a Docker container
 - [Package Manager Install](https://docs.ethswarm.org/docs/bee/install/package-manager-install): Install via apt, brew, or rpm

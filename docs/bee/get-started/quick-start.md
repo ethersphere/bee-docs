@@ -1,236 +1,156 @@
 ---
 title: Quickstart
 id: quick-start
-description: Accelerates Bee setup with shell script installation and swarm-cli tools enabling rapid node deployment and network interaction.
+description: Run a Bee full node that stores data for Swarm and can earn bandwidth incentives, and optionally stake xBZZ to compete for storage incentives.
 ---
 
-This guide will help you install and run a Bee [light node](./node-types.md) using the [shell script](../install/shell-script.md) install method. After explaining how to install and start the node, the guide then explains how to use the [`swarm-cli` command line tool](../../develop/reference/swarm-cli.md) to find your node's address, fund your node, and fully initialize it so that it is ready interact with the network.
+By the end of this guide you will have a Bee full node running on Swarm.
+A full node shares its disk space with the network, stores the chunks of its neighborhood and can earn bandwidth incentives.
+Staking xBZZ is optional: it lets the node play the [redistribution game](../how-it-works/redistribution-game.md), where it can earn storage incentives.
+To run another [node type](./node-types.md), use a different guide.
+The [Develop Quickstart](../../develop/get-started/quickstart.md) sets up a light node.
+[Swarm Desktop](../../desktop/install.md) starts an ultra-light node by default.
 
-:::tip
-A "light" node can download and upload data from Swarm but does not share its disk space with the network and does not earn rewards. [Learn more](./node-types.md). 
-:::
+## Requirements
 
+- A machine that meets the full node [requirements](./getting-started.md#requirements), including a Gnosis Chain RPC endpoint, and stays online.
+- xDAI and xBZZ on Gnosis Chain to fund the node in step 3.
+  [Fund your node](./fund-your-node.md#token-amounts-by-use-case) lists how much a full node needs, with and without staking.
 
-## Requirements  
+## 1. Install Bee and swarm-cli
 
-- **Linux or macOS** (The shell script installation method does **not** support Windows natively. Windows users can use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).)  
-- [Node.js (v18 or higher)](https://nodejs.org/)
-- [npm (Node Package Manager)](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)  
-- [`curl`](https://curl.se/) or [`wget`](https://www.gnu.org/software/wget/) (Check with `curl --version` or `wget --version`)
-- [~0.20 xBZZ on Gnosis Chain](./fund-your-node.md#how-to-get-xbzz)
-- [~0.01 xDAI on Gnosis Chain](./fund-your-node.md#how-to-get-xdai)
-
-:::info
-Although `BZZ` is the official symbol of the token on both Ethereum and Gnosis Chain, the term `xBZZ` is widely used by the Swarm community and in documentation to indicate that it is BZZ on Gnosis Chain (not Ethereum).
-:::
-
-## Install Bee
-
-Run the shell script using `curl` or `wget`:
-
-
-:::tip
-We specify `TAG=v2.8.3` to indicate which Bee version to install. You can find available versions in the ["releases" section](https://github.com/ethersphere/bee/releases) of the Bee GitHub repo.
-:::
+Install Bee with the shell script:
 
 ```bash
 curl -s https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.3 bash
 ```
 
-OR
+The [shell script install](../install/shell-script.md#run-shell-script) page covers other versions and `wget`.
+To run Bee as a background service instead, use the [package manager install](../install/package-manager.md).
 
-```bash
-wget -q -O - https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.3 bash
-```
-
-Verify installation:
-
-```bash
-bee version
-```
-
-
-
-## Install Swarm-CLI
-
-Requires **Node.js 18+**. Install using **npm**:
+Install [swarm-cli](../../develop/reference/swarm-cli.md), the command line tool for Bee.
+It needs [Node.js](https://nodejs.org/) 18 or later.
 
 ```bash
 npm install --global @ethersphere/swarm-cli
 ```
 
-Verify installation:
-
-```bash
-swarm-cli --version
-```
-
-
-## Start Your Bee Node
-
-Start Bee with a secure password:
+## 2. Start a full node
 
 ```bash
 bee start \
   --password YOUR_SECURE_PASSWORD \
-  --verbosity 5 \
+  --full-node \
   --swap-enable \
   --api-addr 127.0.0.1:1633 \
   --blockchain-rpc-endpoint https://xdai.fairdatasociety.org
 ```
 
-Example output:
+The [node startup commands](../install/shell-script.md#node-startup-commands) explain each flag.
+[RPC endpoint](./getting-started.md#rpc-endpoint) helps you choose the value for `--blockchain-rpc-endpoint`.
 
-```bash
-Welcome to Swarm.... Bzzz Bzzzz Bzzzz
+Bee starts and then waits for funds.
+Its last log line shows the node's Gnosis Chain address:
 
-
-"Share the knowledge" - in memory of ldeffenb
-
-
-                \     /
-            \    o ^ o    /
-              \ (     ) /
-   ____________(%%%%%%%)____________
-  (     /   /  )%%%%%%%(  \   \     )
-  (___/___/__/           \__\___\___)
-     (     /  /(%%%%%%%)\  \     )
-      (__/___/ (%%%%%%%) \___\__)
-              /(       )\
-            /   (%%%%%)   \
-                 (%%%)
-                   !
-
-DISCLAIMER:
-This software is provided to you "as is", use at your own risk and without warranties of any kind.
-It is your responsibility to read and understand how Swarm works and the implications of running this software.
-The usage of Bee involves various risks, including, but not limited to:
-damage to hardware or loss of funds associated with the Ethereum account connected to your node.
-No developers or entity involved will be liable for any claims and damages associated with your use,
-inability to use, or your interaction with other nodes or the software.
-
-"time"="2026-07-07 16:52:59.641444" "level"="info" "logger"="node" "msg"="bee version" "version"="2.8.3-8e9bb914"
-"time"="2026-07-07 16:52:59.793257" "level"="info" "logger"="node" "msg"="swarm public key"
-"public_key"="02d8d7e1ca6b3b43653ae27e35a375dd74e3ce2f40587fd264bc7268ed918650ab"
-"time"="2026-07-07 16:53:00.087534" "level"="info" "logger"="node" "msg"="pss public key" "public_key"="02aaae4ede42f47f48aa5182df4b94039ca71254f44ebc5383d5a67f71fe7e6156"
-"time"="2025-03-04 11:13:10.268479" "level"="info" "logger"="node" "msg"="using ethereum address" "address"="0x003842B26B3dB292Cf84d5969E71c0d1e93F5578"
-"time"="2025-03-04 11:13:10.288418" "level"="info" "logger"="node" "msg"="using overlay address" "address"="fe38346dd89e4211c0e60195ee73e38d2c2ee2fe2b914b771d4ad503cfedbd3c"
-"time"="2025-03-04 11:13:10.288474" "level"="info" "logger"="node" "msg"="starting with an enabled chain backend"
-"time"="2025-03-04 11:13:10.987200" "level"="info" "logger"="node" "msg"="connected to blockchain backend" "version"="Nethermind/v1.30.3+87c86379/linux-x64/dotnet9.0.0"
-"time"="2025-03-04 11:13:11.196067" "level"="info" "logger"="node" "msg"="using chain with network network" "chain_id"=100 "network_id"=1
-"time"="2025-03-04 11:13:11.211976" "level"="info" "logger"="node" "msg"="starting debug & api server" "address"="127.0.0.1:1633"
-"time"="2025-03-04 11:13:11.623998" "level"="info" "logger"="node" "msg"="using default factory address" "chain_id"=100 "factory_address"="0xC2d5A532cf69AA9A1378737D8ccDEF884B6E7420"
-"time"="2025-03-04 11:13:11.675186" "level"="info" "logger"="node/chequebook" "msg"="no chequebook found, deploying new one."
-"time"="2025-03-04 11:13:11.723451" "level"="warning" "logger"="node/chequebook" "msg"="cannot continue until there is at least min xDAI (for Gas) available on address" "min_amount"="0.000250000002" "address"="0x003842B26B3dB292Cf84d5969E71c0d1e93F5578"
+```text
+"level"="warning" "logger"="node/chequebook" "msg"="cannot continue until there is at least min xDAI (for Gas) available on address" "min_amount"="0.000250000002" "address"="0x003842B26B3dB292Cf84d5969E71c0d1e93F5578"
 ```
 
-🎉 Congratulations! You've just successfully installed and started your first Bee node 🐝!
+Leave Bee running and open a new terminal for the next steps.
+If Bee stops before you fund it, start it again with the same command.
 
+## 3. Fund the node and wait for it to sync
 
-## Get Your Node’s Address
+Send xDAI and xBZZ to the node's address on Gnosis Chain.
+[Fund your node](./fund-your-node.md#getting-tokens) explains where to get both tokens.
 
-The final line of the logs in the previous step lets us know that we need to fund our node to continue, and shows our node's Gnosis chain address. Copy the address and save it for the next step:
-
-```bash
-"time"="2025-03-04 11:13:11.723451" "level"="warning" "logger"="node/chequebook" "msg"="cannot continue until there is at least min xDAI (for Gas) available on address" "min_amount"="0.000250000002" "address"="0x003842B26B3dB292Cf84d5969E71c0d1e93F5578"
-```
-
-You can also view your node's addresses any time using the `swarm-cli addresses` command:
+You can also print the address with swarm-cli:
 
 ```bash
 swarm-cli addresses
 ```
 
-Example output:
-
-```bash
+```text
 Node Addresses
 -----------------------------------------------------------------------------------------------------------------------------------
 Ethereum: 0x003842b26b3db292cf84d5969e71c0d1e93f5578
 Overlay: fe38346dd89e4211c0e60195ee73e38d2c2ee2fe2b914b771d4ad503cfedbd3c
-PSS Public Key: 03a3166e04b749ab3d04fda8a41180598ff2eed01a8096fb72d2c7da393a47c46a
-Public Key: 02b19880b8d024eac3bf8afa3fa85b31b72fcfd491cebc6af78ddd85ff97f65416
-Underlay: /ip4/127.0.0.1/tcp/1634/p2p/QmPbXzjN9mzYnpxsMn6ftFvvUuf4VArcmR6oGtpf1mRgWt /ip4/172.25.128.69/tcp/1634/p2p/QmPbXzjN9mzYnpxsMn6ftFvvUuf4VArcmR6oGtpf1mRgWt /ip6/::1/tcp/1634/p2p/QmPbXzjN9mzYnpxsMn6ftFvvUuf4VArcmR6oGtpf1mRgWt
+...
 ```
 
-## Fund Your Node
+Send the funds to the `Ethereum` address.
 
-Send **xDAI** (to pay for transaction fees on Gnosis Chain) and **xBZZ** (for uploads and staking) to your node’s Ethereum address on **Gnosis Chain**.
+Once funded, the node deploys its [chequebook contract](../how-it-works/bandwidth-incentives.md#chequebook-contract) and syncs postage stamp data from Gnosis Chain.
+It then starts in full mode and syncs the chunks its neighborhood stores, which takes the longest.
+[Initialize full node](../install/shell-script.md#initialize-full-node) shows the log lines for each stage.
 
-- **xDAI:** 0.01 xDAI is enough to start a light node
-- **xBZZ:** 0.20 xBZZ is enough to upload a small amount of data
-
-Learn how to [get xDAI and xBZZ](./fund-your-node.md#getting-tokens) if you need some.
-
-:::tip
-If you wait too long to fund your node it may shut itself down. In that case, simply use the same startup command to start the node again.
-:::
-
-## Wait to Sync (~5 Minutes)
-
-After starting and funding a Bee light node for the first time, the node will automatically issue a [transaction](https://gnosisscan.io/tx/0xf8048c4e8020ccef842c9a901e6262e9c06d6f5926ff31bdb7dd9d7274dcf19c) on Gnosis Chain to deploy the node's [chequebook contract](../how-it-works/bandwidth-incentives.md#chequebook-contract).
-
-The node then needs to sync blockchain data before it can buy a postage stamp batch. The process may take **~5 minutes** depending on your RPC provider and network speed. 
-
-You can check your node's syncing progress with the `swarm-cli status` command:
+Check the node's progress:
 
 ```bash
 swarm-cli status
 ```
 
-```bash
+```text
 Bee
 API: http://localhost:1633 [OK]
-Version: 2.8.3-8e9bb914
-Mode: light
+Mode: full
 
 Chainsync
-Block: 39,566,742 / 41,710,807 (Δ 2,144,065)
+Block: 49,734,155 / 49,734,164 (Δ 9)
+Storage Price: 209,111 PLUR / chunk / block
 
 Topology
-ERROR Request failed with status code 503
-
-There may be additional information in the Bee logs.
-```
-
-The `Chainsync` section tells us how many blocks our node has synced so far out of the total Gnosis Chain blocks (and the number after the Δ symbol shows how many blocks still need to be synced):
-
-```bash
-Chainsync
-Block: 33,515,656 / 38,855,407 (Δ 5,339,751)
-```
-
-The `Topology` section will show information about which other nodes your own node is connected with. It will display an `ERROR` until the node is fully initialized.
-
-After several minutes, your node will be fully synced, and can now interact with the Swarm network - we can use `swarm-cli status` again to confirm:
-
-```bash
-swarm-cli status
-```
-
-```bash
-Bee
-API: http://localhost:1633 [OK]
-Version: 2.8.3-8e9bb914
-Mode: light
-
-Chainsync
-Block: 41,711,260 / 41,711,268 (Δ 8)
-
-Topology
-Connected Peers: 156
-Population: 2693
+Connected Peers: 128
+Population: 3863
 Depth: 10
+...
 
-Wallet
-xBZZ: 0.0000000000000000
-xDAI: 0.009787142484816165
+Reserve
+Pullsync rate: 0.00 chunks/s (0.00 MB/s)
+Reserve size: 2,348,080 chunks (8.96 GB)
+Reserve size within radius: 2,348,069 chunks (8.96 GB)
+Reserve capacity doubling: 0 (1 neighbourhood)
 
-Chequebook
-Available xBZZ: 0.0000000000000000
-Total xBZZ: 0.0000000000000000
+Redistribution
+...
+Has sufficient funds: true
+Fully synced: true
+Frozen: false
+...
 ```
 
-## Next Steps
+The node has synced with Gnosis Chain when the `Chainsync` difference (`Δ`) is small and `Topology` lists connected peers.
+It has synced its chunks when `Fully synced` under `Redistribution` is `true`.
 
-With your node now fully synced, you're ready start start learning how to [develop on Swarm](../../develop/get-started/quickstart.md).
+## 4. Stake xBZZ (optional)
+
+Staking deposits xBZZ in the staking contract, so the node can play the redistribution game.
+Read [Staking](../operate/staking.md#minimum-deposit) before you stake: it gives the minimum deposit and the limited cases in which staked xBZZ can be withdrawn.
+
+Stake 10 xBZZ:
+
+```bash
+swarm-cli stake deposit --bzz 10
+```
+
+Check the stake:
+
+```bash
+swarm-cli stake status
+```
+
+```text
+Staked xBZZ: 10.0000000000000000
+Withdrawable staked xBZZ: 0.0000000000000000
+```
+
+The node plays once it is fully synced, has enough xDAI for the game's transactions and is not frozen: the `Redistribution` fields in step 3.
+[Check status](../operate/staking.md#check-status) explains each field.
+
+## Next steps
+
+- [Set target neighborhood](../configure/set-target-neighborhood.md) explains how Bee picks the node's neighborhood and how to choose it yourself.
+- [Monitor your node](../operate/monitoring.md).
+- [Back up](../operate/backups.md) the node's keys, password and data.
+- [Cash out](../operate/cashing-out.md) the bandwidth incentives the node has earned.
+- [Upgrade Bee](../operate/upgrade.md) when a new version comes out.
