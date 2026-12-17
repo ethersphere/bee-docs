@@ -24,7 +24,10 @@ The minimum supported version is currently **v2.8.0**, the release that introduc
 When upgrading across a breaking protocol change, do not skip the release that introduced it.
 Upgrade *through* that version so any one-time data migrations run while they still exist in the code, since Bee removes old migration and compatibility code once a version is no longer supported.
 
-Bee v2.8.4 is **non-disruptive for nodes already on v2.8.0 or later**: it makes no breaking p2p protocol changes and needs no manual migration, so you can upgrade in place using the steps below.
+Bee v2.8.5 is a hotfix release that changes how nodes forward chunks during uploads, which reduces network traffic and node load.
+All nodes should upgrade.
+
+Bee v2.8.5 is **non-disruptive for nodes already on v2.8.0 or later**: it makes no breaking p2p protocol changes and needs no manual migration, so you can upgrade in place using the steps below.
 
 :::danger Staked full nodes: upgrade before 2027-01-05
 On mainnet, the redistribution game moves to a new contract at round 329983 (block 50157416), expected around **2027-01-05 01:13 UTC**.
@@ -34,7 +37,7 @@ See [Redistribution contract change](./staking.md#redistribution-contract-change
 
 :::warning
 **If you are running Bee v2.6.0 or older:** Bee v2.8.1 removed the last of the v2.6.0 backward-compatibility code, so you cannot upgrade directly to v2.8.1 or later.
-Either upgrade stepwise (**v2.6.0 → v2.8.0 → v2.8.4**) so the data migrations run, or reinstall the node fresh on v2.8.4.
+Either upgrade stepwise (**v2.6.0 → v2.8.0 → v2.8.5**) so the data migrations run, or reinstall the node fresh on v2.8.5.
 :::
 
 :::info
@@ -44,7 +47,7 @@ With tracing disabled, nothing changes.
 :::
 
 :::info
-Bee v2.8.4 includes these changes that may affect your setup:
+If you are upgrading from v2.8.3 or older, note that Bee v2.8.4 includes these changes that may affect your setup:
 
 - **Node type option:** The new [`node-mode`](./configuration.md#how-to-set-node-type) option replaces `full-node` and `bootnode-mode`, which are deprecated and stop working in v2.11.0.
   Existing configurations still work, and Bee logs a warning at startup with the options to set and remove.
