@@ -445,8 +445,6 @@ Until then, a configuration without `node-mode` still works: Bee infers the node
 At startup, Bee logs a warning that lists the options to set and the options to remove.
 Follow the whole warning, not only the part that adds `node-mode`.
 For example, `node-mode: full` turns on SWAP and deploys a chequebook, which costs gas, unless you also set `swap-enable: false`.
-
-Before you downgrade to Bee v2.8.3 or earlier, remove `node-mode` from your configuration and set the options it replaced again.
 :::
 
 

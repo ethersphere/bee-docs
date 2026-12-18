@@ -51,7 +51,6 @@ If you are upgrading from v2.8.3 or older, note that Bee v2.8.4 includes these c
 
 - **Node type option:** The new [`node-mode`](./configuration.md#how-to-set-node-type) option replaces `full-node` and `bootnode-mode`, which are deprecated and stop working in v2.11.0.
   Existing configurations still work, and Bee logs a warning at startup with the options to set and remove.
-  Before you downgrade a node to v2.8.3 or earlier, remove `node-mode` from its configuration.
 - **Invalid configurations stop the node:** A configuration that Bee cannot run, such as `reserve-capacity-doubling` on a node that is not a full node, now stops Bee with exit status 1.
 - **Private addresses:** Bee no longer dials peers at private IP addresses unless [`allow-private-cidrs`](./configuration.md#private-network-addresses) is `true`.
   This includes DNS names that resolve to private addresses, so check LAN, docker-compose, and Kubernetes setups.
