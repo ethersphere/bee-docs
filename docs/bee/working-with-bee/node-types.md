@@ -106,8 +106,13 @@ No specific hardware is required to run a light node. It can run well on practic
 To run Bee as a light node, set:
 
 - `node-mode: light`
-- `swap-enable: true`
 - `blockchain-rpc-endpoint` to a valid Gnosis Chain RPC URL
+
+SWAP is optional on a light node, and `node-mode: light` does not turn it on.
+Without SWAP, the node can upload and download only within the free tier.
+To go beyond the free tier, also set `swap-enable: true`.
+Bee then deploys a chequebook, which the node uses to pay other nodes in xBZZ for [bandwidth](./../../concepts/incentives/bandwidth-incentives.md).
+See [Fund Your Node](./../installation/fund-your-node.md#token-amounts-by-use-case) for the xDAI and xBZZ this needs.
 
 **Key characteristics:**
 
