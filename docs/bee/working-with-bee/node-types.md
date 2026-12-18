@@ -72,7 +72,7 @@ To run Bee as a full node, set:
 - `node-mode: full`, which also turns on SWAP, the chequebook, and storage incentives
 - `blockchain-rpc-endpoint` to a valid Gnosis Chain RPC URL
 
-See [How to Set Node Type](./configuration.md#how-to-set-node-type) for the options each mode turns on and for configurations from before Bee v2.8.4.
+See [How to Set Node Type](./configuration.md#how-to-set-node-type) for the options each mode turns on and for what happens to a configuration without `node-mode`.
 
 **Key characteristics:**
 
