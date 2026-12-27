@@ -124,6 +124,8 @@ For VPS/cloud-based setups, connectivity is typically unrestricted.
 
 If your home network happens to be using [CGNAT (Carrier-Grade NAT)](https://en.wikipedia.org/wiki/Carrier-grade_NAT), you may face significant difficulty with setting up your node so it can connect with the rest of the network. Contacting your IP provider may be required. 
 
+To check, compare the WAN address on your router's status page with your public IP address as a website sees it (VPN off). A WAN address between `100.64.0.0` and `100.127.255.255` means your provider uses CGNAT. Another private address means there is a second router in front of yours. [This checker](https://whatismyiper.com/cgnat-check) does the comparison.
+
 ## Installation Methods
 
 ### [Swarm Desktop](./../../desktop/introduction.md)
