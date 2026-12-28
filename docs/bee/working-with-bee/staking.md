@@ -128,21 +128,7 @@ Only stake your xBZZ if you intend to participate as a full node, as withdrawals
 - A [full node](./node-types.md) - see full node [recommend specs](./node-types.md#full-node-specifications).  
 - A [high-performance RPC endpoint](./configuration.md#setting-blockchain-rpc-endpoint) connection to Gnosis Chain.
 - A minimum of 10 xBZZ to be used as ***non-refundable*** stake (the requirement is increased if [reserve doubling](./staking.md#reserve-doubling) is used).
-- Bee v2.8.4 or later from mainnet round 329983 (see [Redistribution contract change in Bee v2.8.4](#redistribution-contract-change-in-bee-v284)).
-
-### Redistribution contract change in Bee v2.8.4
-
-Bee v2.8.4 moves the redistribution game to a new contract, which fixes a flaw in how the old contract checks reveals.
-
-- **Mainnet:** Nodes change to the new contract at round 329983 (block 50157416), expected around 2027-01-05 01:13 UTC.
-  The new contract address on Gnosis Chain is `0xf33A7b949C077b5c88534180B84876E07F8A4d06`.
-- **Testnet:** Nodes changed to a new testnet contract at round 81023, on 2026-12-11.
-
-Before the change round, v2.8.4 nodes keep using the old contract, and from that round they use the new one, without a restart.
-Your stake stays where it is, so you do not need to stake again or change your configuration.
-
-Nodes on older versions keep using the old contract, so they stop taking part in redistribution and earn no rewards until they upgrade.
-For the same reason, do not downgrade a staked node to a version older than v2.8.4 after the change round.
+- Bee v2.8.4 or later.
 
 ### Minimum Deposit
 
