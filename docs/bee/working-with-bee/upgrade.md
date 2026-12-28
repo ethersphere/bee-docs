@@ -18,22 +18,24 @@ From Bee v2.8.3, you can [pause redistribution participation](./staking.md#pause
 
 ## Version compatibility and upgrade path
 
-The Swarm network has a **minimum supported Bee version**.
-The minimum supported version is currently **v2.8.0**, the release that introduced a breaking p2p protocol change, so nodes running an older protocol can no longer connect to the network.
-
-When upgrading across a breaking protocol change, do not skip the release that introduced it.
-Upgrade *through* that version so any one-time data migrations run while they still exist in the code, since Bee removes old migration and compatibility code once a version is no longer supported.
-
-Bee v2.8.5 is a hotfix release that changes how nodes forward chunks during uploads, which reduces network traffic and node load.
-All nodes should upgrade.
-
-Bee v2.8.5 is **non-disruptive for nodes already on v2.8.0 or later**: it makes no breaking p2p protocol changes and needs no manual migration, so you can upgrade in place using the steps below.
+Run Bee v2.8.5 on every node.
+It improves how nodes forward chunks during uploads, which reduces network traffic and node load.
+It also includes the security fixes from v2.8.4.
 
 :::danger Staked full nodes: upgrade before 2027-01-05
 On mainnet, the redistribution game moves to a new contract at round 329983 (block 50157416), expected around **2027-01-05 01:13 UTC**.
-Staked full nodes on versions older than v2.8.4 stop taking part in redistribution at that round and earn no rewards until they upgrade.
-See [Redistribution contract change](./staking.md#redistribution-contract-change-in-bee-v284) for details.
+Only Bee v2.8.4 and later use the new contract.
+From that round, staked full nodes on older versions stop taking part in redistribution and earn no rewards until they upgrade.
+Upgrading is all they need to do: their stake stays where it is.
+See the [v2.8.4 release notes](https://github.com/ethersphere/bee/releases/tag/v2.8.4) for details.
 :::
+
+The oldest version that can connect to the network is **v2.8.0**, which introduced a breaking p2p protocol change.
+Versions before v2.8.4 can still connect, but they lack its security fixes.
+From v2.8.0 or later, you can upgrade to v2.8.5 in place with the steps below: it makes no breaking protocol changes and needs no manual migration.
+
+When upgrading across a breaking protocol change, do not skip the release that introduced it.
+Upgrade *through* that version so any one-time data migrations run while they still exist in the code, since Bee removes old migration and compatibility code once a version is no longer supported.
 
 :::warning
 **If you are running Bee v2.6.0 or older:** Bee v2.8.1 removed the last of the v2.6.0 backward-compatibility code, so you cannot upgrade directly to v2.8.1 or later.
