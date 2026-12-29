@@ -84,7 +84,7 @@ The `Bee.gsocSubscribe` method is used by the service node to establish a WebSoc
 You can also subscribe to a GSOC address directly through the <a href="/api/#tag/GSOC" target="_blank" rel="noopener noreferrer">`/gsoc/subscribe/{address}`</a> WebSocket endpoint.
 Bee sends each incoming GSOC message as one binary WebSocket message.
 
-Starting with Bee v2.8.3, two options control what each message contains.
+Two options control what each message contains.
 Set them as request headers, or as query parameters for clients that can't set headers, such as a browser `WebSocket`.
 If both are set, the query parameter takes precedence.
 
@@ -124,6 +124,12 @@ ws.onmessage = (event) => {
 :::info
 Bee buffers up to 256 pending messages per subscription.
 If your client reads messages more slowly than they arrive, Bee discards the oldest pending messages in favor of the newest ones.
+:::
+
+:::info
+A node delivers a GSOC message to its subscribers only after it has checked the message's postage stamp and stored the chunk.
+A node that only forwards a message does not deliver it to its own subscribers.
+Other nodes in the neighborhood may still receive the message later through syncing.
 :::
 
 ## Example Scripts

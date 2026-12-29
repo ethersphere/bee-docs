@@ -82,7 +82,7 @@ curl -s  http://localhost:1633/status | jq
 - `"beeMode"` - The mode of your node, can be `"full"`, `"light"`, or `"ultraLight"`.
 - `"reserveSize"` - The number of chunks your node is currently storing in its reserve. This value should be roughly similar across nodes in the network. It should be identical for nodes within the same neighborhood.
 - `"reserveSizeWithinRadius"` - The number of chunks your node is currently storing which fall within its storage radius.
-- `"pullsyncRate"` - The rate at which your node is currently syncing chunks from other nodes in the network.
+- `"pullsyncRate"` - The rate at which your node is currently syncing chunks from other nodes in the network. It counts only chunks within the node's storage radius.
 - `"storageRadius"` - The storage radius (radius of responsibility ) is the proximity order of chunks for which your node is responsible for storing. It should generally match the radius shown on [Swarmscan](https://swarmscan.io/neighborhoods).
 - `"connectedPeers"` - The number of peers your node is connected to.
 - `"neighborhoodSize"` - The number of total neighbors in your neighborhood, not including your own node. The more nodes in your neighborhood, the lower your chance of winning rewards as a staking node.
@@ -327,7 +327,7 @@ curl -s http://localhost:1633/redistributionstate | jq
 * `"reward"` - The total all-time reward in PLUR earned by your node.
 * `"fees"` - The total amount in fees paid by your node denominated in xDAI wei.
 * `"isHealthy"` - a check of whether your node’s storage radius is the same as the most common radius from among its peer nodes
-* `"enabled"` - Whether your node will commit in new rounds of the redistribution game. From Bee v2.8.3, you can pause and resume participation with a `PATCH` request to this endpoint (see [Pause Redistribution Participation](./staking.md#pause-redistribution-participation)).
+* `"enabled"` - Whether your node will commit in new rounds of the redistribution game. You can pause and resume participation with a `PATCH` request to this endpoint (see [Pause Redistribution Participation](./staking.md#pause-redistribution-participation)).
 * `"hasCommittedThisRound"` - Whether your node has committed in the current round. If this is `false`, you can shut down your node without the risk of being frozen.
 * `"hasRevealedThisRound"` - Whether your node has revealed in the current round. After your node commits, it must reveal before it's safe to shut down.
 
@@ -590,7 +590,7 @@ curl -s http://localhost:1633/health | jq
 ```json
 {
   "status": "ok",
-  "version": "2.8.3-8e9bb914",
+  "version": "2.8.5-8e9bb914",
   "apiVersion": "8.2.1"
 }
 ```

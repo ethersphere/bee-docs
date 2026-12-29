@@ -10,7 +10,7 @@ You may build the Bee client software directly from the [source](https://github.
 
 Prerequisites for installing directly from source are:
 
--  **go** - download the latest release from [go.dev](https://go.dev/dl).
+-  **go** - download the latest release from [go.dev](https://go.dev/dl). Bee v2.8.5 needs Go 1.27.4 or later.
 -  **git** - download from [git-scm.com](https://git-scm.com/).
 -  **make** - [make](https://www.gnu.org/software/make/) is usually included by default in most UNIX operating systems, and can be installed and used on almost any other operating system where it is not included by default.
 
@@ -32,7 +32,7 @@ Prerequisites for installing directly from source are:
 3. Checkout the required version:
 
    ```bash
-   git checkout v2.8.3
+   git checkout v2.8.5
    ```
 
 4. Build the binary:
@@ -48,7 +48,7 @@ Prerequisites for installing directly from source are:
    ```
 
    ```
-   2.8.3
+   2.8.5
    ```
 
 6. (optional) Additionally, you may also like to move the Bee binary to somewhere in your `$PATH`

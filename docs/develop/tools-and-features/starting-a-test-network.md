@@ -25,7 +25,8 @@ swap-enable: false
 mainnet: false
 blockchain-rpc-endpoint: https://sepolia.dev.fairdatasociety.org
 verbosity: 5
-full-node: true 
+node-mode: full
+allow-private-cidrs: true
 ```
 
 **config_2.yaml**
@@ -42,7 +43,8 @@ swap-enable: false
 mainnet: false
 blockchain-rpc-endpoint: https://sepolia.dev.fairdatasociety.org
 verbosity: 5
-full-node: true 
+node-mode: full
+allow-private-cidrs: true
 ```
 
 Note that for each node, we provide a different `api-addr`. If we had not specified different addresses here, we
@@ -61,7 +63,8 @@ peers before it begins its own journey to find friends in the
 Swarm. In Swarm any node can be used as a bootnode. Later, we will
 use our first node as the bootnode for our other node(s), but for now we leave this option blank.
 
-We have set `mainnet` to false so that our node runs on the Sepolia testnet, and we provide an RPC endpoint for Sepolia in the `blockchain-rpc-endpoint` option. We have also set `full-node` and `swap-enable` to `true` so that we can run full nodes.
+We have set `mainnet` to false so that our node runs on the Sepolia testnet, and we provide an RPC endpoint for Sepolia in the `blockchain-rpc-endpoint` option. We have also set `node-mode` to `full` so that we can run full nodes, and `swap-enable` to `false` so that they do not deploy chequebooks.
+Because the nodes connect to each other over `127.0.0.1`, which Bee treats as a private address, we set `allow-private-cidrs` to `true`.
 
 Log verbosity has been set to level 5 with the `verbosity` option. By setting it at the highest level of 5, we make sure all important information is shown in our logs. Setting this is optional.
 
@@ -136,7 +139,8 @@ welcome-message: "Bzz Bzz Bzz"
 swap-enable: false
 blockchain-rpc-endpoint: https://sepolia.dev.fairdatasociety.org
 verbosity: 5
-full-node: true 
+node-mode: full
+allow-private-cidrs: true
 ```
 
 Now, we can shut our second node and reboot with the new configuration.

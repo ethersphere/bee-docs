@@ -128,10 +128,11 @@ Only stake your xBZZ if you intend to participate as a full node, as withdrawals
 - A [full node](./node-types.md) - see full node [recommend specs](./node-types.md#full-node-specifications).  
 - A [high-performance RPC endpoint](./configuration.md#setting-blockchain-rpc-endpoint) connection to Gnosis Chain.
 - A minimum of 10 xBZZ to be used as ***non-refundable*** stake (the requirement is increased if [reserve doubling](./staking.md#reserve-doubling) is used).
+- Bee v2.8.4 or later.
 
 ### Minimum Deposit
 
-Starting with Bee v2.8.3, the [`GET /stake`](/api/#tag/Staking/paths/~1stake/get) endpoint also returns `minimumDeposit`, the smallest amount in [PLUR](./../../references/glossary.md#plur) that your node can deposit as its next stake:
+The [`GET /stake`](/api/#tag/Staking/paths/~1stake/get) endpoint also returns `minimumDeposit`, the smallest amount in [PLUR](./../../references/glossary.md#plur) that your node can deposit as its next stake:
 
 ```bash
 curl -s http://localhost:1633/stake | jq
@@ -191,6 +192,7 @@ curl -X GET http://localhost:1633/redistributionstate | jq
 * `"hasSufficientFunds": <bool>` - Shows whether the node has enough xDAI balance to submit at least five storage incentives redistribution related transactions.  If `false` the node will not be permitted to participate in next round.
 * `"isFrozen": <bool>` - Shows node frozen status.
 * `"isFullySynced": <bool>` - Shows whether node's localstore has completed full historical syncing with all connected peers.
+  It covers only the node's storage radius, and a node with [reserve doubling](#reserve-doubling) can take part in a round while it is `false`.
 * `"phase": <string>` - Current phase of [redistribution game](./../../concepts/incentives/redistribution-game.md) (`commit`, `reveal`, or `claim`).
 * `"round": <integer>` - Current round of redistribution game. The round number is determined by dividing the current Gnosis Chain block height by the number of blocks in one round. One round takes 152 blocks, so using the "block" output from the example above we can confirm that the round number is 176319 (block 26800488 / 152 blocks = round 176319).   
 * `"lastWonRound": <integer>` - Number of round last won by this node.
@@ -206,7 +208,7 @@ curl -X GET http://localhost:1633/redistributionstate | jq
 
 :::warning
 Do not shut down or update your node during an active redistribution round as it may cause them to lose out on winnings or become frozen. To see if your node is playing the current round, check if `lastPlayedRound` equals `round` in the output from the [`/redistributionstate` endpoint](/api/#tag/RedistributionState/paths/~1redistributionstate/get).
-From Bee v2.8.3, you can [pause participation](#pause-redistribution-participation) to find a safe moment to shut down.
+You can [pause participation](#pause-redistribution-participation) to find a safe moment to shut down.
 :::
 
 You should also check the [`/status`](/api/#tag/Node-Status/paths/~1status/get) endpoint: 
@@ -241,7 +243,7 @@ If your node is not operating properly such as getting frozen or not participati
 
 ### Pause Redistribution Participation
 
-Starting with Bee v2.8.3, you can stop a full node from committing in new redistribution rounds without restarting it, for example before planned maintenance.
+You can stop a full node from committing in new redistribution rounds without restarting it, for example before planned maintenance.
 Send a `PATCH` request to the [`/redistributionstate`](/api/#tag/RedistributionState) endpoint:
 
 ```bash
@@ -352,6 +354,10 @@ curl -s  http://localhost:1633/stake | jq
 After ensuring the node has at least 20 xBZZ staked and the `reserve-capacity-doubling` option has been set to `1`, restart the node.
 
 After restarting your node, it should then begin syncing chunks from its sister neighborhood. 
+
+Filling the sister neighborhood can take hours.
+The node only needs to be synced in the part of its reserve that a round samples, so it keeps taking part in rounds while the rest fills.
+After the last new chunk arrives, the node becomes eligible again in about 10 minutes.
 
 The `/status/neighborhoods` endpoint can be used to confirm that the node has doubled its reserve and is now syncing with its sister neighborhood:
 
@@ -555,12 +561,12 @@ curl -s http://localhost:1633/health | jq
 
 To confirm a successful update, check that the value for the `"version"` field in the results corresponds to the version number of the [latest](https://github.com/ethersphere/bee/releases/latest) Bee release. 
 
-For example, if the latest version was 2.8.3, it would look like this:
+For example, if the latest version was 2.8.5, it would look like this:
 
 ```json
 {
   "status": "ok",
-  "version": "2.8.3-8e9bb914",
+  "version": "2.8.5-8e9bb914",
   "apiVersion": "8.2.1"
 }
 ```

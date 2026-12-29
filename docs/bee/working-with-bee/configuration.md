@@ -54,81 +54,87 @@ Usage:
   bee printconfig [flags]
 
 Flags:
-      --allow-private-cidrs                      allow to advertise private CIDRs to the public network
-      --api-addr string                          HTTP API listen address (default "127.0.0.1:1633")
-      --autotls-ca-endpoint string               autotls certificate authority endpoint (default "https://acme-v02.api.letsencrypt.org/directory")
-      --autotls-domain string                    autotls domain (default "libp2p.direct")
-      --autotls-registration-endpoint string     autotls registration endpoint (default "https://registration.libp2p.direct")
-      --block-sync-interval uint                 block number cache sync interval in blocks (default 10)
-      --block-time uint                          chain block time (default 5)
-      --blockchain-rpc-dial-timeout duration     blockchain rpc TCP dial timeout (default 30s)
-      --blockchain-rpc-endpoint string           rpc blockchain endpoint
-      --blockchain-rpc-idle-timeout duration     blockchain rpc idle connection timeout (default 1m30s)
-      --blockchain-rpc-keepalive duration        blockchain rpc TCP keepalive interval (default 30s)
-      --blockchain-rpc-tls-timeout duration      blockchain rpc TLS handshake timeout (default 10s)
-      --bootnode strings                         initial nodes to connect to (default [/dnsaddr/mainnet.ethswarm.org])
-      --bootnode-mode                            cause the node to always accept incoming connections
-      --bzz-token-address string                 bzz token contract address
-      --cache-capacity uint                      cache capacity in chunks, multiply by 4096 to get approximate capacity in bytes (default 1000000)
-      --cache-retrieval                          enable forwarded content caching (default true)
-      --chequebook-enable                        enable chequebook (default true)
-      --chequebook-min-balance string            minimum chequebook token balance required for verification, in token small units (default 11 BZZ) (default "110000000000000000")
-      --chequebook-verification                  reject full-node hive/handshake records that carry no chequebook address
-      --cors-allowed-origins strings             origins with CORS headers enabled
-      --data-dir string                          data directory (default "/home/bee/.bee")
-      --db-block-cache-capacity uint             size of block cache of the database in bytes (default 33554432)
-      --db-disable-seeks-compaction              disables db compactions triggered by seeks (default true)
-      --db-open-files-limit uint                 number of open files allowed by database (default 200)
-      --db-write-buffer-size uint                size of the database write buffer in bytes (default 33554432)
-      --full-node                                cause the node to start in full mode
-      --gas-limit-fallback uint                  gas limit fallback when estimation fails for contract transactions (default 900000)
-  -h, --help                                     help for printconfig
-      --mainnet                                  triggers connect to main net bootnodes. (default true)
-      --minimum-gas-tip-cap uint                 minimum gas tip cap in wei for transactions, 0 means use suggested gas tip cap
-      --minimum-storage-radius uint              minimum radius storage threshold
-      --nat-addr string                          NAT exposed address
-      --nat-wss-addr string                      WSS NAT exposed address
-      --neighborhood-suggester string            suggester for target neighborhood (default "https://api.swarmscan.io/v1/network/neighborhoods/suggestion")
-      --network-id uint                          ID of the Swarm network (default 1)
-      --p2p-addr string                          P2P listen address (default ":1634")
-      --p2p-ws-enable                            enable P2P WebSocket transport
-      --p2p-wss-addr string                      p2p wss address (default ":1635")
-      --p2p-wss-enable                           Enable Secure WebSocket P2P connections
-      --password string                          password for decrypting keys
-      --password-file string                     path to a file that contains password for decrypting keys
-      --payment-early-percent int                percentage below the peers payment threshold when we initiate settlement (default 50)
-      --payment-threshold string                 threshold in BZZ where you expect to get paid from your peers (default "13500000")
-      --payment-tolerance-percent int            excess debt above payment threshold in percentages where you disconnect from your peer (default 25)
-      --postage-stamp-address string             postage stamp contract address
-      --postage-stamp-start-block uint           postage stamp contract start block number
-      --postage-sync-block-range uint            maximum number of blocks per eth_getLogs request when syncing postage contract events (default 1000)
-      --pprof-mutex                              enable pprof mutex profile
-      --pprof-profile                            enable pprof block profile
-      --price-oracle-address string              price oracle contract address
-      --redistribution-address string            redistribution contract address
-      --reserve-capacity-doubling int            reserve capacity doubling
-      --resolver-options strings                 ENS compatible API endpoint for a TLD and with contract address, can be repeated, format [tld:][contract-addr@]url
-      --resync                                   forces the node to resync postage contract data
-      --skip-postage-snapshot                    skip postage snapshot
-      --staking-address string                   staking contract address
-      --statestore-cache-capacity uint           lru memory caching capacity in number of statestore entries (default 100000)
-      --static-nodes strings                     protect nodes from getting kicked out on bootnode
-      --storage-incentives-enable                enable storage incentives feature (default true)
-      --swap-enable                              enable swap
-      --swap-factory-address string              swap factory addresses
-      --swap-initial-deposit string              initial deposit if deploying a new chequebook (default "0")
-      --target-neighborhood string               neighborhood to target in binary format (ex: 111111001) for mining the initial overlay
-      --tracing-enable                           enable tracing
-      --tracing-endpoint string                  endpoint to send tracing data (default "127.0.0.1:6831")
-      --tracing-host string                      host to send tracing data
-      --tracing-port string                      port to send tracing data
-      --tracing-service-name string              service name identifier for tracing (default "bee")
-      --transaction-debug-mode                   skips the gas estimate step for contract transactions
-      --use-simd-hashing                         use SIMD BMT hasher (available only on linux amd64 platforms)
-      --verbosity string                         log verbosity level 0=silent, 1=error, 2=warn, 3=info, 4=debug, 5=trace (default "info")
-      --warmup-time duration                     maximum node warmup duration; proceeds when stable or after this time (default 5m0s)
-      --welcome-message string                   send a welcome message string during handshakes
-      --withdrawal-addresses-whitelist strings   withdrawal target addresses
+      --allow-private-cidrs                       allow to advertise private CIDRs to the public network and to dial peers at private addresses, including DNS names that resolve to them
+      --api-addr string                           HTTP API listen address (default "127.0.0.1:1633")
+      --autotls-ca-endpoint string                autotls certificate authority endpoint (default "https://acme-v02.api.letsencrypt.org/directory")
+      --autotls-domain string                     autotls domain (default "libp2p.direct")
+      --autotls-registration-endpoint string      autotls registration endpoint (default "https://registration.libp2p.direct")
+      --block-sync-interval uint                  block number cache sync interval in blocks (default 10)
+      --block-time uint                           chain block time (default 5)
+      --blockchain-rpc-dial-timeout duration      blockchain rpc TCP dial timeout (default 30s)
+      --blockchain-rpc-endpoint string            rpc blockchain endpoint
+      --blockchain-rpc-idle-timeout duration      blockchain rpc idle connection timeout (default 1m30s)
+      --blockchain-rpc-keepalive duration         blockchain rpc TCP keepalive interval (default 30s)
+      --blockchain-rpc-tls-timeout duration       blockchain rpc TLS handshake timeout (default 10s)
+      --bootnode strings                          initial nodes to connect to (default [/dnsaddr/mainnet.ethswarm.org])
+      --bps-broker                                enable the bps broker (requires full node)
+      --bzz-token-address string                  bzz token contract address
+      --cache-capacity uint                       cache capacity in chunks, multiply by 4096 to get approximate capacity in bytes (default 1000000)
+      --cache-retrieval                           enable forwarded content caching (default true)
+      --chequebook-enable                         enable chequebook (default true)
+      --chequebook-min-balance string             minimum chequebook token balance required for verification, in token small units (default 11 BZZ) (default "110000000000000000")
+      --chequebook-verification                   reject full-node hive/handshake records that carry no chequebook address
+      --cors-allowed-origins strings              origins with CORS headers enabled
+      --data-dir string                           data directory (default "/home/bee/.bee")
+      --db-block-cache-capacity uint              size of block cache of the database in bytes (default 33554432)
+      --db-disable-seeks-compaction               disables db compactions triggered by seeks (default true)
+      --db-open-files-limit uint                  number of open files allowed by database (default 200)
+      --db-write-buffer-size uint                 size of the database write buffer in bytes (default 33554432)
+      --fee-history-block-count uint              eth_feeHistory block count for fee hints; values above 1000 are capped (default 100)
+      --gas-limit-fallback uint                   gas limit fallback when estimation fails for contract transactions (default 900000)
+  -h, --help                                      help for printconfig
+      --log-caller                                add caller file:line to log lines (development only)
+      --mainnet                                   triggers connect to main net bootnodes. (default true)
+      --minimum-gas-tip-cap uint                  minimum gas tip cap in wei for transactions, 0 means use suggested gas tip cap
+      --minimum-storage-radius uint               minimum radius storage threshold
+      --nat-addr string                           NAT exposed address
+      --nat-wss-addr string                       WSS NAT exposed address
+      --neighborhood-suggester string             suggester for target neighborhood (default "https://api.swarmscan.io/v1/network/neighborhoods/suggestion")
+      --network-id uint                           ID of the Swarm network (default 1)
+      --node-mode string                          node operational mode: full, light, ultra-light, or bootnode (unset: inferred from deprecated full-node, bootnode-mode and blockchain-rpc-endpoint)
+      --p2p-addr string                           P2P listen address (default ":1634")
+      --p2p-ws-enable                             enable P2P WebSocket transport
+      --p2p-wss-addr string                       p2p wss address (default ":1635")
+      --p2p-wss-enable                            Enable Secure WebSocket P2P connections
+      --password string                           password for decrypting keys
+      --password-file string                      path to a file that contains password for decrypting keys
+      --payment-early-percent int                 percentage below the peers payment threshold when we initiate settlement (default 50)
+      --payment-threshold string                  threshold in BZZ where you expect to get paid from your peers (default "13500000")
+      --payment-tolerance-percent int             excess debt above payment threshold in percentages where you disconnect from your peer (default 25)
+      --postage-snapshot-file string              path to a postage batch snapshot (NDJSON, optionally gzip-compressed); overrides the embedded snapshot
+      --postage-stamp-address string              postage stamp contract address
+      --postage-stamp-start-block uint            postage stamp contract start block number
+      --postage-sync-block-range uint             maximum number of blocks per eth_getLogs request when syncing postage contract events (default 1000)
+      --pprof-mutex                               enable pprof mutex profile
+      --pprof-profile                             enable pprof block profile
+      --price-oracle-address string               price oracle contract address
+      --redistribution-address string             redistribution contract address
+      --redistribution-game-fee-priority string   fee priority for redistribution game transactions (low, market, aggressive); empty keeps the default tip suggestion
+      --reserve-capacity-doubling int             reserve capacity doubling
+      --resolver-options strings                  ENS compatible API endpoint for a TLD and with Universal Resolver address, can be repeated, format [tld:][contract-addr@]url. Default contract is the ENS Universal Resolver, not the registry
+      --resync                                    forces the node to resync postage contract data
+      --skip-postage-snapshot                     skip postage snapshot
+      --staking-address string                    staking contract address
+      --statestore-cache-capacity uint            lru memory caching capacity in number of statestore entries (default 100000)
+      --static-nodes strings                      protect nodes from getting kicked out on bootnode
+      --storage-incentives-enable                 enable storage incentives feature (default true)
+      --swap-enable                               enable swap
+      --swap-factory-address string               swap factory addresses
+      --swap-initial-deposit string               initial deposit if deploying a new chequebook (default "0")
+      --target-neighborhood string                neighborhood to target in binary format (ex: 111111001) for mining the initial overlay
+      --tracing-enable                            enable tracing
+      --tracing-endpoint string                   endpoint to send tracing data (default "127.0.0.1:6831")
+      --tracing-host string                       host to send tracing data
+      --tracing-port string                       port to send tracing data
+      --tracing-service-name string               service name identifier for tracing (default "bee")
+      --transaction-debug-mode                    skips the gas estimate step for contract transactions
+      --transaction-fee-priority-max string       maximum Fee-Priority header on API requests (low, market, aggressive); does not apply to redistribution (default "aggressive")
+      --transaction-fee-priority-min string       minimum Fee-Priority header on API requests (low, market, aggressive); does not apply to redistribution (default "low")
+      --use-simd-hashing                          use SIMD BMT hasher (available only on linux amd64 platforms)
+      --verbosity string                          log verbosity level 0=silent, 1=error, 2=warn, 3=info, 4=debug, 5=trace (default "info")
+      --warmup-time duration                      maximum node warmup duration; proceeds when stable or after this time (default 5m0s)
+      --welcome-message string                    send a welcome message string during handshakes
+      --withdrawal-addresses-whitelist strings    withdrawal target addresses
 
 Global Flags:
       --config string   config file (default is $HOME/.bee.yaml)
@@ -160,7 +166,7 @@ bee printconfig
 ```
 
 ```yaml
-# allow to advertise private CIDRs to the public network
+# allow to advertise private CIDRs to the public network and to dial peers at private addresses, including DNS names that resolve to them
 allow-private-cidrs: false
 # HTTP API listen address
 api-addr: 127.0.0.1:1633
@@ -187,8 +193,10 @@ blockchain-rpc-tls-timeout: 10s
 # initial nodes to connect to
 bootnode:
 - /dnsaddr/mainnet.ethswarm.org
-# cause the node to always accept incoming connections
+# cause the node to always accept incoming connections (deprecated: use --node-mode=bootnode)
 bootnode-mode: false
+# enable the bps broker (requires full node)
+bps-broker: false
 # bzz token contract address
 bzz-token-address: ""
 # cache capacity in chunks, multiply by 4096 to get approximate capacity in bytes
@@ -215,12 +223,16 @@ db-disable-seeks-compaction: true
 db-open-files-limit: "200"
 # size of the database write buffer in bytes
 db-write-buffer-size: "33554432"
-# cause the node to start in full mode
+# eth_feeHistory block count for fee hints; values above 1000 are capped
+fee-history-block-count: "100"
+# cause the node to start in full mode (deprecated: use --node-mode=full)
 full-node: false
 # gas limit fallback when estimation fails for contract transactions
 gas-limit-fallback: "900000"
 # help for printconfig
 help: false
+# add caller file:line to log lines (development only)
+log-caller: false
 # triggers connect to main net bootnodes.
 mainnet: true
 # minimum gas tip cap in wei for transactions, 0 means use suggested gas tip cap
@@ -235,6 +247,8 @@ nat-wss-addr: ""
 neighborhood-suggester: https://api.swarmscan.io/v1/network/neighborhoods/suggestion
 # ID of the Swarm network
 network-id: "1"
+# node operational mode: full, light, ultra-light, or bootnode (unset: inferred from deprecated full-node, bootnode-mode and blockchain-rpc-endpoint)
+node-mode: ""
 # P2P listen address
 p2p-addr: :1634
 # enable P2P WebSocket transport
@@ -253,6 +267,8 @@ payment-early-percent: 50
 payment-threshold: "13500000"
 # excess debt above payment threshold in percentages where you disconnect from your peer
 payment-tolerance-percent: 25
+# path to a postage batch snapshot (NDJSON, optionally gzip-compressed); overrides the embedded snapshot
+postage-snapshot-file: ""
 # postage stamp contract address
 postage-stamp-address: ""
 # postage stamp contract start block number
@@ -267,9 +283,11 @@ pprof-profile: false
 price-oracle-address: ""
 # redistribution contract address
 redistribution-address: ""
+# fee priority for redistribution game transactions (low, market, aggressive); empty keeps the default tip suggestion
+redistribution-game-fee-priority: ""
 # reserve capacity doubling
 reserve-capacity-doubling: 0
-# ENS compatible API endpoint for a TLD and with contract address, can be repeated, format [tld:][contract-addr@]url
+# ENS compatible API endpoint for a TLD and with Universal Resolver address, can be repeated, format [tld:][contract-addr@]url. Default contract is the ENS Universal Resolver, not the registry
 resolver-options: []
 # forces the node to resync postage contract data
 resync: false
@@ -303,6 +321,10 @@ tracing-port: ""
 tracing-service-name: bee
 # skips the gas estimate step for contract transactions
 transaction-debug-mode: false
+# maximum Fee-Priority header on API requests (low, market, aggressive); does not apply to redistribution
+transaction-fee-priority-max: aggressive
+# minimum Fee-Priority header on API requests (low, market, aggressive); does not apply to redistribution
+transaction-fee-priority-min: low
 # use SIMD BMT hasher (available only on linux amd64 platforms)
 use-simd-hashing: false
 # log verbosity level 0=silent, 1=error, 2=warn, 3=info, 4=debug, 5=trace
@@ -400,13 +422,30 @@ For a deeper dive into each node type and its features and limitations, refer to
 
 ### How to Set Node Type
 
-There are three relevant options which are used to set your node type: `full-node`, `swap-enable`, and `blockchain-rpc-endpoint`. The required option values for each node type are outlined below:
+Set the node type with the `node-mode` option.
+It accepts `full`, `light`, `ultra-light`, or `bootnode` (`bootnode` is only for operators of network bootnodes).
 
-| Node Type        | `full-node` | `swap-enable` | `blockchain-rpc-endpoint` | Functionality                                                                      |
-| ---------------- | ----------- | ------------- | ------------------------- | ---------------------------------------------------------------------------------- |
-| Full Node        | `true`      | `true`        | Required                  | Full functionality, including uploads, downloads, and Swarm network participation. |
-| Light Node       | `false`     | `true`        | Required                  | Supports uploading and downloading only.                                               |
-| Ultra-Light Node | `false`     | `false`       | Not required              | Free-tier downloads only.                                                          |
+| Node Type        | `node-mode`   | `blockchain-rpc-endpoint` | Turned on by the mode                                           | Functionality                                                                      |
+| ---------------- | ------------- | ------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Full Node        | `full`        | Required                  | `swap-enable`, `chequebook-enable`, `storage-incentives-enable` | Full functionality, including uploads, downloads, and Swarm network participation. |
+| Light Node       | `light`       | Required                  | Nothing                                                         | Supports uploading and downloading only.                                           |
+| Ultra-Light Node | `ultra-light` | Not used                  | Nothing                                                         | Free-tier downloads only.                                                          |
+
+You can turn off an option that the mode turns on by setting it to `false`.
+For example, a full node that runs without SWAP needs `swap-enable: false`.
+A light node does not turn on SWAP for you: set `swap-enable: true` and fund the chequebook to upload and download beyond the free bandwidth allowance.
+
+Bee checks the node type options at startup.
+If they conflict, Bee stops with exit status 1.
+For example, `reserve-capacity-doubling` on a node that is not a full node, or `swap-enable: true` on an ultra-light node, stops Bee.
+
+:::info Configurations without `node-mode`
+The older options `full-node` and `bootnode-mode` are deprecated, and `node-mode` is required from Bee v2.11.0.
+Until then, a configuration without `node-mode` still works: Bee infers the node type from `full-node`, `bootnode-mode`, and `blockchain-rpc-endpoint` as earlier versions did.
+At startup, Bee logs a warning that lists the options to set and the options to remove.
+Follow the whole warning, not only the part that adds `node-mode`.
+For example, `node-mode: full` turns on SWAP and deploys a chequebook, which costs gas, unless you also set `swap-enable: false`.
+:::
 
 
 ## Configuration Examples
@@ -429,16 +468,14 @@ Bee nodes can be configured using command-line flags, environment variables, or 
   ```bash
   bee start \
     --password mypassword \
-    --full-node \
-    --swap-enable \
+    --node-mode full \
     --blockchain-rpc-endpoint https://xdai.fairdatasociety.org
   ```
 
   #### Using Environment Variables
   ```bash
   export BEE_PASSWORD="mypassword"
-  export BEE_FULL_NODE="true"
-  export BEE_SWAP_ENABLE="true"
+  export BEE_NODE_MODE="full"
   export BEE_BLOCKCHAIN_RPC_ENDPOINT="https://xdai.fairdatasociety.org"
   bee start
   ```
@@ -446,8 +483,7 @@ Bee nodes can be configured using command-line flags, environment variables, or 
   #### Using YAML Configuration
   ```yaml
   password: mypassword
-  full-node: true
-  swap-enable: true
+  node-mode: full
   blockchain-rpc-endpoint: "https://xdai.fairdatasociety.org"
   ```
   </TabItem>
@@ -460,6 +496,7 @@ Bee nodes can be configured using command-line flags, environment variables, or 
   ```bash
   bee start \
     --password mypassword \
+    --node-mode light \
     --swap-enable \
     --blockchain-rpc-endpoint https://xdai.fairdatasociety.org
   ```
@@ -467,6 +504,7 @@ Bee nodes can be configured using command-line flags, environment variables, or 
   #### Using Environment Variables
   ```bash
   export BEE_PASSWORD="mypassword"
+  export BEE_NODE_MODE="light"
   export BEE_SWAP_ENABLE="true"
   export BEE_BLOCKCHAIN_RPC_ENDPOINT="https://xdai.fairdatasociety.org"
   bee start
@@ -475,6 +513,7 @@ Bee nodes can be configured using command-line flags, environment variables, or 
   #### Using YAML Configuration
   ```yaml
   password: mypassword
+  node-mode: light
   swap-enable: true
   blockchain-rpc-endpoint: "https://xdai.fairdatasociety.org"
   ```
@@ -487,18 +526,21 @@ Bee nodes can be configured using command-line flags, environment variables, or 
   #### Using Command-Line Arguments
   ```bash
   bee start \
-    --password mypassword
+    --password mypassword \
+    --node-mode ultra-light
   ```
 
   #### Using Environment Variables
   ```bash
   export BEE_PASSWORD="mypassword"
+  export BEE_NODE_MODE="ultra-light"
   bee start
   ```
 
   #### Using YAML Configuration
   ```yaml
   password: mypassword
+  node-mode: ultra-light
   ```
   </TabItem>
 
@@ -624,7 +666,7 @@ This is especially useful for operators on paid or rate-limited RPC providers wh
 ### Postage sync block range
 
 Bee syncs postage stamp contract events by requesting logs from your RPC endpoint in fixed block ranges.
-Starting with Bee v2.8.3, the `postage-sync-block-range` option sets the maximum number of blocks in each `eth_getLogs` request:
+The `postage-sync-block-range` option sets the maximum number of blocks in each `eth_getLogs` request:
 
 ```yaml
 # bee.yaml
@@ -691,7 +733,6 @@ bee start \
 
 :::info
 Chequebook verification is an optional defense layer for full node operators who want to avoid connecting to peers that do not maintain a sufficient chequebook balance. 
-It was introduced in Bee v2.8.0.
 :::
 
 ## NAT address
@@ -719,6 +760,84 @@ nat-addr: "123.123.123.123:1634"
 
 Ensure `nat-addr` and `nat-wss-addr` if used are set to valid `host:port` values — invalid values prevent the node from starting.
 
+## Private network addresses
+
+With the default `allow-private-cidrs: false`, Bee does not advertise private IP addresses to the network.
+It also does not dial peers at private addresses, including DNS names that resolve to private addresses.
+
+If your nodes reach each other over a private network, for example on a LAN, with docker-compose, or in Kubernetes, set:
+
+```yaml
+# bee.yaml
+allow-private-cidrs: true
+```
+
+The equivalent flag is `--allow-private-cidrs` and the environment variable is `BEE_ALLOW_PRIVATE_CIDRS`.
+
+## CORS allowed origins
+
+The `cors-allowed-origins` option lists the browser origins that may call the Bee API from a different origin.
+Each entry is a full origin with scheme, host, and port, such as `http://localhost:3000`, and `*` allows every origin.
+
+```yaml
+# bee.yaml
+cors-allowed-origins: ["http://localhost:3000"]
+```
+
+A browser app on an origin that is not listed gets `403` for `POST`, `PUT`, `PATCH`, and `DELETE` requests.
+A page on a different port of the same host counts as a different origin.
+Read requests and requests from clients other than browsers, such as `curl` or a Node.js script, are not affected.
+
+The equivalent flag is `--cors-allowed-origins` and the environment variable is `BEE_CORS_ALLOWED_ORIGINS`.
+
+## Transaction fee priority (Optional)
+
+Bee can set transaction fees from recent network fees, read with `eth_feeHistory` over the last `fee-history-block-count` blocks (default `100`).
+There are three priority levels: `low`, `market`, and `aggressive`.
+Bee uses a level only where you set one:
+
+- API clients choose a level per request with the `Fee-Priority` header, on endpoints that send transactions.
+  `transaction-fee-priority-min` (default `low`) and `transaction-fee-priority-max` (default `aggressive`) limit which levels the header can ask for.
+- Full node operators set the level for redistribution game transactions with `redistribution-game-fee-priority`.
+  Leave it empty to keep the default tip suggestion.
+
+```yaml
+# bee.yaml
+redistribution-game-fee-priority: market
+```
+
+:::warning
+`aggressive` raises the amount of xDAI your node needs to take part in a redistribution round.
+A node that holds less than that amount skips the round.
+:::
+
+## Postage snapshot file (Optional)
+
+Bee ships with a built-in snapshot of postage batch data, so a new node does not need to sync it all from the chain.
+The `postage-snapshot-file` option loads a snapshot from a file instead, such as one made with [batch-export](https://github.com/ethersphere/batch-export).
+The file is NDJSON and can be gzip-compressed.
+
+```yaml
+# bee.yaml
+postage-snapshot-file: /path/to/snapshot.ndjson.gz
+```
+
+## PubSub broker (Optional)
+
+Broker pub/sub (BPS, SWIP-74) carries real-time messages between apps.
+A broker is a full node that relays a channel's messages to the nodes that listen on it.
+It uses bandwidth but stores nothing and spends no postage.
+
+To run your full node as a broker, set:
+
+```yaml
+# bee.yaml
+bps-broker: true
+```
+
+The equivalent flag is `--bps-broker` and the environment variable is `BEE_BPS_BROKER`.
+Apps subscribe through their own node with [`GET /bps/feeds/subscribe/{principal}/{topic}`](/api/#tag/BPS/paths/~1bps~1feeds~1subscribe~1{principal}~1{topic}/get).
+
 ## ENS Resolution (Optional)
 
 The [ENS](https://ens.domains/) domain resolution system is used to host websites on Bee, and in order to use this your Bee must be connected to a mainnet Ethereum blockchain node. We recommend you run your own ethereum node. An option for resource restricted devices is geth+nimbus and a guide can be found [here](https://ethereum-on-arm-documentation.readthedocs.io/en/latest/). Other options include [dappnode](https://dappnode.com/), [nicenode](https://www.nicenode.xyz/), [stereum](https://stereum.net/) and [avado](https://ava.do/). 
@@ -730,6 +849,11 @@ If you do not wish to run your own Ethereum node, you may use a blockchain RPC s
 resolver-options: ["https://mainnet.infura.io/v3/<<your-api-key>>"]
 ```
 
+Bee resolves ENS names through the ENS Universal Resolver.
+A contract address in `resolver-options` (the `contract-addr@` part) is read as a Universal Resolver address, not an ENS registry address.
+Without one, Bee uses the Universal Resolver at `0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe`.
+Names that need off-chain resolution (CCIP-Read) are not supported and return `503`.
+
 ## Sepolia Testnet Configuration 
 
 In order to operate a Bee node on the Sepolia testnet, you need to change `mainnet` to `false`, and provide a valid Sepolia testnet RPC endpoint through the `blockchain-rpc-endpoint` option.
@@ -738,7 +862,7 @@ Here is an example of a full configuration for a testnet full node:
 
 ```yaml
 data-dir: /home/username/bee/sepolia # Specified an alternate "data-dir" for our testnet node data
-full-node: true
+node-mode: full
 mainnet: false # Changed to "false"
 password: password
 blockchain-rpc-endpoint: wss://sepolia.infura.io/ws/v3/<API-KEY> # Replaced the Gnosis Chain RPC with a Sepolia testnet RPC endpoint

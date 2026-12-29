@@ -12,23 +12,34 @@ Bee sure to [back up](./backups.md) your keys and [cash out your cheques](./cash
 
 :::warning
 Nodes should not be shut down or updated in the middle of a round they are playing in as it may cause them to lose out on winnings or become frozen. To see if your node is playing the current round, check if `lastPlayedRound` equals `round` in the output from the [`/redistributionstate` endpoint](/api/#tag/RedistributionState/paths/~1redistributionstate/get). See [staking section](./staking.md) for more information on staking and troubleshooting.
-From Bee v2.8.3, you can [pause redistribution participation](./staking.md#pause-redistribution-participation) to find a safe moment to shut down.
+You can [pause redistribution participation](./staking.md#pause-redistribution-participation) to find a safe moment to shut down.
 :::
 
 
 ## Version compatibility and upgrade path
 
-The Swarm network has a **minimum supported Bee version**.
-The minimum supported version is currently **v2.8.0**, the release that introduced a breaking p2p protocol change, so nodes running an older protocol can no longer connect to the network.
+Run Bee v2.8.5 on every node.
+It improves how nodes forward chunks during uploads, which reduces network traffic and node load.
+It also includes the security fixes from v2.8.4.
+
+:::danger Staked full nodes: upgrade before 2027-01-05
+On mainnet, the redistribution game moves to a new contract at round 329983 (block 50157416), expected around **2027-01-05 01:13 UTC**.
+Only Bee v2.8.4 and later use the new contract.
+From that round, staked full nodes on older versions stop taking part in redistribution and earn no rewards until they upgrade.
+Upgrading is all they need to do: their stake stays where it is.
+See the [v2.8.4 release notes](https://github.com/ethersphere/bee/releases/tag/v2.8.4) for details.
+:::
+
+The oldest version that can connect to the network is **v2.8.0**, which introduced a breaking p2p protocol change.
+Versions before v2.8.4 can still connect, but they lack its security fixes.
+From v2.8.0 or later, you can upgrade to v2.8.5 in place with the steps below: it makes no breaking protocol changes and needs no manual migration.
 
 When upgrading across a breaking protocol change, do not skip the release that introduced it.
 Upgrade *through* that version so any one-time data migrations run while they still exist in the code, since Bee removes old migration and compatibility code once a version is no longer supported.
 
-Bee v2.8.3 is **non-disruptive for nodes already on v2.8.0, v2.8.1, or v2.8.2**: it makes no breaking p2p protocol changes, so you can upgrade in place using the steps below.
-
 :::warning
 **If you are running Bee v2.6.0 or older:** Bee v2.8.1 removed the last of the v2.6.0 backward-compatibility code, so you cannot upgrade directly to v2.8.1 or later.
-Either upgrade stepwise (**v2.6.0 → v2.8.0 → v2.8.3**) so the data migrations run, or reinstall the node fresh on v2.8.3.
+Either upgrade stepwise (**v2.6.0 → v2.8.0 → v2.8.5**) so the data migrations run, or reinstall the node fresh on v2.8.5.
 :::
 
 :::info
@@ -38,10 +49,39 @@ With tracing disabled, nothing changes.
 :::
 
 :::info
-Bee v2.8.3 includes these changes that may affect your setup:
+If you are upgrading from v2.8.3 or older, note that Bee v2.8.4 includes these changes that may affect your setup:
+
+- **Node type option:** The new [`node-mode`](./configuration.md#how-to-set-node-type) option replaces `full-node` and `bootnode-mode`, which are deprecated and stop working in v2.11.0.
+  Existing configurations still work, and Bee logs a warning at startup with the options to set and remove.
+- **Invalid configurations stop the node:** A configuration that Bee cannot run, such as `reserve-capacity-doubling` on a node that is not a full node, now stops Bee with exit status 1.
+- **Private addresses:** Bee no longer dials peers at private IP addresses unless [`allow-private-cidrs`](./configuration.md#private-network-addresses) is `true`.
+  This includes DNS names that resolve to private addresses, so check LAN, docker-compose, and Kubernetes setups.
+- **Browser writes from other origins:** `POST`, `PUT`, `PATCH`, and `DELETE` requests from browser apps on another origin or port get `403` unless the origin is in [`cors-allowed-origins`](./configuration.md#cors-allowed-origins).
+- **ENS:** Bee resolves names through the ENS Universal Resolver.
+  If you pinned an ENS registry address in `resolver-options`, replace it with the Universal Resolver address `0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe` or remove it (see [ENS Resolution](./configuration.md#ens-resolution-optional)).
+- **Direct uploads report sync failures:** Uploads with `Swarm-Deferred-Upload: false`, and `POST /chunks` or `POST /soc` without a tag, return `500 could not sync chunk` when no node in the chunk's neighborhood stores it.
+  Send the upload again.
+  Earlier versions returned `201`.
+- **PSS send failures:** `POST /pss/send` returns `500` when no peer accepted the message and the sending node is itself the closest node to the target.
+  Earlier versions returned `201` for a message that was never delivered.
+- **Content type:** API responses now carry `X-Content-Type-Options: nosniff`, so browsers follow each file's declared content type.
+  Scripts or stylesheets uploaded with the wrong content type may stop loading in the browser, and need to be uploaded again with the correct type.
+- **API changes:** The `/chunks/stream` WebSocket protocol, feed lookups, and ACT reference length changed, and the OpenAPI version is now 9.3.0.
+  If you build on the API directly or generate clients from the spec, read the breaking changes in the release notes.
+- **ACT key wraps:** ACT key wraps no longer reuse a keystream.
+  Content protected with v2.8.3 or older keeps its old key wraps until you upload it again.
+- **Monitoring:** `isFullySynced` in [`/redistributionstate`](./bee-api.md#redistributionstate) and `pullsyncRate` in `/status` now cover only the node's storage radius.
+  `bee_pusher_total_synced` now counts only chunks that were synced, so expect it to drop.
+
+See the [v2.8.4 release notes](https://github.com/ethersphere/bee/releases/tag/v2.8.4) for the full list of changes.
+:::
+
+:::info
+If you are upgrading from v2.8.2 or older, also note that Bee v2.8.3 includes these changes that may affect your setup:
 
 - **One-time reserve migration:** On first start, full nodes re-verify stored chunks that are not content-addressed and remove any that are invalid.
-- **ACT on `/chunks` and `/soc`:** These endpoints no longer accept the `Swarm-Act` header. Use `/bzz` or `/bytes` for ACT uploads (see [Access Control](./../../develop/access-control.md)).
+- **ACT on `/chunks` and `/soc`:** These endpoints now ignore the `Swarm-Act` header. Use `/bzz` or `/bytes` for ACT uploads (see [Access Control](./../../develop/access-control.md)).
+  Data uploaded to `/chunks` or `/soc` with ACT was never access-controlled, so upload it again through `/bzz` or `/bytes`.
 - **Connection metrics:** `bee_libp2p_created_connection_count` and `bee_libp2p_handled_connection_count` now have `transport` and `public` labels. Update dashboards that use `count(...)` on these metrics to use `sum by (...)` instead.
 - **Gas limit fallback:** The `gas-limit-fallback` default has increased from 500000 to 900000.
 - **Postage sync:** The new [`postage-sync-block-range`](./configuration.md#postage-sync-block-range) option limits each postage log request to 1000 blocks by default.

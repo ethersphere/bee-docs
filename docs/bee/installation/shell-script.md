@@ -26,7 +26,7 @@ Below is a step-by-step guide for installing and setting up your Bee node using 
 Run the install shell script using either `curl` or `wget`:
 
 :::caution
-In the example below, the version is specified using `TAG=v2.8.3`. Check the [latest Bee releases](https://github.com/ethersphere/bee/tags) and if needed, update the command to install the most recent version (note that in tags containing "rc," the abbreviation stands for "release candidate", and these versions should be used for testing purposes only). 
+In the example below, the version is specified using `TAG=v2.8.5`. Check the [latest Bee releases](https://github.com/ethersphere/bee/tags) and if needed, update the command to install the most recent version (note that in tags containing "rc," the abbreviation stands for "release candidate", and these versions should be used for testing purposes only). 
 :::
 
 :::info
@@ -59,7 +59,7 @@ values={[
 <TabItem value="curl">
 
 ```bash
-curl -s https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.3 bash
+curl -s https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.5 bash
 ```
 </TabItem>
 <TabItem value="wget">
@@ -67,7 +67,7 @@ curl -s https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TA
 **wget**
 
 ```bash
-wget -q -O - https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.3 bash
+wget -q -O - https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.5 bash
 ```
 </TabItem>
 
@@ -121,34 +121,35 @@ values={[
 ]}>
 
 <TabItem value="full">
-For the full node, we have `--full-node` and `--swap-enable` both enabled, and we've used `--blockchain-rpc-endpoint` to set our RPC endpoint as `https://xdai.fairdatasociety.org`. Your RPC endpoint may differ depending on your setup.
+For the full node, we set `--node-mode full`, which also enables SWAP, and we've used `--blockchain-rpc-endpoint` to set our RPC endpoint as `https://xdai.fairdatasociety.org`. Your RPC endpoint may differ depending on your setup.
 
 ```bash
 bee start \
   --password flummoxedgranitecarrot \
-  --full-node \
-  --swap-enable \
+  --node-mode full \
   --api-addr 127.0.0.1:1633 \
   --blockchain-rpc-endpoint https://xdai.fairdatasociety.org
 ```
 </TabItem>
 <TabItem value="light">
-For the light node, we omit `--full-node`, keeping the rest the same as the full node setup.
+For the light node, we set `--node-mode light` and enable SWAP with `--swap-enable`, keeping the rest the same as the full node setup.
 
 ```bash
 bee start \
   --password flummoxedgranitecarrot \
+  --node-mode light \
   --swap-enable \
   --api-addr 127.0.0.1:1633 \
   --blockchain-rpc-endpoint https://xdai.fairdatasociety.org
 ```
 </TabItem>
 <TabItem value="ultra-light">
- For the ultra-light node, we omit all three of the relevant settings to disable them (since they default to `false`), `--full-node`, `--swap-enable`, and `--blockchain-rpc-endpoint`.
+ For the ultra-light node, we set `--node-mode ultra-light` and omit `--swap-enable` and `--blockchain-rpc-endpoint`.
 
 ```bash
 bee start \
   --password flummoxedgranitecarrot \
+  --node-mode ultra-light \
   --api-addr 127.0.0.1:1633 
 ```
 </TabItem>
@@ -164,9 +165,9 @@ Command explained:
 
 2. **`--password flummoxedgranitecarrot`**: The password to decrypt the private key associated with the node. Replace "flummoxedgranitecarrot" with your actual password.
 
-3. **`--full-node`**: This option enables the node to run in full mode, sharing its disk with the network, and becoming eligible for staking.
+3. **`--node-mode`**: Sets the [node type](./../working-with-bee/configuration.md#how-to-set-node-type): `full`, `light`, or `ultra-light`. In full mode, the node shares its disk with the network and becomes eligible for staking.
 
-4. **`--swap-enable`**: This flag enables SWAP, which is the bandwidth incentives scheme for Swarm. It will initiate a transaction to set up the SWAP chequebook on Gnosis Chain (required for light and full nodes).
+4. **`--swap-enable`**: This flag enables SWAP, which is the bandwidth incentives scheme for Swarm. It will initiate a transaction to set up the SWAP chequebook on Gnosis Chain. Light nodes need it, and full mode enables it for you.
 
 5. **`--api-addr 127.0.0.1:1633`**: Specifies that the Bee API will be accessible locally only via `127.0.0.1` on port `1633` and not accessible to the public. 
 
@@ -380,8 +381,7 @@ After sending the required tokens of ~0.1 xDAI and 10 xBZZ (or a smaller amount 
 ```bash
 bee start \
   --password flummoxedgranitecarrot \
-  --full-node \
-  --swap-enable \
+  --node-mode full \
   --api-addr 127.0.0.1:1633 \
   --blockchain-rpc-endpoint https://xdai.fairdatasociety.org
 ```
@@ -485,8 +485,7 @@ Now we're ready to stake. We'll slightly modify our startup command so that it r
 ```bash
 nohup bee start \
   --password flummoxedgranitecarrot \
-  --full-node \
-  --swap-enable \
+  --node-mode full \
   --api-addr 127.0.0.1:1633 \
   --blockchain-rpc-endpoint https://xdai.fairdatasociety.org > bee.log 2>&1 &
 ```
