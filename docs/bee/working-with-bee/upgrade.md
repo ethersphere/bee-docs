@@ -66,6 +66,8 @@ If you are upgrading from v2.8.3 or older, note that Bee v2.8.4 includes these c
   Scripts or stylesheets uploaded with the wrong content type may stop loading in the browser, and need to be uploaded again with the correct type.
 - **API changes:** The `/chunks/stream` WebSocket protocol, feed lookups, and ACT reference length changed, and the OpenAPI version is now 9.3.0.
   If you build on the API directly or generate clients from the spec, read the breaking changes in the release notes.
+- **ACT key wraps:** ACT key wraps no longer reuse a keystream.
+  Content protected with v2.8.3 or older keeps its old key wraps until you upload it again.
 - **Monitoring:** `isFullySynced` in [`/redistributionstate`](./bee-api.md#redistributionstate) and `pullsyncRate` in `/status` now cover only the node's storage radius.
   `bee_pusher_total_synced` now counts only chunks that were synced, so expect it to drop.
 
@@ -76,7 +78,8 @@ See the [v2.8.4 release notes](https://github.com/ethersphere/bee/releases/tag/v
 If you are upgrading from v2.8.2 or older, also note that Bee v2.8.3 includes these changes that may affect your setup:
 
 - **One-time reserve migration:** On first start, full nodes re-verify stored chunks that are not content-addressed and remove any that are invalid.
-- **ACT on `/chunks` and `/soc`:** These endpoints no longer accept the `Swarm-Act` header. Use `/bzz` or `/bytes` for ACT uploads (see [Access Control](./../../develop/access-control.md)).
+- **ACT on `/chunks` and `/soc`:** These endpoints now ignore the `Swarm-Act` header. Use `/bzz` or `/bytes` for ACT uploads (see [Access Control](./../../develop/access-control.md)).
+  Data uploaded to `/chunks` or `/soc` with ACT was never access-controlled, so upload it again through `/bzz` or `/bytes`.
 - **Connection metrics:** `bee_libp2p_created_connection_count` and `bee_libp2p_handled_connection_count` now have `transport` and `public` labels. Update dashboards that use `count(...)` on these metrics to use `sum by (...)` instead.
 - **Gas limit fallback:** The `gas-limit-fallback` default has increased from 500000 to 900000.
 - **Postage sync:** The new [`postage-sync-block-range`](./configuration.md#postage-sync-block-range) option limits each postage log request to 1000 blocks by default.
