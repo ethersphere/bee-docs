@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 8.2.1
+  version: 9.3.0
   title: Bee API
   description: >-
     API endpoints for interacting with the Swarm network, supporting file
@@ -32,36 +32,12 @@ paths:
       tags:
         - ACT
       parameters:
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmPostageBatchId'
-          name: swarm-postage-batch-id
-          required: true
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmTagParameter'
-          name: swarm-tag
-          required: false
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmPinParameter'
-          name: swarm-pin
-          required: false
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmDeferredUpload'
-          name: swarm-deferred-upload
-          required: false
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmActHistoryAddress'
-          name: swarm-act-history-address
-          required: false
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmRedundancyLevelParameter'
-          name: swarm-redundancy-level
-          required: false
+        - $ref: '#/components/parameters/SwarmPostageBatchId'
+        - $ref: '#/components/parameters/SwarmTagParameter'
+        - $ref: '#/components/parameters/SwarmPinParameter'
+        - $ref: '#/components/parameters/SwarmDeferredUpload'
+        - $ref: '#/components/parameters/SwarmActHistoryAddress'
+        - $ref: '#/components/parameters/SwarmRedundancyLevelParameter'
       requestBody:
         required: true
         content:
@@ -77,6 +53,8 @@ paths:
                 $ref: '#/components/schemas/ActGranteesOperationResponse'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
   /grantee/{address}:
@@ -88,14 +66,10 @@ paths:
         - in: path
           name: address
           schema:
-            $ref: '#/components/schemas/SwarmEncryptedReference'
+            $ref: '#/components/schemas/SwarmGranteeListReferenceParam'
           required: true
           description: Grantee list reference
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmRedundancyLevelParameter'
-          name: swarm-redundancy-level
-          required: false
+        - $ref: '#/components/parameters/SwarmRedundancyLevelParameter'
       responses:
         '200':
           description: OK
@@ -118,39 +92,20 @@ paths:
         - in: path
           name: address
           schema:
-            $ref: '#/components/schemas/SwarmEncryptedReference'
+            $ref: '#/components/schemas/SwarmGranteeListReferenceParam'
           required: true
           description: Grantee list reference
         - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmActHistoryAddress'
           name: swarm-act-history-address
+          schema:
+            $ref: '#/components/schemas/SwarmAddress'
           required: true
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmPostageBatchId'
-          name: swarm-postage-batch-id
-          required: true
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmTagParameter'
-          name: swarm-tag
-          required: false
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmPinParameter'
-          name: swarm-pin
-          required: false
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmDeferredUpload'
-          name: swarm-deferred-upload
-          required: false
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmRedundancyLevelParameter'
-          name: swarm-redundancy-level
-          required: false
+          description: ACT history reference address
+        - $ref: '#/components/parameters/SwarmPostageBatchId'
+        - $ref: '#/components/parameters/SwarmTagParameter'
+        - $ref: '#/components/parameters/SwarmPinParameter'
+        - $ref: '#/components/parameters/SwarmDeferredUpload'
+        - $ref: '#/components/parameters/SwarmRedundancyLevelParameter'
       requestBody:
         required: true
         content:
@@ -166,6 +121,8 @@ paths:
                 $ref: '#/components/schemas/ActGranteesOperationResponse'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
   /bytes:
@@ -202,6 +159,8 @@ paths:
           $ref: '#/components/responses/400'
         '402':
           $ref: '#/components/responses/402'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -237,6 +196,10 @@ paths:
                 format: binary
         '400':
           $ref: '#/components/responses/400'
+        '404':
+          $ref: '#/components/responses/404'
+        '503':
+          $ref: '#/components/responses/503'
         default:
           description: Default response
     head:
@@ -326,6 +289,8 @@ paths:
                 example: bytes */4096
         '500':
           $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
         default:
           description: Default response
   /chunks:
@@ -338,7 +303,7 @@ paths:
         - in: header
           name: swarm-postage-batch-id
           schema:
-            $ref: '#/components/schemas/SwarmPostageBatchId'
+            $ref: '#/components/schemas/SwarmAddress'
           required: false
         - $ref: '#/components/parameters/SwarmPostageStamp'
       requestBody:
@@ -364,31 +329,110 @@ paths:
           $ref: '#/components/responses/400'
         '402':
           $ref: '#/components/responses/402'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
           description: Default response
   /chunks/stream:
     get:
-      summary: Stream chunks for upload
-      description: >-
-        Establishes a WebSocket connection for streaming chunks. Each uploaded
-        chunk receives a binary acknowledgment (`0`). Chunks are sent as binary
-        messages. When a tag is specified, chunks are stored locally and
-        uploaded to the network after the stream closes. Without a tag, chunks
-        are directly uploaded to the network as they arrive.
+      summary: Stream chunk downloads and uploads
+      description: >
+        Establishes a WebSocket connection over which a client pipelines chunk
+        downloads and uploads. Client and node exchange binary Protobuf messages
+        defined by `pkg/api/pb/chunkstream.proto`, one message per WebSocket
+        binary message. Downloads (`GetRequest`) and uploads (`PutRequest`) can
+        be mixed on the same connection.
+
+
+        This replaces the earlier upload-only stream, which took raw `[8-byte
+        span][data]` messages; a client still sending those has its connection
+        closed with `1003`.
+
+
+        - Versioning: a client must offer the `bee-chunk-stream-v1` subprotocol
+        in `Sec-WebSocket-Protocol` and check that the node selected it
+        (`WebSocket.protocol` in browsers) before sending a request. Older nodes
+        serve the upload-only stream on this path and select no subprotocol;
+        they would stamp and push each request as a raw chunk. Some browsers
+        fail the connection on their own when no offered subprotocol is
+        selected, but not all clients do, so check it. The node does not require
+        the subprotocol: a client that does not offer it still connects.
+
+        - Correlation: requests carry no identifier; the chunk address is the
+        key. Each reply echoes the address of its request, and its type
+        (`GetResponse` or `PutResponse`) tells a download reply from an upload
+        reply for the same chunk. A client must not have two requests of the
+        same type for the same address in flight on one connection.
+
+        - `GetRequest`: retrieves a chunk by its 32-byte `Address`, with an
+        optional `CacheOption` (`CACHE_DEFAULT = 0`, `CACHE_DISABLE = 1`,
+        `CACHE_ENABLE = 2`). Answered by a `GetResponse` carrying the chunk in
+        `Data` on success. Encrypted references (64 bytes) are not supported:
+        fetch an encrypted chunk by its address and decrypt it on the client.
+
+        - `PutRequest`: uploads a chunk given its `Address` and `Data`. The
+        `Address` must match the address the node computes from `Data`,
+        otherwise the upload is rejected with `STATUS_BAD_REQUEST`; it also
+        settles whether the data is a CAC or a SOC, so no chunk type is sent.
+        Stamping, in order of precedence: a pre-signed `Stamp` on the request,
+        the request's `BatchId`, then the connection's `Swarm-Postage-Batch-Id`.
+        A pre-signed stamp must be valid for the chunk, including its bucket and
+        index. A connection with `Swarm-Postage-Batch-Id` is pinned to that
+        batch: a `BatchId` or pre-signed `Stamp` from a different batch is
+        rejected with `STATUS_BAD_REQUEST`. The batch is checked for every
+        chunk, so one that expires while the connection is open is no longer
+        used. Answered by a `PutResponse`.
+
+        - Uploads are always direct: `STATUS_OK` confirms that the chunk was
+        pushed to network peers. There is no deferred mode on the stream, so
+        `Swarm-Tag` / `swarm-tag` is rejected with `400` at the handshake.
+
+        - `Status`: `STATUS_UNSPECIFIED = 0` (never sent), `STATUS_OK = 1`,
+        `STATUS_NOT_FOUND = 2` (the node does not have the chunk and the peers
+        it asked did not return it; it may still exist — retry later, a limited
+        number of times), `STATUS_ERROR = 3`, `STATUS_BAD_REQUEST = 4`,
+        `STATUS_BUSY = 5` (queue full — retry with backoff), `STATUS_UNAVAILABLE
+        = 6` (the node ran out of peers to ask, because none was usable or every
+        one was tried; it may or may not exist — retry later, a limited number
+        of times). Neither `STATUS_NOT_FOUND` nor `STATUS_UNAVAILABLE` means the
+        chunk does not exist. Failed replies carry a sanitized `Error` message.
+
+        - Reading replies: clients should read replies while they send requests.
+        A client that stops reading fills the socket, and the node then stops
+        reading its requests until it does.
+
+        - Frame size limit: 8 KiB maximum per WebSocket message.
+
+        - Keepalive: the node pings the client periodically. A connection is
+        closed after 15 minutes without a request, a pong or a ping from the
+        client, so a client that is only waiting for replies stays connected as
+        long as it answers pings (browsers do this automatically).
+
+        - WebSocket Close Codes:
+          - `1000` (Normal Closure): Client-initiated clean disconnect.
+          - `1001` (Going Away): Node is shutting down.
+          - `1003` (Unsupported Data): Non-binary frame, invalid protobuf payload, or a request with no body (which carries no address to reply with).
+          - `1009` (Message Too Big): Message exceeds the 8 KiB size limit.
+          - `1006` (Abnormal Closure): the connection was dropped without a close frame, for example after 15 minutes without a request or a pong.
+        - Fault Tolerance & Recovery: individual chunk errors (e.g. not found,
+        bad request, queue full) are answered with a reply for that address and
+        do not close the stream. `STATUS_BUSY` indicates worker queue
+        saturation; clients should retry with exponential backoff. If the
+        connection drops or is closed, clients should reconnect and re-send
+        every request that received no reply.
       tags:
         - Chunk
       parameters:
-        - $ref: '#/components/parameters/SwarmTagParameter'
         - in: query
-          name: swarm-tag
+          name: cache
           schema:
-            $ref: '#/components/schemas/Uid'
+            type: boolean
           required: false
           description: >-
-            Associate upload with an existing Tag UID (use when WebSocket client
-            cannot set custom headers)
+            Enable or disable chunk caching when downloading (default: true).
+            Overridden by `Swarm-Cache` header if present.
         - in: header
           name: swarm-postage-batch-id
           description: >-
@@ -397,6 +441,7 @@ paths:
           required: false
           schema:
             $ref: '#/components/schemas/SwarmAddress'
+        - $ref: '#/components/parameters/SwarmCache'
       responses:
         '200':
           description: Connection established
@@ -474,6 +519,8 @@ paths:
           $ref: '#/components/responses/400'
         '402':
           $ref: '#/components/responses/402'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -516,6 +563,8 @@ paths:
           $ref: '#/components/responses/404'
         '500':
           $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
         default:
           description: Default response
     head:
@@ -603,6 +652,8 @@ paths:
                 example: bytes */4096
         '500':
           $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
         default:
           description: Default response
   /bzz/{address}/{path}:
@@ -646,14 +697,133 @@ paths:
           $ref: '#/components/responses/404'
         '500':
           $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
+        default:
+          description: Default response
+    head:
+      summary: Retrieve headers with content type and length for the reference
+      description: >
+        Identical to GET on the same reference except that no content is sent,
+        so Range and conditional request headers are honored the same way.
+      tags:
+        - BZZ
+      parameters:
+        - in: path
+          name: address
+          schema:
+            $ref: '#/components/schemas/SwarmReference'
+          required: true
+          description: Swarm address of content
+        - in: path
+          name: path
+          schema:
+            type: string
+          required: true
+          description: Path to the file in the collection.
+        - $ref: '#/components/parameters/SwarmCache'
+        - $ref: '#/components/parameters/SwarmRedundancyStrategyParameter'
+        - $ref: '#/components/parameters/SwarmRedundancyFallbackModeParameter'
+        - $ref: '#/components/parameters/SwarmRedundancyLevelParameter'
+        - $ref: '#/components/parameters/SwarmChunkRetrievalTimeoutParameter'
+        - $ref: '#/components/parameters/SwarmActTimestamp'
+        - $ref: '#/components/parameters/SwarmActPublisher'
+        - $ref: '#/components/parameters/SwarmActHistoryAddress'
+      responses:
+        '200':
+          description: Headers for the content at the reference.
+          headers:
+            Content-Type:
+              description: The MIME type of the resource.
+              schema:
+                type: string
+                example: application/octet-stream
+            Content-Length:
+              description: The size of the retrievable content in bytes.
+              schema:
+                type: integer
+                example: 1024
+            Accept-Ranges:
+              description: Indicates that ranged requests are supported for the reference.
+              schema:
+                type: string
+                example: bytes
+            ETag:
+              description: The reference, as an entity tag.
+              schema:
+                type: string
+            Last-Modified:
+              description: The time the response was generated.
+              schema:
+                type: string
+            Access-Control-Expose-Headers:
+              description: Headers exposed for CORS.
+              schema:
+                type: string
+                example: Content-Disposition
+        '206':
+          description: Headers for the range requested via the Range header.
+          headers:
+            Content-Range:
+              description: The range covered, and the total size of the content.
+              schema:
+                type: string
+                example: bytes 0-1023/4096
+            Content-Length:
+              description: The size of the requested range in bytes.
+              schema:
+                type: integer
+                example: 1024
+        '304':
+          description: The entity tag in If-None-Match matches the reference.
+        '400':
+          $ref: '#/components/responses/400'
+        '404':
+          $ref: '#/components/responses/404'
+        '412':
+          description: A conditional request header was not satisfied.
+        '416':
+          description: The requested range cannot be satisfied.
+          headers:
+            Content-Range:
+              description: The total size of the content.
+              schema:
+                type: string
+                example: bytes */4096
+        '500':
+          $ref: '#/components/responses/500'
         default:
           description: Default response
   /tags:
     get:
       summary: Get list of tags
+      description: >
+        Returns one page of tags. Tags are sorted by the lexicographic order of
+        their decimal IDs, so the order is 1, 10, 11, 2, 3, and so on, not
+        numeric order. A limit above 1000 is capped at 1000. A limit of 0
+        returns an empty list.
+
+
+        To page through all tags, set `after` to the `uid` of the last tag of
+        the previous page. New tags can sort into the middle of the list, so
+        paging with `offset` alone can return a tag twice or skip one while
+        uploads are running; paging with `after` returns every tag that existed
+        when paging began exactly once. Paging with offset also skips over the
+        earlier tags on every request, so deep pages take longer.
       tags:
         - Tag
       parameters:
+        - in: query
+          name: after
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          required: false
+          description: >-
+            Start the page with the first tag that sorts after the tag with this
+            ID, in the order described above. The tag does not need to exist. 0
+            starts at the beginning. offset counts from this position.
         - in: query
           name: offset
           schema:
@@ -662,17 +832,18 @@ paths:
             default: 0
           required: false
           description: >-
-            The number of items to skip before starting to collect the result
-            set.
+            The number of tags to skip, in the order described above, before
+            collecting the page.
         - in: query
           name: limit
           schema:
             type: integer
-            minimum: 1
-            maximum: 1000
+            minimum: 0
             default: 100
           required: false
-          description: The numbers of items to return.
+          description: >-
+            The maximum number of tags to return. Values above 1000 are capped
+            at 1000.
       responses:
         '200':
           description: List of tags
@@ -680,6 +851,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TagsList'
+        '400':
+          $ref: '#/components/responses/400'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -701,6 +874,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/NewTagResponse'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -748,6 +923,8 @@ paths:
           $ref: '#/components/responses/204'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
         '500':
@@ -781,6 +958,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Response'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
         '500':
@@ -800,11 +979,7 @@ paths:
       tags:
         - Pinning
       parameters:
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmRedundancyLevelParameter'
-          name: swarm-redundancy-level
-          required: false
+        - $ref: '#/components/parameters/SwarmRedundancyLevelParameter'
       responses:
         '200':
           description: Pin already exists
@@ -820,6 +995,8 @@ paths:
                 $ref: '#/components/schemas/Response'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
         '500':
@@ -839,6 +1016,8 @@ paths:
                 $ref: '#/components/schemas/Response'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -905,9 +1084,17 @@ paths:
         '200':
           description: NDJSON stream of integrity results, one object per line
           content:
-            application/json:
+            application/x-ndjson:
               schema:
                 $ref: '#/components/schemas/PinCheckResponse'
+        '429':
+          description: >-
+            A check of all pins is already running. Only one such check can run
+            at a time; checks of a single `ref` are not limited.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -946,6 +1133,8 @@ paths:
           $ref: '#/components/responses/400'
         '402':
           $ref: '#/components/responses/402'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -1004,6 +1193,163 @@ paths:
           $ref: '#/components/responses/500'
         default:
           description: Default response
+  /bps/feeds/subscribe/{principal}/{topic}:
+    get:
+      summary: Join a BPS cohort, to listen or to publish
+      description: >
+        WebSocket. The node joins the BPS cohort `{topic, FEED_TOPIC,
+        principal}` (SWIP-74, with
+
+        the multi-publisher mode of SWIP-87) at `broker`, declaring `owner` if
+        given, which settles
+
+        what the stream is, as it does on the wire. `owner` the principal's: a
+        publisher stream
+
+        once it has sent its AUTH. Any other: a listener, which receives from
+        the start and for
+
+        as long as it likes, and which may publish once the principal's roster
+        names it (a seat).
+
+        None: a listener that can never publish, even if the key behind it is on
+        the roster.
+
+
+        1. Server sends
+        `{"challenge":"<hex>","broker":"<hex>","dataTopic":"<hex>","authTopic":"<hex>"}`,
+           and to the principal also `"rosterTopic"` and `"eosTopic"`. A stream with no owner is
+           sent none of this: its socket carries deliveries alone.
+           `dataTopic` is `keccak256(topic | challenge)`, the session feed for updates; the
+           others are `keccak256("bps-service:v1" | kind | topic | challenge)` with kind 0x02
+           (AUTH), 0x04 (ROSTER), 0x03 (EOS).
+        2. Server sends every verified delivery as a binary frame
+           `kind (1) | owner (20) | challenge (32) | index (8, big-endian) | soc`, where `soc` is
+           the full single-owner chunk (`id | signature | span | payload`) signed by `owner` with
+           `id = keccak256(sessionTopic | index)`. `kind` is 1 (DATA): an update, by the
+           principal or by an address on its latest roster; 4 (ROSTER): the principal's publisher set,
+           payload a `Roster` protobuf of 20-byte addresses; or 3 (EOS): the principal ended the
+           channel, after which the socket closes with 4004. `sessionTopic` is as in step 1, under
+           the publishing stream's `challenge`. Deliveries by an owner the roster does not admit,
+           or below the stream's cursor, are dropped. A delivery that does not verify closes the
+           socket with 4003, and the node avoids that broker for 10 days. A publisher does not
+           get its own updates back; the principal does get its own rosters and EOS back.
+        3. Once a roster naming a seat has reached its stream, the server sends
+        the text frame
+           `granted`. The seat may then send its AUTH, which upgrades the stream in place. A listener
+           that sends anything before that is closed with 4002. A seat whose address a later roster
+           drops finds the socket closed after that roster (4003).
+        4. To publish, the client sends binary frames `kind (1) | index (8,
+        big-endian) | soc`, where
+           `soc` is a single-owner chunk with `id = keccak256(sessionTopic | index)`, signed by
+           `owner` for kind 1 (DATA) and 2 (AUTH) and by `principal` for kind 4 (ROSTER) and 3 (EOS),
+           which only the principal may send. The first frame must be the AUTH — the empty chunk at
+           index 0 of `authTopic`, which authenticates the stream; the principal's must arrive within 25
+           seconds of the connection, and a seat has no such deadline. Sent again later it is a
+           heartbeat. DATA frames are updates of `dataTopic`. A ROSTER carries a `Roster` protobuf
+           naming every address that may publish besides the principal, full state at each index, the
+           principal and repeated addresses not among them; an EOS — the empty chunk at index 0 of
+           `eosTopic` — ends the channel. A principal that has a roster MUST publish it again, at its
+           next roster index, right after its AUTH: the broker may hold none, after an inactivity
+           reclaim or a restart. Indexes must not be reused across sessions; frames below the
+           broker's cursor are dropped silently.
+
+        Close codes: 4001 invalid soc (an AUTH or EOS at another index or with a
+        payload
+
+        included), 4002 invalid message (wrong frame type, a frame before the
+        grant or after a
+
+        revocation, any frame on a stream with no owner, any frame before the
+        AUTH, unknown kind, a ROSTER or EOS from a seat, an index
+
+        of 2^64-1, a roster that does not decode, or that names the principal or
+        an address twice),
+
+        4003 broker stream closed (also when the broker does not take a frame in
+        time), 4004 end of stream, 4005 the principal's AUTH did not arrive in
+        time,
+
+        1001 the node is shutting down, 1009 a frame over the size limit.
+      tags:
+        - BPS
+      parameters:
+        - in: path
+          name: principal
+          schema:
+            $ref: '#/components/schemas/EthereumAddress'
+          required: true
+          description: >-
+            Ethereum address of the cohort's principal, its admin, the only one
+            who can change the roster or end the channel. A seat signs its own
+            updates on its own feed, so this says whose channel the stream
+            joins, and `owner` who is speaking.
+        - in: path
+          name: topic
+          schema:
+            $ref: '#/components/schemas/HexString'
+          required: true
+          description: 32-byte cohort topic
+        - in: query
+          name: broker
+          schema:
+            $ref: '#/components/schemas/SwarmAddress'
+          required: true
+          description: Overlay address of the broker node. Must not be this node.
+        - in: query
+          name: owner
+          schema:
+            $ref: '#/components/schemas/EthereumAddress'
+          required: false
+          description: >-
+            The owner of the stream's frames, the wallet address signing its
+            feed update SOCs. The principal's to publish as the principal; any
+            other to listen, and to publish once the principal's roster names
+            it. Leave it out to only listen; such a stream can never publish,
+            even if the key behind it is on the roster.
+        - in: query
+          name: cursor
+          schema:
+            type: integer
+          required: false
+          description: Lowest index of the principal's updates to deliver. Defaults to 0.
+        - in: query
+          name: roster
+          schema:
+            type: string
+          required: false
+          description: >
+            The roster the client last received, with a cursor per grantee:
+
+            comma-separated `address:index` pairs, each the lowest index of that
+            grantee's
+
+            updates to deliver (at most 186; not the principal). A dApp keeps it
+            from the
+
+            deliveries it received and passes it back when it reconnects; it is
+            the set
+
+            the node admits updates by until the broker delivers a later roster.
+        - in: query
+          name: rosterCursor
+          schema:
+            type: integer
+          required: false
+          description: >-
+            Lowest roster index to accept — one past the index of the roster
+            passed in `roster`. Defaults to 0.
+      responses:
+        '200':
+          description: Establishes the WebSocket
+        '400':
+          $ref: '#/components/responses/400'
+        '500':
+          $ref: '#/components/responses/500'
+        '503':
+          description: BPS service is not configured
+        default:
+          description: Default response
   /soc/{owner}/{id}:
     post:
       summary: Upload a Single Owner Chunk
@@ -1013,9 +1359,10 @@ paths:
         - in: path
           name: owner
           schema:
-            $ref: '#/components/schemas/EthereumAddress'
+            type: string
+            pattern: ^[A-Fa-f0-9]{40}$
           required: true
-          description: Ethereum address of the chunk owner
+          description: Ethereum address of the chunk owner (hex, without the `0x` prefix)
         - in: path
           name: id
           schema:
@@ -1031,7 +1378,7 @@ paths:
         - in: header
           name: swarm-postage-batch-id
           schema:
-            $ref: '#/components/schemas/SwarmPostageBatchId'
+            $ref: '#/components/schemas/SwarmAddress'
           required: false
           description: >-
             ID of the postage batch to use. Either this or `swarm-postage-stamp`
@@ -1071,6 +1418,8 @@ paths:
           $ref: '#/components/responses/401'
         '402':
           $ref: '#/components/responses/402'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
         '500':
@@ -1085,9 +1434,12 @@ paths:
         - in: path
           name: owner
           schema:
-            $ref: '#/components/schemas/EthereumAddress'
+            type: string
+            pattern: ^[A-Fa-f0-9]{40}$
           required: true
-          description: Ethereum address of the Owner of the SOC
+          description: >-
+            Ethereum address of the Owner of the SOC (hex, without the `0x`
+            prefix)
         - in: path
           name: id
           schema:
@@ -1114,6 +1466,8 @@ paths:
           $ref: '#/components/responses/400'
         '401':
           $ref: '#/components/responses/401'
+        '404':
+          $ref: '#/components/responses/404'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -1127,7 +1481,8 @@ paths:
         - in: path
           name: owner
           schema:
-            $ref: '#/components/schemas/EthereumAddress'
+            type: string
+            pattern: ^(0x)?[A-Fa-f0-9]{40}$
           required: true
           description: Ethereum address of the feed owner
         - in: path
@@ -1136,21 +1491,11 @@ paths:
             $ref: '#/components/schemas/HexString'
           required: true
           description: Topic identifier for the feed
-        - in: query
-          name: type
-          schema:
-            $ref: '#/components/schemas/FeedType'
-          required: false
-          description: 'Feed indexing scheme (default: sequence)'
         - $ref: '#/components/parameters/SwarmPinParameter'
         - $ref: '#/components/parameters/SwarmPostageBatchId'
         - $ref: '#/components/parameters/SwarmAct'
         - $ref: '#/components/parameters/SwarmActHistoryAddress'
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmRedundancyLevelParameter'
-          name: swarm-redundancy-level
-          required: false
+        - $ref: '#/components/parameters/SwarmRedundancyLevelParameter'
           description: >-
             Redundancy level for the feed manifest upload pipeline and ACT
             encryption
@@ -1170,19 +1515,22 @@ paths:
           $ref: '#/components/responses/401'
         '402':
           $ref: '#/components/responses/402'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
           description: Default response
     get:
-      summary: Retrieve the latest feed update
+      summary: Retrieve the latest feed update or the update at a given index
       tags:
         - Feed
       parameters:
         - in: path
           name: owner
           schema:
-            $ref: '#/components/schemas/EthereumAddress'
+            type: string
+            pattern: ^(0x)?[A-Fa-f0-9]{40}$
           required: true
           description: Ethereum address of the feed owner
         - in: path
@@ -1192,23 +1540,26 @@ paths:
           required: true
           description: Topic identifier for the feed
         - in: query
-          name: at
-          schema:
-            type: integer
-          required: false
-          description: 'Timestamp of the update (default: now)'
-        - in: query
           name: after
           schema:
             type: integer
+            minimum: 0
           required: false
-          description: 'Start index (default: 0)'
+          description: >
+            Index of a known feed update to start the search for the latest
+            update from (default: 0). If there is no update at this index, the
+            search starts from 0.
         - in: query
-          name: type
+          name: index
           schema:
-            $ref: '#/components/schemas/FeedType'
+            type: integer
+            minimum: 0
           required: false
-          description: 'Feed indexing scheme (default: sequence)'
+          description: >
+            Sequential index of the feed update to retrieve. When set, the
+            update at exactly this index is returned instead of the latest one,
+            the `swarm-feed-index-next` header is not set, and `after` is
+            ignored.
         - $ref: '#/components/parameters/SwarmOnlyRootChunkParameter'
         - $ref: '#/components/parameters/SwarmCache'
         - $ref: '#/components/parameters/SwarmRedundancyStrategyParameter'
@@ -1216,7 +1567,7 @@ paths:
         - $ref: '#/components/parameters/SwarmChunkRetrievalTimeoutParameter'
       responses:
         '200':
-          description: Latest feed update
+          description: Latest feed update, or the update at the requested index
           headers:
             swarm-soc-signature:
               $ref: '#/components/headers/SwarmSocSignature'
@@ -1235,8 +1586,12 @@ paths:
           $ref: '#/components/responses/400'
         '401':
           $ref: '#/components/responses/401'
+        '404':
+          $ref: '#/components/responses/404'
         '500':
           $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
         default:
           description: Default response
   /stewardship/{address}:
@@ -1251,11 +1606,7 @@ paths:
             $ref: '#/components/schemas/SwarmReference'
           required: true
           description: 'Root hash of content (can be of any type: collection, file, chunk)'
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmRedundancyLevelParameter'
-          name: swarm-redundancy-level
-          required: false
+        - $ref: '#/components/parameters/SwarmRedundancyLevelParameter'
       responses:
         '200':
           description: Returns if the content is retrievable
@@ -1282,24 +1633,18 @@ paths:
           description: >-
             Re-uploads content for specified root hash (can be of any type:
             collection, file, chunk, etc.)
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmPostageBatchId'
-          name: swarm-postage-batch-id
-          required: true
+        - $ref: '#/components/parameters/SwarmPostageBatchId'
           description: >-
             Postage batch to use for re-upload. The chunks are re-stamped with
             this batch.
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmRedundancyLevelParameter'
-          name: swarm-redundancy-level
-          required: false
+        - $ref: '#/components/parameters/SwarmRedundancyLevelParameter'
       responses:
         '200':
           description: OK
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
         '500':
@@ -1492,11 +1837,7 @@ paths:
             $ref: '#/components/schemas/SwarmReference'
           required: true
           description: Swarm address of chunk
-        - in: header
-          schema:
-            $ref: '#/components/schemas/SwarmCache'
-          name: swarm-cache
-          required: false
+        - $ref: '#/components/parameters/SwarmCache'
         - $ref: '#/components/parameters/SwarmActTimestamp'
         - $ref: '#/components/parameters/SwarmActPublisher'
         - $ref: '#/components/parameters/SwarmActHistoryAddress'
@@ -1514,6 +1855,8 @@ paths:
           $ref: '#/components/responses/404'
         '500':
           $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
         default:
           description: Default response
     head:
@@ -1554,7 +1897,7 @@ paths:
         - in: header
           name: swarm-postage-batch-id
           schema:
-            $ref: '#/components/schemas/SwarmPostageBatchId'
+            $ref: '#/components/schemas/SwarmAddress'
           required: true
       responses:
         '201':
@@ -1567,6 +1910,8 @@ paths:
           $ref: '#/components/responses/400'
         '402':
           $ref: '#/components/responses/402'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -1593,6 +1938,8 @@ paths:
                 $ref: '#/components/schemas/Address'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -1738,6 +2085,8 @@ paths:
                 $ref: '#/components/schemas/Response'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -1763,6 +2112,8 @@ paths:
                 $ref: '#/components/schemas/RttMs'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
         '500':
@@ -1874,6 +2225,8 @@ paths:
                 $ref: '#/components/schemas/HealthStatus'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -1913,6 +2266,7 @@ paths:
           required: true
           description: Swarm address of peer
         - $ref: '#/components/parameters/GasPriceParameter'
+        - $ref: '#/components/parameters/FeePriorityParameter'
         - $ref: '#/components/parameters/GasLimitParameter'
       tags:
         - Chequebook
@@ -1923,6 +2277,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TransactionResponse'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
         '429':
@@ -1985,6 +2341,7 @@ paths:
           required: true
           description: Amount of tokens to deposit
         - $ref: '#/components/parameters/GasPriceParameter'
+        - $ref: '#/components/parameters/FeePriorityParameter'
       tags:
         - Chequebook
       responses:
@@ -1996,6 +2353,8 @@ paths:
                 $ref: '#/components/schemas/TransactionResponse'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -2011,6 +2370,7 @@ paths:
           required: true
           description: Amount of tokens to withdraw
         - $ref: '#/components/parameters/GasPriceParameter'
+        - $ref: '#/components/parameters/FeePriorityParameter'
       tags:
         - Chequebook
       responses:
@@ -2022,6 +2382,8 @@ paths:
                 $ref: '#/components/schemas/TransactionResponse'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -2068,7 +2430,7 @@ paths:
         default:
           description: Default response
     post:
-      summary: Rebroadcast a transaction
+      summary: Resend a transaction with new fees
       parameters:
         - in: path
           name: hash
@@ -2076,23 +2438,32 @@ paths:
             $ref: '#/components/schemas/TransactionHash'
           required: true
           description: Hash of the transaction
+        - $ref: '#/components/parameters/GasFeeBumpPercentParameter'
+        - $ref: '#/components/parameters/GasPriceParameter'
       tags:
         - Transaction
       responses:
         '200':
-          description: Hash of the transaction
+          description: Hash of the resent transaction and the hashes it replaces
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TransactionResponse'
+                $ref: '#/components/schemas/TransactionResendResponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
         '500':
           $ref: '#/components/responses/500'
         default:
           description: Default response
     delete:
       summary: Cancel existing transaction
+      description: The cancellation outbids the latest resend of the transaction nonce.
       parameters:
         - in: path
           name: hash
@@ -2110,8 +2481,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TransactionResponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -2182,6 +2559,8 @@ paths:
                 $ref: '#/components/schemas/Response'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
         '500':
@@ -2249,6 +2628,7 @@ paths:
             type: boolean
           required: false
         - $ref: '#/components/parameters/GasPriceParameter'
+        - $ref: '#/components/parameters/FeePriorityParameter'
         - $ref: '#/components/parameters/GasLimitParameter'
       responses:
         '201':
@@ -2259,10 +2639,14 @@ paths:
                 $ref: '#/components/schemas/BatchIDResponse'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '429':
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+        '504':
+          $ref: '#/components/responses/504'
         default:
           description: Default response
   /stamps/topup/{batch_id}/{amount}:
@@ -2288,6 +2672,7 @@ paths:
           required: true
           description: Amount of BZZ per chunk to top up to an existing postage batch.
         - $ref: '#/components/parameters/GasPriceParameter'
+        - $ref: '#/components/parameters/FeePriorityParameter'
         - $ref: '#/components/parameters/GasLimitParameter'
       responses:
         '202':
@@ -2300,10 +2685,14 @@ paths:
           $ref: '#/components/responses/400'
         '402':
           $ref: '#/components/responses/402'
+        '403':
+          $ref: '#/components/responses/403'
         '429':
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+        '504':
+          $ref: '#/components/responses/504'
         default:
           description: Default response
   /stamps/dilute/{batch_id}/{depth}:
@@ -2329,6 +2718,7 @@ paths:
           required: true
           description: The new batch depth, which must be greater than the current depth
         - $ref: '#/components/parameters/GasPriceParameter'
+        - $ref: '#/components/parameters/FeePriorityParameter'
         - $ref: '#/components/parameters/GasLimitParameter'
       responses:
         '202':
@@ -2339,10 +2729,14 @@ paths:
                 $ref: '#/components/schemas/BatchIDResponse'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '429':
           $ref: '#/components/responses/429'
         '500':
           $ref: '#/components/responses/500'
+        '504':
+          $ref: '#/components/responses/504'
         default:
           description: Default response
   /batches:
@@ -2482,6 +2876,8 @@ paths:
                 $ref: '#/components/schemas/RedistributionEnableResponse'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -2517,12 +2913,14 @@ paths:
           name: address
           required: true
           schema:
-            $ref: '#/components/schemas/EthereumAddress'
+            type: string
+            pattern: ^(0x)?[A-Fa-f0-9]{40}$
         - in: path
           name: coin
           required: true
           schema:
             $ref: '#/components/schemas/WithdrawCoin'
+        - $ref: '#/components/parameters/FeePriorityParameter'
       responses:
         '200':
           content:
@@ -2533,6 +2931,8 @@ paths:
         '400':
           $ref: '#/components/responses/400'
           description: Amount greater than balance or coin is other than BZZ/xDAI
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
         default:
@@ -2565,6 +2965,7 @@ paths:
         - Staking
       parameters:
         - $ref: '#/components/parameters/GasPriceParameter'
+        - $ref: '#/components/parameters/FeePriorityParameter'
         - $ref: '#/components/parameters/GasLimitParameter'
       responses:
         '200':
@@ -2575,8 +2976,12 @@ paths:
                 $ref: '#/components/schemas/StakeTransactionResponse'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
+        '504':
+          $ref: '#/components/responses/504'
         default:
           description: Default response
   /stake/{amount}:
@@ -2596,6 +3001,7 @@ paths:
           required: true
           description: Amount of BZZ added that will be deposited for staking.
         - $ref: '#/components/parameters/GasPriceParameter'
+        - $ref: '#/components/parameters/FeePriorityParameter'
         - $ref: '#/components/parameters/GasLimitParameter'
       responses:
         '200':
@@ -2610,8 +3016,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StakeDepositErrorResponse'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
+        '504':
+          $ref: '#/components/responses/504'
         default:
           description: Default response
   /stake:
@@ -2644,6 +3054,7 @@ paths:
         - Staking
       parameters:
         - $ref: '#/components/parameters/GasPriceParameter'
+        - $ref: '#/components/parameters/FeePriorityParameter'
         - $ref: '#/components/parameters/GasLimitParameter'
       responses:
         '200':
@@ -2654,8 +3065,12 @@ paths:
                 $ref: '#/components/schemas/StakeTransactionResponse'
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         '500':
           $ref: '#/components/responses/500'
+        '504':
+          $ref: '#/components/responses/504'
         default:
           description: Default response
   /loggers:
@@ -2731,6 +3146,8 @@ paths:
           description: The verbosity was changed successfully.
         '400':
           $ref: '#/components/responses/400'
+        '403':
+          $ref: '#/components/responses/403'
         default:
           description: Default response
   /status:
@@ -2783,62 +3200,12 @@ paths:
           description: Default response.
 components:
   schemas:
-    SwarmPostageBatchId: &ref_0
-      in: header
-      name: swarm-postage-batch-id
-      description: ID of Postage Batch that is used to upload data with
-      required: true
-      schema:
-        $ref: '#/components/schemas/SwarmAddress'
-    SwarmTagParameter: &ref_1
-      in: header
-      name: swarm-tag
-      schema:
-        $ref: '#/components/schemas/Uid'
-      required: false
-      description: Associate upload with an existing Tag UID
-    SwarmPinParameter: &ref_2
-      in: header
-      name: swarm-pin
-      schema:
-        type: boolean
-      required: false
-      description: >
-        Indicates whether the uploaded data should also be locally pinned on
-        this node
-    SwarmDeferredUpload: &ref_3
-      in: header
-      name: swarm-deferred-upload
-      schema:
-        type: boolean
-        default: 'true'
-      required: false
-      description: >
-        Indicates whether the uploaded data should be sent to the network
-        immediately or deferred. Default: deferred (true)
-    SwarmActHistoryAddress: &ref_5
-      in: header
-      name: swarm-act-history-address
-      schema:
-        $ref: '#/components/schemas/SwarmAddress'
-      required: false
-      description: ACT history reference address
-    SwarmRedundancyLevelParameter: &ref_4
-      in: header
-      name: swarm-redundancy-level
-      schema:
-        type: integer
-        enum:
-          - 0
-          - 1
-          - 2
-          - 3
-          - 4
-      required: false
-      description: >
-        Add redundancy to the data being uploaded so that downloaders can
-        download it with better UX. 0 value is default and does not add any
-        redundancy to the file.
+    SwarmAddress:
+      type: string
+      pattern: ^[A-Fa-f0-9]{64}$
+      example: 36b7efd913ca4cf880b8eeac5093fa27b0825906c600685b6abdd6566e6cfe8f
+    Uid:
+      type: integer
     PublicKey:
       type: string
       pattern: ^[A-Fa-f0-9]{66}$
@@ -2850,6 +3217,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PublicKey'
+    SwarmGranteeListReference:
+      description: >-
+        Publisher-encrypted grantee list reference: the encrypted 64-byte
+        reference, its 16-byte nonce and the version byte 0x10 (version 1).
+      type: string
+      pattern: ^[A-Fa-f0-9]{162}$
+      example: >-
+        36b7efd913ca4cf880b8eeac5093fa27b0825906c600685b6abdd6566e6cfe8f2d2810619d29b5dbefd5d74abce25d58b81b251baddb9c3871cf0d6967deaae29a1d8b5ce3a1a9d1e2f76c8a3d0e4b5f10
     SwarmEncryptedReference:
       type: string
       pattern: ^[A-Fa-f0-9]{128}$
@@ -2859,7 +3234,7 @@ components:
       type: object
       properties:
         ref:
-          $ref: '#/components/schemas/SwarmEncryptedReference'
+          $ref: '#/components/schemas/SwarmGranteeListReference'
         historyref:
           $ref: '#/components/schemas/SwarmEncryptedReference'
     ProblemDetails:
@@ -2871,10 +3246,27 @@ components:
           type: string
         reasons:
           type: array
-          nullable: true
           description: List of reasons for the error message.
           items:
-            type: string
+            type: object
+            properties:
+              field:
+                type: string
+              error:
+                type: string
+    SwarmLegacyGranteeListReference:
+      description: >-
+        Grantee list reference without a nonce, as returned before version 1.
+        Accepted for existing grantee lists only.
+      deprecated: true
+      type: string
+      pattern: ^[A-Fa-f0-9]{128}$
+      example: >-
+        36b7efd913ca4cf880b8eeac5093fa27b0825906c600685b6abdd6566e6cfe8f2d2810619d29b5dbefd5d74abce25d58b81b251baddb9c3871cf0d6967deaae2
+    SwarmGranteeListReferenceParam:
+      oneOf:
+        - $ref: '#/components/schemas/SwarmGranteeListReference'
+        - $ref: '#/components/schemas/SwarmLegacyGranteeListReference'
     ActGranteesPatchRequest:
       type: object
       properties:
@@ -2888,12 +3280,16 @@ components:
           items:
             $ref: '#/components/schemas/PublicKey'
           description: List of grantees to revoke future access from
-    SwarmAddress:
+    SwarmActReference:
+      description: >-
+        Reference encrypted under an ACT access key: the encrypted 64-byte
+        reference, its 16-byte nonce and the version byte 0x10 (version 1). ACT
+        uploads return this form; 64-byte references returned by earlier ACT
+        uploads still decrypt.
       type: string
-      pattern: ^[A-Fa-f0-9]{64}$
-      example: 36b7efd913ca4cf880b8eeac5093fa27b0825906c600685b6abdd6566e6cfe8f
-    Uid:
-      type: integer
+      pattern: ^[A-Fa-f0-9]{162}$
+      example: >-
+        36b7efd913ca4cf880b8eeac5093fa27b0825906c600685b6abdd6566e6cfe8f2d2810619d29b5dbefd5d74abce25d58b81b251baddb9c3871cf0d6967deaae29a1d8b5ce3a1a9d1e2f76c8a3d0e4b5f10
     DomainName:
       type: string
       pattern: ^[A-Za-z0-9]+\.[A-Za-z0-9]+$
@@ -2902,6 +3298,7 @@ components:
       oneOf:
         - $ref: '#/components/schemas/SwarmAddress'
         - $ref: '#/components/schemas/SwarmEncryptedReference'
+        - $ref: '#/components/schemas/SwarmActReference'
         - $ref: '#/components/schemas/DomainName'
     ReferenceResponse:
       type: object
@@ -2928,10 +3325,11 @@ components:
         uid:
           $ref: '#/components/schemas/Uid'
         address:
-          $ref: '#/components/schemas/SwarmAddress'
+          type: string
+          pattern: ^([A-Fa-f0-9]{64})?$
           description: >-
             Root reference associated with the tag once the upload is finalized;
-            zero value before that.
+            empty string before that.
         startedAt:
           $ref: '#/components/schemas/DateTime'
         split:
@@ -3013,12 +3411,10 @@ components:
     PssRecipient:
       type: string
     EthereumAddress:
+      description: Ethereum address with the `0x` prefix, in EIP-55 checksum case.
       type: string
-      pattern: ^[A-Fa-f0-9]{40}$
-      example: 36b7efd913ca4cf880b8eeac5093fa27b0825906
-    FeedType:
-      type: string
-      pattern: ^(sequence|epoch)$
+      pattern: ^0x[A-Fa-f0-9]{40}$
+      example: '0x36b7EFd913CA4cF880B8eEAc5093FA27B0825906'
     IsRetrievableResponse:
       type: object
       properties:
@@ -3079,9 +3475,21 @@ components:
         balance:
           $ref: '#/components/schemas/BigInt'
         thresholdreceived:
-          $ref: '#/components/schemas/BigInt'
+          description: >-
+            Not set by this endpoint, always `null`. Payment thresholds per peer
+            are available from `GET /accounting`.
+          type: string
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/BigInt'
         thresholdgiven:
-          $ref: '#/components/schemas/BigInt'
+          description: >-
+            Not set by this endpoint, always `null`. Payment thresholds per peer
+            are available from `GET /accounting`.
+          type: string
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/BigInt'
     Balances:
       type: object
       properties:
@@ -3119,16 +3527,6 @@ components:
           $ref: '#/components/schemas/BigInt'
         availableBalance:
           $ref: '#/components/schemas/BigInt'
-    SwarmCache: &ref_6
-      in: header
-      name: swarm-cache
-      schema:
-        type: boolean
-        default: 'true'
-      required: false
-      description: >-
-        Indicates whether downloaded data should be cached on the node. Default:
-        cached (true)
     Hex8Bytes:
       description: Hexadecimal string representation of 8 bytes
       type: string
@@ -3299,6 +3697,7 @@ components:
                 type: integer
               disconnectedPeers:
                 type: array
+                nullable: true
                 items:
                   type: object
                   properties:
@@ -3308,6 +3707,7 @@ components:
                       $ref: '#/components/schemas/PeerMetricsView'
               connectedPeers:
                 type: array
+                nullable: true
                 items:
                   type: object
                   properties:
@@ -3357,9 +3757,18 @@ components:
           $ref: '#/components/schemas/BigInt'
     GasPrice:
       description: >-
-        Gas price refers to the amount you’re willing to pay for every unit of
-        gas.
+        Gas price in wei refers to the amount you’re willing to pay for every
+        unit of gas. Must be between 0 and 1000 gwei.
       type: integer
+      minimum: 0
+      maximum: 1000000000000
+    FeePriority:
+      description: Fee priority used to price a transaction from eth_feeHistory.
+      type: string
+      enum:
+        - low
+        - market
+        - aggressive
     GasLimit:
       description: >-
         Gas limit refers to the maximum amount of gas you’re willing to spend on
@@ -3378,9 +3787,17 @@ components:
         peer:
           $ref: '#/components/schemas/SwarmAddress'
         lastreceived:
-          $ref: '#/components/schemas/Cheque'
+          description: Null when no cheque has been received from the peer.
+          type: object
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Cheque'
         lastsent:
-          $ref: '#/components/schemas/Cheque'
+          description: Null when no cheque has been sent to the peer.
+          type: object
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Cheque'
     ChequeAllPeersResponse:
       type: object
       properties:
@@ -3408,6 +3825,8 @@ components:
           type: integer
         gasFeeCap:
           $ref: '#/components/schemas/BigInt'
+        feePriority:
+          $ref: '#/components/schemas/FeePriority'
         data:
           type: string
         created:
@@ -3424,6 +3843,17 @@ components:
           nullable: false
           items:
             $ref: '#/components/schemas/TransactionInfo'
+    TransactionResendResponse:
+      type: object
+      properties:
+        transactionHash:
+          $ref: '#/components/schemas/TransactionHash'
+        nonce:
+          type: integer
+        previousTransactionHashes:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransactionHash'
     BatchID:
       type: string
       pattern: ^[A-Fa-f0-9]{64}$
@@ -3525,6 +3955,20 @@ components:
           $ref: '#/components/schemas/BatchID'
         txHash:
           $ref: '#/components/schemas/TransactionHash'
+    ReceiptTimeoutResponse:
+      type: object
+      description: >-
+        The transaction was broadcast, but no receipt arrived before the wait
+        timed out. It may still be mined. txHash is omitted when the timed-out
+        transaction was only the token approval, because resending that approval
+        does not complete the operation.
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        txHash:
+          $ref: '#/components/schemas/TransactionHash'
     PostageBatchShort:
       type: object
       properties:
@@ -3535,7 +3979,11 @@ components:
         start:
           type: integer
         owner:
-          $ref: '#/components/schemas/EthereumAddress'
+          description: >-
+            Ethereum address of the batch owner, as lowercase hex without the
+            `0x` prefix.
+          type: string
+          pattern: ^[A-Fa-f0-9]{40}$
         depth:
           type: integer
         bucketDepth:
@@ -3774,19 +4222,20 @@ components:
           description: >-
             Absent (null) when the stake is known but the price oracle cannot be
             read, so the commitment gap is unknown.
+          type: string
           nullable: true
           allOf:
             - $ref: '#/components/schemas/BigInt'
-    LoggerTreeNode:
-      type: object
-      additionalProperties:
-        $ref: '#/components/schemas/LoggerTreeData'
     LoggerTreeData:
       type: object
       nullable: true
       properties:
         /:
-          $ref: '#/components/schemas/LoggerTreeNode'
+          type: object
+          additionalProperties: true
+          description: >-
+            Child loggers of this node. Same shape as LoggerTreeNode, nested to
+            any depth.
         +:
           type: array
           items:
@@ -3795,6 +4244,10 @@ components:
             The combination of the logger verbosity and its subsystem separated
             by |.
           example: warning|one/name[0][]>>824634860360
+    LoggerTreeNode:
+      type: object
+      additionalProperties:
+        $ref: '#/components/schemas/LoggerTreeData'
     Logger:
       type: object
       properties:
@@ -3813,6 +4266,7 @@ components:
           $ref: '#/components/schemas/LoggerTreeNode'
         loggers:
           type: array
+          nullable: true
           items:
             $ref: '#/components/schemas/Logger'
     LoggerExp:
@@ -3890,52 +4344,63 @@ components:
           nullable: false
           items:
             $ref: '#/components/schemas/StatusNeighborhoodResponse'
-  responses:
-    '200':
-      description: Success
-    '204':
-      description: The resource was deleted successfully.
-    '400':
-      description: Bad request
-      content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/ProblemDetails'
-    '401':
-      description: Unauthorized
-      content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/ProblemDetails'
-    '402':
-      description: Payment Required
-      content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/ProblemDetails'
-    '404':
-      description: Not Found
-      content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/ProblemDetails'
-    '429':
-      description: Too many requests
-      content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/ProblemDetails'
-    '500':
-      description: Internal Server Error
-      content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/ProblemDetails'
   parameters:
-    SwarmPostageBatchId: *ref_0
-    SwarmTagParameter: *ref_1
-    SwarmPinParameter: *ref_2
-    SwarmDeferredUpload: *ref_3
+    SwarmPostageBatchId:
+      in: header
+      name: swarm-postage-batch-id
+      description: ID of Postage Batch that is used to upload data with
+      required: true
+      schema:
+        $ref: '#/components/schemas/SwarmAddress'
+    SwarmTagParameter:
+      in: header
+      name: swarm-tag
+      schema:
+        $ref: '#/components/schemas/Uid'
+      required: false
+      description: Associate upload with an existing Tag UID
+    SwarmPinParameter:
+      in: header
+      name: swarm-pin
+      schema:
+        type: boolean
+      required: false
+      description: >
+        Indicates whether the uploaded data should also be locally pinned on
+        this node
+    SwarmDeferredUpload:
+      in: header
+      name: swarm-deferred-upload
+      schema:
+        type: boolean
+        default: 'true'
+      required: false
+      description: >
+        Indicates whether the uploaded data should be sent to the network
+        immediately or deferred. Default: deferred (true)
+    SwarmActHistoryAddress:
+      in: header
+      name: swarm-act-history-address
+      schema:
+        $ref: '#/components/schemas/SwarmAddress'
+      required: false
+      description: ACT history reference address
+    SwarmRedundancyLevelParameter:
+      in: header
+      name: swarm-redundancy-level
+      schema:
+        type: integer
+        enum:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+      required: false
+      description: >
+        Add redundancy to the data being uploaded so that downloaders can
+        download it with better UX. 0 value is default and does not add any
+        redundancy to the file.
     SwarmEncryptParameter:
       in: header
       name: swarm-encrypt
@@ -3944,7 +4409,6 @@ components:
       required: false
       description: |
         Indicates whether the file should be encrypted
-    SwarmRedundancyLevelParameter: *ref_4
     SwarmAct:
       in: header
       name: swarm-act
@@ -3953,8 +4417,16 @@ components:
         default: 'false'
       required: false
       description: Determines if the uploaded data should be treated as ACT content
-    SwarmActHistoryAddress: *ref_5
-    SwarmCache: *ref_6
+    SwarmCache:
+      in: header
+      name: swarm-cache
+      schema:
+        type: boolean
+        default: 'true'
+      required: false
+      description: >-
+        Indicates whether downloaded data should be cached on the node. Default:
+        cached (true)
     SwarmRedundancyStrategyParameter:
       in: header
       name: swarm-redundancy-strategy
@@ -3995,6 +4467,8 @@ components:
       name: swarm-lookahead-buffer-size
       schema:
         type: integer
+        minimum: 0
+        maximum: 4194304
       required: false
       description: >
         Override the lookahead buffer size used during retrieval, in bytes. When
@@ -4123,6 +4597,18 @@ components:
         $ref: '#/components/schemas/GasPrice'
       required: false
       description: Gas price for transaction
+    FeePriorityParameter:
+      in: header
+      name: fee-priority
+      schema:
+        $ref: '#/components/schemas/FeePriority'
+      required: false
+      description: >
+        Fee priority for this transaction: low, market, or aggressive. A
+        priority outside the node's transaction-fee-priority-min and
+        transaction-fee-priority-max is rejected. It cannot be combined with the
+        gas-price header. When omitted, the node keeps its default gas price
+        suggestion.
     GasLimitParameter:
       in: header
       name: gas-limit
@@ -4130,6 +4616,87 @@ components:
         $ref: '#/components/schemas/GasLimit'
       required: false
       description: Gas limit for transaction
+    GasFeeBumpPercentParameter:
+      in: header
+      name: gas-fee-bump-percent
+      schema:
+        type: integer
+        minimum: 15
+        maximum: 100
+      required: false
+      description: >-
+        Raise the fees of the current transaction by this percent, but not below
+        the market price. Without it the fees are the higher of the market price
+        and 15% above the current fees.
+  responses:
+    '200':
+      description: Success
+    '204':
+      description: The resource was deleted successfully.
+    '400':
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '401':
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '402':
+      description: Payment Required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '403':
+      description: >-
+        Forbidden. Returned for a POST, PUT, PATCH or DELETE request sent by a
+        browser from an origin that is not listed in cors-allowed-origins.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '404':
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '409':
+      description: Conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '429':
+      description: Too many requests
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '500':
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '503':
+      description: Service Unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '504':
+      description: >-
+        The transaction was broadcast, but no receipt arrived before the wait
+        timed out. It may still be mined.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ReceiptTimeoutResponse'
   headers:
     SwarmTag:
       description: Tag UID

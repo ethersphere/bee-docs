@@ -14,8 +14,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://docs.ethswarm.org/#organization","name":"Swarm Foundation","url":"https://www.ethswarm.org","logo":"https://docs.ethswarm.org/img/logo-512.png","sameAs":["https://twitter.com/ethswarm","https://github.com/ethersphere","https://www.reddit.com/r/ethswarm"]},{"@type":"WebSite","@id":"https://docs.ethswarm.org/#website","name":"Swarm Documentation","url":"https://docs.ethswarm.org","publisher":{"@id":"https://docs.ethswarm.org/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://docs.ethswarm.org/search?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous">
 <script src="/matomo.js" async></script><link rel="stylesheet" href="/assets/css/styles.949a1287.css">
-<script src="/assets/js/runtime~main.8617891f.js" defer="defer"></script>
-<script src="/assets/js/main.3c7102ee.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.339e51f2.js" defer="defer"></script>
+<script src="/assets/js/main.64ea5dfd.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -53,6 +53,9 @@ the intended recipient.</p>
 <p>...we must include the <strong>target</strong> <code>7bc5</code> and the public key itself as a query argument.</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#f2f2f2;--prism-background-color:#101411"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#f2f2f2;background-color:#101411"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#f2f2f2"><span class="token plain">curl  -H &quot;Swarm-Postage-Batch-Id: 78a26be9b42317fe6f0cbea3e47cbd0cf34f533db4e9c91cf92be40eb2968264&quot; -X POST \</span><br></div><div class="token-line" style="color:#f2f2f2"><span class="token plain">localhost:1833/pss/send/test-topic/7bc5?recipient=0349f7b9a6fa41b3a123c64706a072014d27f56accd9a0e92b06fe8516e470d8dd \</span><br></div><div class="token-line" style="color:#f2f2f2"><span class="token plain">--data &quot;Hello Swarm&quot;</span><br></div></code></pre></div></div>
 <p>More information on how to buy a postage stamp batch and get its batch id can be found <a class="" href="/docs/develop/tools-and-features/buy-a-stamp-batch">here</a>.</p>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>info</div><div class="admonitionContent_BuS1"><p><code>POST /pss/send</code> returns <code>500</code> when no peer accepted the message and the sending node is itself the closest node to the target.
+If you get <code>500</code>, send the message again.
+A receiving node delivers a message to its subscribers only after it has checked the message&#x27;s postage stamp.</p></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="send-messages-in-a-test-network">Send Messages in a Test Network<a href="#send-messages-in-a-test-network" class="hash-link" aria-label="Direct link to Send Messages in a Test Network" title="Direct link to Send Messages in a Test Network" translate="no">​</a></h3>
 <p>Now, let&#x27;s see this in action by setting up two Bee nodes on a test network, connecting them, and sending PSS messages from one to the other.</p>
 <p>First start two Bee nodes. We will start them with distinct ports for

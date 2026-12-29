@@ -18,17 +18,17 @@ You may also consider using the [Gateway Proxy tool](./../../develop/tools-and-f
 
 Detailed information about Bee API endpoints can be found in the [API reference docs](/api/).
 
-## Interacting With the API
+### Interacting With the API
 
 You can interact with the Bee API using standard HTTP requests, allowing you to programmatically access all of your Bee node's various functions such as [purchasing stamp batches](./../../develop/tools-and-features/buy-a-stamp-batch.md), [uploading and downloading](./../../develop/upload-and-download.md), [staking](./staking.md), and more.
 
-### Alternatives for Working with the API
+#### Alternatives for Working with the API
 
 For developers, the [Bee JS library](./../../develop/tools-and-features/bee-js.md) offers a more convenient way to interact with the API in a NodeJS environment.
 
 For many other common use cases, you may prefer to make use of the [Swarm CLI](./swarm-cli.md) tool, as it offers a convenient command line based interface for interacting with your node's API.
 
-## Exploring Node Status
+### Exploring Node Status
 
 After installing and starting up your node, we can begin to understand the node's status by interacting with the API.
 
@@ -50,7 +50,7 @@ Here we are using the `jq` command line utility to count the amount of objects i
 
 Let's review a handful of endpoints which will provide you with important information relevant to detecting and diagnosing problems with your nodes.
 
-### _/status_
+#### _/status_
 
 The `/status` endpoint returns a quick summary of some important metrics for your node.
 
@@ -82,7 +82,7 @@ curl -s  http://localhost:1633/status | jq
 - `"beeMode"` - The mode of your node, can be `"full"`, `"light"`, or `"ultraLight"`.
 - `"reserveSize"` - The number of chunks your node is currently storing in its reserve. This value should be roughly similar across nodes in the network. It should be identical for nodes within the same neighborhood.
 - `"reserveSizeWithinRadius"` - The number of chunks your node is currently storing which fall within its storage radius.
-- `"pullsyncRate"` - The rate at which your node is currently syncing chunks from other nodes in the network.
+- `"pullsyncRate"` - The rate at which your node is currently syncing chunks from other nodes in the network. It counts only chunks within the node's storage radius.
 - `"storageRadius"` - The storage radius (radius of responsibility ) is the proximity order of chunks for which your node is responsible for storing. It should generally match the radius shown on [Swarmscan](https://swarmscan.io/neighborhoods).
 - `"connectedPeers"` - The number of peers your node is connected to.
 - `"neighborhoodSize"` - The number of total neighbors in your neighborhood, not including your own node. The more nodes in your neighborhood, the lower your chance of winning rewards as a staking node.
@@ -92,7 +92,7 @@ curl -s  http://localhost:1633/status | jq
 - `"committedDepth"` - The storage depth currently committed by your node, which defines how much of your reserve is actually being used to store chunks. Is equal to `"storageRadius"` plus the [doubling factor](./staking.md#reserve-doubling) specified in the `reserve-capacity-doubling` option (which is zero by default).
 - `"isWarmingUp"` - Indicates whether your node is still in the warm-up phase (building up its reserve and syncing with the network) or has reached normal operation.
 
-### _/status/peers_
+#### _/status/peers_
 
 The `/status/peers` endpoint returns information about all the peers of the node making the request. The type of the object returned is the same as that returned from the `/status` endpoint. This endpoint is useful for diagnosing syncing / availability issues with your node.
 
@@ -281,7 +281,7 @@ And we can compare these entries to our own node's `/status` results for diagnos
 
 From the results we can see that our node's neighborhood size and batch commitment are generally in line with other nodes in the same neighborhood. Any significant discrepancy may indicate a problem with your node.
 
-### _/redistributionstate_
+#### _/redistributionstate_
 
 This endpoint provides an overview of values related to storage fee redistribution game (in other words, staking rewards). You can use this endpoint to check whether or not your node is participating properly in the redistribution game.
 
@@ -327,11 +327,11 @@ curl -s http://localhost:1633/redistributionstate | jq
 * `"reward"` - The total all-time reward in PLUR earned by your node.
 * `"fees"` - The total amount in fees paid by your node denominated in xDAI wei.
 * `"isHealthy"` - a check of whether your node’s storage radius is the same as the most common radius from among its peer nodes
-* `"enabled"` - Whether your node will commit in new rounds of the redistribution game. From Bee v2.8.3, you can pause and resume participation with a `PATCH` request to this endpoint (see [Pause Redistribution Participation](./staking.md#pause-redistribution-participation)).
+* `"enabled"` - Whether your node will commit in new rounds of the redistribution game. You can pause and resume participation with a `PATCH` request to this endpoint (see [Pause Redistribution Participation](./staking.md#pause-redistribution-participation)).
 * `"hasCommittedThisRound"` - Whether your node has committed in the current round. If this is `false`, you can shut down your node without the risk of being frozen.
 * `"hasRevealedThisRound"` - Whether your node has revealed in the current round. After your node commits, it must reveal before it's safe to shut down.
 
-### _/reservestate_
+#### _/reservestate_
 
 This endpoint shows key information about the reserve state of your node. You can use it to identify problems with your node related to its reserve (whether it is syncing chunks properly into its reserve for example).
 
@@ -353,7 +353,7 @@ Let's take a look at each of these values:
 * `"commitment"` - The total number of chunks which would be stored on the Swarm network if 100% of all postage batches were fully utilised.
 * `"reserveCapacityDoubling"` - Indicates whether your node is currently using the reserve doubling mechanism. See [Reserve Doubling](./staking.md#reserve-doubling) for details.
 
-### _/chainstate_
+#### _/chainstate_
 
 This endpoint relates to your node's interactions with the Swarm Smart contracts on the Gnosis Chain.
 
@@ -372,7 +372,7 @@ This endpoint relates to your node's interactions with the Swarm Smart contracts
 * `"totalAmount"` - Cumulative value of all prices per chunk in PLUR for each block.
 * `"currentPrice"` - The price in PLUR to store a single chunk for each Gnosis Chain block.
 
-### _/topology_
+#### _/topology_
 
 This endpoint allows you to explore the topology of your node within the Kademlia network. The results are split into 32 bins from bin_0 to bin_32. Each bin represents the nodes in the same neighborhood as your node at each proximity order from PO 0 to PO 32.
 
@@ -461,7 +461,7 @@ The `/topology` endpoint provides insights into how your node is positioned with
     },
 ```
 
-### _/node_
+#### _/node_
 
 This endpoint returns info about options related to your node type and also displays your current node type.
 
@@ -481,18 +481,12 @@ curl -s http://localhost:1633/node | jq
 
 If your node is not operating in the correct mode, this can help you to diagnose whether you have set your options correctly.
 
-### _/rchash_
+#### _/rchash_
 
 Calling the `/rchash` endpoint triggers the generation of a reserve commitment hash, which is used in the [redistribution game](/docs/concepts/incentives/redistribution-game), and will report the amount of time it took to generate the hash. 
 This is useful for getting a performance benchmark to ensure that your node's processor and disk are fast enough.
 
-<Tabs
-defaultValue="swarm-cli"
-values={[
-{label: 'Swarm CLI', value: 'swarm-cli'},
-{label: 'API', value: 'api'},
-]}>
-<TabItem value="swarm-cli">
+**swarm-cli**
 
 The [`swarm-cli`](./swarm-cli.md) command doesn't require arguments.
 It reads the node's overlay address and committed depth, and derives the anchor and depth parameters from them.
@@ -509,9 +503,7 @@ The command gives as a result the time it took to generate the reserve commitmen
 Reserve sampling duration: 360.37808911 seconds
 ```
 
-</TabItem>
-
-<TabItem value="api">
+**api**
 
 The `/rchash` endpoint has 3 parameters: `depth`, `anchor1`, and `anchor2`.
 For both anchor parameters, use the first 4 hex digits from your node's overlay address (which you can find from the `/addresses` endpoint). 
@@ -550,9 +542,6 @@ successful result:
 }
 ```
 
-</TabItem>
-</Tabs>
-
 The `durationSeconds` value should not exceed roughly 6 minutes (360 seconds).
 
 :::caution A single measurement is not a guarantee
@@ -578,7 +567,7 @@ error: "level"="error" "logger"="node/storageincentives" "msg"="make sample" "er
 While evictions are a normal part of Bee's standard operation, the event of an
 eviction will interrupt the sampler process.
 
-### _/health_
+#### _/health_
 
 The `/health` endpoint provides a quick status check for your Bee node which simply indicates whether the node is operating or not. It is often used in tools like Docker and Kubernetes.
 
@@ -589,7 +578,7 @@ curl -s http://localhost:1633/health | jq
 ```json
 {
   "status": "ok",
-  "version": "2.8.3-8e9bb914",
+  "version": "2.8.5-8e9bb914",
   "apiVersion": "8.2.1"
 }
 ```
@@ -609,13 +598,19 @@ This is guide contains a detailed explanation of how to use the ACT feature, but
 In this section we'll provide information on how to use the **swarm-cli** to upload, download data with ACT or update the grantee list. 
 
 :::warning
-ACT is not supported on the `/chunks` and `/soc` endpoints.
-As of Bee v2.8.3, these endpoints no longer accept the `Swarm-Act` header, because ACT never protected data correctly on them.
-To upload content with ACT, use the `/bzz` or `/bytes` endpoint.
-If you uploaded data to `/chunks` or `/soc` with ACT on an earlier Bee version, don't rely on it being access-controlled, and re-upload it through `/bzz` or `/bytes`.
+ACT works only on the `/bzz` and `/bytes` endpoints.
+The `/chunks` and `/soc` endpoints ignore the `Swarm-Act` header and return a plain reference, so data uploaded to them is not access-controlled.
 :::
 
-## Upload
+:::info
+ACT uploads and grantee lists return 81-byte references (162 hex characters), and Bee also accepts 64-byte ACT references.
+If your app checks reference length, make it accept 81-byte references: a client that accepts only 32-byte or 64-byte references, such as bee-js 13.2.0, cannot use them.
+
+Bee always encrypts ACT content.
+When the upload did not ask for encryption, the response carries the `Swarm-Encryption-Forced: true` header.
+:::
+
+### Upload
 
 Uploading data without ACT to the network remains unchanged.
 
@@ -630,7 +625,7 @@ If the provided **act-history-address** is invalid then the request will fail wi
 
 The response returns the newly created reference encrypted with ACT and the header contains history reference.
 
-## Download
+### Download
 
 Downloading data which was uploaded without ACT from the network remains unchanged.
 
@@ -643,11 +638,11 @@ Here **act** indicates that the **swarm_hash** shall be decrypted using the cont
 If the **act-history-address** or **act-publisher** flags are omitted then the request is treated as a "usual" download.
 If the data was uploaded with ACT and we try to download it without the ACT flags then the request will fail with a not found error.
 
-## Grantee management
+### Grantee management
 
 Updating a grantee list literally means patching a json file containing the list of grantee swarm public keys.
 
-### Create
+#### Create
 
 A brand new grantee list can be created using the following command:
 ```bash
@@ -665,7 +660,7 @@ where **grantees.json** shall contain the key **grantees** with the list of publ
 The response returns the newly created and encrypted grantee list and the history reference. Only the publisher can decrypt and therefore access the list.
 If **act-history-address** is provided then the grantee list is uploaded as the newest version under that history.
 
-### Patch
+#### Patch
 
 ```bash
 swarm-cli grantee patch grantees-patch.json --reference $grantee_reference --history $grantee_history_reference --stamp $stamp_id
@@ -684,7 +679,7 @@ The **grantee_history_reference** indicates the reference of historical version 
 
 **Limitation**: If an update is called again within a second from the latest upload/update of a grantee list, then mantaray save fails with an invalid input error, because the key (timestamp) already exists, hence a new fork is not created.
 
-### Get
+#### Get
 
 As stated above, only the publisher can decrypt and therefore access the list with the following command:
 ```bash
@@ -703,13 +698,13 @@ Every upload to Swarm produces a unique content hash — change one byte and you
 
 If you followed the [Host a Webpage](/docs/develop/host-your-website) guide, you already used feeds to enable seamless website updates without changing your ENS content hash. This guide explains how feeds actually work under the hood and walks through building a simple dynamic application from scratch.
 
-## Prerequisites
+### Prerequisites
 
 * A running Bee node ([install guide](/docs/bee/installation/quick-start))
 * A valid postage stamp batch ([how to get one](/docs/develop/tools-and-features/buy-a-stamp-batch))
 * Node.js 18+ and `@ethersphere/bee-js` installed
 
-## Example Scripts and Projects
+### Example Scripts and Projects
 
 The `bee-js` code snippets throughout this guide are available as runnable scripts in the [examples](https://github.com/ethersphere/examples) repo. The guide also includes a complete blog project that puts all the concepts together.
 
@@ -747,11 +742,12 @@ node script-03.js
 
 The blog project has its own setup — see [Example Project — Simple Blog](#example-project--simple-blog) below.
 
-## The Immutability Problem
+### The Immutability Problem
 
 To see why feeds are necessary, try uploading the same content twice with a small change ([`script-01.js`](https://github.com/ethersphere/examples/blob/main/dynamic-content/script-01.js)):
 
 ```js
+import { Bee } from "@ethersphere/bee-js";
 
 const bee = new Bee("http://localhost:1633");
 const batchId = "BATCH_ID";
@@ -765,7 +761,7 @@ console.log("Version 2:", upload2.reference.toHex());
 
 Each upload returns a different hash. If you shared the first hash with someone, they would always see "version 1" — there is no way to redirect them to "version 2" using content addressing alone. Feeds provide the missing layer of indirection.
 
-## Feeds — Mutable Pointers on Immutable Storage
+### Feeds — Mutable Pointers on Immutable Storage
 
 A feed is identified by two things: an **owner** (an Ethereum address derived from a private key) and a **topic** (a human-readable string that you choose, like `"my-website"` or `"notes"`). Together, these uniquely identify a feed on the network. 
 
@@ -779,11 +775,13 @@ Feeds are built on top of [single-owner chunks](/docs/develop/tools-and-features
 When a [mutable batch](/docs/concepts/incentives/postage-stamps#mutable-batches) fills up, new chunks overwrite the oldest chunks in each bucket. If feed entry chunks get overwritten, the sequential indexing scheme that feeds depend on breaks — lookups will fail because earlier indices are no longer reachable. Always use an **immutable** batch when working with feeds.
 :::
 
-### Create a Publisher Key
+#### Create a Publisher Key
 
 Before creating a feed, you need a dedicated private key that will sign feed updates. Anyone with this key can publish to your feed, so store it securely.
 
 ```js
+import crypto from "crypto";
+import { PrivateKey } from "@ethersphere/bee-js";
 
 const hex = "0x" + crypto.randomBytes(32).toString("hex");
 const pk = new PrivateKey(hex);
@@ -794,11 +792,12 @@ console.log("Address:", pk.publicKey().address().toHex());
 
 Save the private key somewhere secure. You will use it for all future feed updates.
 
-### Write and Read a Feed
+#### Write and Read a Feed
 
 Now upload some content and write its reference to a feed, then read it back ([`script-02.js`](https://github.com/ethersphere/examples/blob/main/dynamic-content/script-02.js)):
 
 ```js
+import { Bee, Topic, PrivateKey } from "@ethersphere/bee-js";
 
 const bee = new Bee("http://localhost:1633");
 const batchId = "BATCH_ID";
@@ -827,7 +826,7 @@ console.log("Latest reference:", result.reference.toHex());
 console.log("Current index:", result.feedIndex.toBigInt());
 ```
 
-### Update the Feed
+#### Update the Feed
 
 When you have new content, upload it and write the new reference to the feed. The writer automatically uses the next sequential index (this continues from the previous snippet — both are combined in [`script-02.js`](https://github.com/ethersphere/examples/blob/main/dynamic-content/script-02.js)):
 
@@ -848,7 +847,7 @@ console.log("Latest reference:", result2.reference.toHex());
 console.log("Current index:", result2.feedIndex.toBigInt()); // 1n
 ```
 
-## Feed Manifests — Stable URLs
+### Feed Manifests — Stable URLs
 
 So far, reading a feed requires knowing the owner address and topic. A **feed manifest** packages these two values into a single Swarm hash that acts as a permanent URL. When Bee resolves a feed manifest through the `/bzz/` endpoint, it automatically looks up the latest feed entry and serves whatever content it points to ([`script-03.js`](https://github.com/ethersphere/examples/blob/main/dynamic-content/script-03.js)).
 
@@ -870,7 +869,7 @@ Every time you update the feed, the same URL serves the new content — no URL c
 A feed manifest only needs to be created once. After that, just update the feed and the manifest URL will always resolve to the latest content.
 :::
 
-## How It All Fits Together
+### How It All Fits Together
 
 The resolution chain when someone accesses your feed manifest URL:
 
@@ -884,7 +883,7 @@ GET /bzz/MANIFEST_HASH/
 
 From the outside, a feed manifest URL behaves exactly like a regular Swarm URL — except the content behind it can change whenever the feed owner publishes an update.
 
-## Example Project — Simple Blog
+### Example Project — Simple Blog
 
 This section puts everything together into a minimal but complete project: a **simple blog** that lives on Swarm. It generates a static HTML site with an index page listing all posts and individual post pages. The publisher can create, edit, and delete posts — and readers always find the latest version at a single stable URL.
 
@@ -892,7 +891,7 @@ This section puts everything together into a minimal but complete project: a **s
 This project follows the same architectural pattern used by [Etherjot](https://github.com/ethersphere/etherjot), a full-featured blogging platform on Swarm. Etherjot regenerates and re-uploads the entire blog site each time a post is added, then updates a single feed to point to the new version. Our blog does the same thing in a simplified form.
 :::
 
-### Project Setup
+#### Project Setup
 
 Clone the [examples](https://github.com/ethersphere/examples) repo (if you haven't already) and navigate to the blog project:
 
@@ -913,7 +912,7 @@ BEE_URL=http://localhost:1633
 BATCH_ID=<YOUR_BATCH_ID>
 ```
 
-### Project Structure
+#### Project Structure
 
 ```
 simple-blog/
@@ -926,12 +925,13 @@ simple-blog/
 └── posts.json         # Generated by init.js — stores all blog posts
 ```
 
-### The HTML Generation Module
+#### The HTML Generation Module
 
 The blog regenerates its site from `posts.json` every time a post is created, edited, or deleted. To keep that logic in one place, `init.js` and `post.js` both import a single helper from `html.js`:
 
 ```js
 // html.js
+import { writeFileSync, mkdirSync, rmSync } from "fs";
 
 export function writeSiteFiles(posts) {
   rmSync("site", { recursive: true, force: true });
@@ -949,7 +949,7 @@ function generateIndex(posts) {
     .map(
       (p) => `
     <article style="margin:16px 0; padding:16px; border:1px solid #ddd; border-radius:4px;">
-      ${esc(p.title)}
+      <h2 style="margin:0 0 4px 0;"><a href="posts/${p.slug}.html">${esc(p.title)}</a></h2>
       <small style="color:#888;">${p.date}</small>
     </article>`
     )
@@ -958,9 +958,9 @@ function generateIndex(posts) {
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>My Blog</title></head>
 <body style="max-width:640px; margin:40px auto; font-family:sans-serif;">
-  My Blog
-  ${posts.length} post${posts.length !== 1 ? "s" : ""}
-  ${items || "No posts yet."}
+  <h1>My Blog</h1>
+  <p>${posts.length} post${posts.length !== 1 ? "s" : ""}</p>
+  ${items || "<p><em>No posts yet.</em></p>"}
 </body></html>`;
 }
 
@@ -968,10 +968,10 @@ function generatePost(post) {
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>${esc(post.title)}</title></head>
 <body style="max-width:640px; margin:40px auto; font-family:sans-serif;">
-  &larr; Back
-  ${esc(post.title)}
+  <p><a href="../">&larr; Back</a></p>
+  <h1>${esc(post.title)}</h1>
   <small style="color:#888;">${post.date}</small>
-  ${esc(post.body)}
+  <div style="margin-top:16px; line-height:1.6;">${esc(post.body)}</div>
 </body></html>`;
 }
 
@@ -986,11 +986,16 @@ function esc(s) {
 
 `writeSiteFiles(posts)` wipes the local `site/` directory and rebuilds it from the array of posts. The Swarm-side logic — uploading the regenerated directory and pointing the feed at the new reference — lives in `init.js` and `post.js`.
 
-### Initialize the Blog
+#### Initialize the Blog
 
 Create `init.js` — this generates a publisher key, creates an empty blog, uploads it, sets up the feed, and saves the configuration:
 
 ```js
+import { Bee, Topic, PrivateKey } from "@ethersphere/bee-js";
+import crypto from "crypto";
+import { writeFileSync } from "fs";
+import { config } from "dotenv";
+import { writeSiteFiles } from "./html.js";
 
 config();
 
@@ -1044,11 +1049,15 @@ Feed manifest: caa414d70028d14b0bdd9cbab18d1c1a0a3bab1b...
 View your blog: http://localhost:1633/bzz/caa414d70028d14b.../
 ```
 
-### Create, Edit, and Delete Posts
+#### Create, Edit, and Delete Posts
 
 Create `post.js` — a single script that handles creating, editing, and deleting posts. Each operation modifies the local `posts.json`, regenerates the entire site, uploads it, and updates the feed:
 
 ```js
+import { Bee, Topic, PrivateKey } from "@ethersphere/bee-js";
+import { readFileSync, writeFileSync } from "fs";
+import { config } from "dotenv";
+import { writeSiteFiles } from "./html.js";
 
 config();
 
@@ -1153,14 +1162,16 @@ Each command regenerates the entire site and updates the feed. The same feed man
 Notice that editing and deleting work the same way as creating — modify the local data, regenerate the site, re-upload, update the feed. Swarm itself doesn't have "edit" or "delete" operations. The old versions of the site remain accessible via their direct Swarm hashes, but the feed manifest always resolves to the latest version.
 :::
 
-### Read the Feed
+#### Read the Feed
 
 This demonstrates how anyone can read the feed without the publisher's private key — only the owner address and topic (or the manifest hash) are needed:
 
 Create `read.js`:
 
 ```js
-
+import { Bee, Topic, EthAddress } from "@ethersphere/bee-js";
+import { readFileSync } from "fs";
+import { config } from "dotenv";
 config();
 
 const bee = new Bee(process.env.BEE_URL);
@@ -1182,7 +1193,7 @@ Run it:
 node read.js
 ```
 
-## Summary
+### Summary
 
 Feeds add a mutable pointer layer on top of Swarm's immutable storage. The core pattern is: upload content → write its reference to a feed → use a feed manifest as a stable URL. The same manifest URL always serves the latest content.
 
@@ -1211,7 +1222,7 @@ In the [Host a Webpage](/docs/develop/host-your-website) guide you uploaded a di
 
 Swarm does not have a traditional filesystem — there are no mutable directories, in-place updates, or a built-in directory structure that preserves relationships between files. Instead, these capabilities are provided through the use of [manifests](./tools-and-features/manifests.md), which map relative paths (such as `/images/cat.jpg`) to immutable Swarm content references. When you upload a directory, Bee creates a manifest automatically and returns its reference. Files can then be accessed using paths that are relative to that manifest reference, based on the original directory structure. This provides filesystem-like behavior for your data, and the directory structure can later be changed by publishing a new version of the manifest with the desired updates.
 
-## Usage and Example Scripts
+### Usage and Example Scripts
 
 This section demonstrates how manifests enable filesystem-like features on Swarm, including uploading directories and modifying file paths.
 
@@ -1225,7 +1236,7 @@ The full working scripts are available in the [examples](https://github.com/ethe
 Manifests are also used for website routing (index documents, clean URLs, error pages, redirects). If you are building a website, see the [Routing guide](./routing.md).
 :::
 
-### Prerequisites
+#### Prerequisites
 
 * Node.js (v20+ recommended)
 * npm
@@ -1254,7 +1265,7 @@ SCRIPT_02_MANIFEST=
 SCRIPT_03_MANIFEST=
 ```
 
-## Script 1: Upload Folder and Inspect Manifest
+### Script 1: Upload Folder and Inspect Manifest
 
 In this example, we simply upload a folder and print its manifest in a human readable format.
 
@@ -1384,7 +1395,7 @@ Since we DID NOT specify the `errorDocument` option, If you navigate to a non-ex
 
 We'll fix this later.
 
-### Code Explanation
+#### Code Explanation
 
 1. Get path
 
@@ -1430,7 +1441,7 @@ This entry ensures that a file will be served at the root directory rather than 
 
 In the next script, we see how to update the manifest tree.
 
-## Script 2: Adding a File to an Existing Manifest
+### Script 2: Adding a File to an Existing Manifest
 
 The second script demonstrates how to add a new file without re-uploading the entire directory.
 
@@ -1484,7 +1495,7 @@ Now if we navigate to [http://localhost:1633/bzz/aaec0f55d6e9216944246f5adce0834
 Hi, I'm new here.
 ```
 
-### Explanation
+#### Explanation
 
 1. Load the existing manifest returned from the first script:
 
@@ -1526,7 +1537,7 @@ Hi, I'm new here.
 
 Our new file is now accessible through the same manifest reference along with all our other files. 
 
-## Script 3: Moving a File by Updating the Manifest
+### Script 3: Moving a File by Updating the Manifest
 
 The third script shows how to move a file by modifying paths in the manifest.
 
@@ -1590,7 +1601,7 @@ But if we navigate to its new location at `/nested/deeper/new.txt` we will now s
 Hi, I'm new here.
 ```
 
-### Explanation
+#### Explanation
 
 1. Remove entry 
 
@@ -1627,7 +1638,7 @@ After saving the manifest again, the file becomes accessible at:
 
 No data is duplicated, the `new.txt` file has not been modified, only the path mapping changes in the manifest.
 
-## Key Takeaways
+### Key Takeaways
 
 * Uploading a directory creates a manifest
 * Files are accessed via the manifest, not directly by their internal references
@@ -1653,14 +1664,14 @@ This guide shows how to upload a static site and open it through `/bzz/<referenc
 The example website used in this guide is in [`examples/website`](https://github.com/ethersphere/examples/tree/main/website). Clone the repo, copy `.env.example` to `.env`, fill in your values, and run `npm install && npm run upload`.
 :::
 
-## Prerequisites
+### Prerequisites
 
 * A running Bee node (either a [standard installation](./../bee/installation/quick-start.md) or [Swarm Desktop](./../desktop/install.md))
 * A valid postage stamp batch
 * Node.js (18+) and `@ethersphere/bee-js` installed in your project
 * Static website files (HTML, CSS, etc.) — feel free to use the [provided example site](https://github.com/ethersphere/examples/tree/main/website)
 
-## Upload and Access by Hash
+### Upload and Access by Hash
 
 Install bee-js:
 
@@ -1671,6 +1682,7 @@ npm install @ethersphere/bee-js
 Website upload script:
 
 ```js
+import { Bee } from "@ethersphere/bee-js";
 
 const bee = new Bee("http://localhost:1633");
 
@@ -1694,7 +1706,7 @@ After running the script, copy the Swarm hash output to the console and then use
 http://localhost:1633/bzz/<SWARM_HASH>/
 ```
 
-## Advanced: Keep Your URL Stable Across Updates
+### Advanced: Keep Your URL Stable Across Updates
 
 :::note Prerequisite
 This section uses feeds — the concept of a mutable pointer on top of Swarm's immutable storage. Feeds are explained from scratch in the [Dynamic Content](/docs/develop/dynamic-content) guide. You can complete this guide without this section and come back after you have worked through Dynamic Content.
@@ -1733,7 +1745,7 @@ Anyone with access to it can publish to your feed.
 *It is recommended to use a separate publishing key for each feed.*
 :::
 
-### Example Script
+#### Example Script
 
 :::tip
 The script below refers to some core feed concepts such as the feed "topic" and "writer". To learn more about these concepts and feeds in general, refer to the [bee-js documentation](https://bee-js.ethswarm.org/docs/soc-and-feeds/#feeds).
@@ -1748,7 +1760,7 @@ The script performs these steps:
 5. **Creates a feed manifest** and logs its reference — this is the permanent hash you use for ENS or stable URLs.
 
 ```js
-
+import { Bee, Topic, PrivateKey } from "@ethersphere/bee-js";
 const bee = new Bee("http://localhost:1633");
 const batchId =  "<BATCH_ID>" // Replace with your batch id
 const privateKey = new PrivateKey("<PUBLISHER_KEY>"); // Replace with your publisher private key
@@ -1795,7 +1807,7 @@ Your ENS domain will always point to the latest upload via the feed manifest.
 
 You’ve now got a programmatic way to deploy and update your Swarm-hosted site with ENS support using `bee-js`!
 
-## Optional: Connect Site to ENS Domain
+### Optional: Connect Site to ENS Domain
 
 Once your site is uploaded to Swarm, you can make it accessible via an easy to remember ENS domain name rather than its Swarm hash:
 
@@ -1810,7 +1822,7 @@ or through your own node:
 http://localhost:1633/bzz/yourname.eth/
 ```
 
-### Using the Official ENS Guide
+#### Using the Official ENS Guide
 
 ENS provides a clear walkthrough with screenshots showing how to add a content hash to your domain with their [easy to use app](https://app.ens.domains/):
 
@@ -1823,7 +1835,7 @@ The guide covers:
 * Adding a Content Hash
 * Confirming the transaction
 
-### Swarm-Specific Step
+#### Swarm-Specific Step
 
 When you reach Step 2 in the ENS guide (“Add content hash record”), enter your Swarm reference in the following format:
 
@@ -1865,14 +1877,14 @@ This guide extends the [Dynamic Content](/docs/develop/dynamic-content) pattern 
 
 The key insight is that a feed entry does not have to point to HTML content — it can point to any Swarm data, including a JSON manifest that describes other feeds. This creates a composable, decentralized publishing network without any central coordinator beyond a shared index feed.
 
-## Prerequisites
+### Prerequisites
 
 * A running Bee node ([install guide](/docs/bee/installation/quick-start))
 * A valid postage stamp batch ([how to get one](/docs/develop/tools-and-features/buy-a-stamp-batch))
 * Node.js 18+ and `@ethersphere/bee-js` installed
 * Familiarity with the [Dynamic Content](/docs/develop/dynamic-content) guide and feeds
 
-## Architecture
+### Architecture
 
 The multi-author blog consists of four feed layers:
 
@@ -1894,7 +1906,7 @@ Homepage Feed (admin key, topic: "blog-home")
 
 Each author publishes independently to their own feed. The admin reads from all author feeds, assembles an aggregated homepage, and publishes it. The index feed stores the master list of authors — any new reader can discover all authors by reading the index.
 
-## Feeds Referencing Feeds
+### Feeds Referencing Feeds
 
 The Simple Blog example in the [Dynamic Content guide](/docs/develop/dynamic-content#example-project--simple-blog) demonstrated regenerate-and-publish: upload content, point a feed to it, update the feed manifest URL. The multi-author blog adds a new dimension: **feeds as data structures**.
 
@@ -1906,7 +1918,7 @@ A feed manifest hash is a stable, permanent reference to a feed. You can store f
 
 This pattern scales. You can have hundreds of author feeds, all discovered through a single index feed. Add a new author by appending their entry to `authors.json` and re-uploading to the index feed. Readers polling the index automatically discover the new author — no out-of-band notification needed.
 
-## Example Scripts
+### Example Scripts
 
 The complete project is in the [`multi-author-blog`](https://github.com/ethersphere/examples/tree/main/multi-author-blog) directory of the [examples](https://github.com/ethersphere/examples) repo:
 
@@ -1932,11 +1944,11 @@ BEE_URL=http://localhost:1633
 BATCH_ID=<YOUR_BATCH_ID>
 ```
 
-## Example Project — Multi-Author Blog
+### Example Project — Multi-Author Blog
 
 This section builds a complete runnable project: a blog where multiple authors publish independently, and an admin maintains a homepage that aggregates all posts.
 
-### Project Setup
+#### Project Setup
 
 Use the cloned examples repo (see [Example Scripts](#example-scripts) above):
 
@@ -1947,7 +1959,7 @@ cp .env.example .env
 # Fill in BEE_URL and BATCH_ID in .env
 ```
 
-### Project Structure
+#### Project Structure
 
 ```
 swarm-multiblog/
@@ -1962,14 +1974,17 @@ swarm-multiblog/
 └── read.js              # Read the feeds without private keys
 ```
 
-### Initialize the Blog
+#### Initialize the Blog
 
 This step generates keys for all authors and the admin, creates feeds for each author and for the homepage, builds the index feed with an `authors.json` manifest, and saves everything to `config.json`.
 
 Create `init.js`:
 
 ```js
-
+import { Bee, Topic, PrivateKey } from "@ethersphere/bee-js";
+import crypto from "crypto";
+import { writeFileSync } from "fs";
+import { config } from "dotenv";
 config();
 
 const bee = new Bee(process.env.BEE_URL);
@@ -2088,11 +2103,11 @@ function generateAuthorHTML(name, posts) {
   const items = posts
     .map(
       (p) => `
-    
-      ${p.title}
+    <div style="border:1px solid #ddd; padding:12px; margin:8px 0; border-radius:4px;">
+      <h2 style="margin:0 0 4px 0;">${p.title}</h2>
       <small style="color:#888;">${p.date}</small>
-      ${p.body}
-    `
+      <p>${p.body}</p>
+    </div>`
     )
     .join("\n");
 
@@ -2100,9 +2115,9 @@ function generateAuthorHTML(name, posts) {
 <html>
 <head><meta charset="utf-8"><title>${name}'s Blog</title></head>
 <body style="max-width:680px; margin:40px auto; font-family:sans-serif;">
-  ${name}'s Blog
-  ${posts.length} post${posts.length !== 1 ? "s" : ""}
-  ${items || "No posts yet."}
+  <h1>${name}'s Blog</h1>
+  <p>${posts.length} post${posts.length !== 1 ? "s" : ""}</p>
+  ${items || "<p><em>No posts yet.</em></p>"}
 </body>
 </html>`;
 }
@@ -2113,12 +2128,12 @@ function generateHomepageHTML(authors, latestPosts) {
       (a) => {
         const latest = latestPosts.find((p) => p.author === a.name);
         const preview = latest
-          ? `${latest.title} — ${latest.date}${latest.body.slice(0, 120)}…`
-          : `No posts yet.`;
-        return `
-      ${a.name}
+          ? `<p><strong>${latest.title}</strong> — ${latest.date}</p><p>${latest.body.slice(0, 120)}…</p>`
+          : `<p><em>No posts yet.</em></p>`;
+        return `<div style="border:1px solid #ddd; padding:16px; margin:12px 0; border-radius:4px;">
+      <h2 style="margin:0 0 8px 0;"><a href="/bzz/${a.feedManifest}/">${a.name}</a></h2>
       ${preview}
-    `;
+    </div>`;
       }
     )
     .join("\n");
@@ -2127,9 +2142,9 @@ function generateHomepageHTML(authors, latestPosts) {
 <html>
 <head><meta charset="utf-8"><title>Multi-Author Blog</title></head>
 <body style="max-width:680px; margin:40px auto; font-family:sans-serif;">
-  Multi-Author Blog
-  ${authors.length} author${authors.length !== 1 ? "s" : ""}
-  ${cards || "No authors yet."}
+  <h1>Multi-Author Blog</h1>
+  <p>${authors.length} author${authors.length !== 1 ? "s" : ""}</p>
+  ${cards || "<p><em>No authors yet.</em></p>"}
 </body>
 </html>`;
 }
@@ -2155,14 +2170,16 @@ Alice's feed:  http://localhost:1633/bzz/3fa19c.../
 Bob's feed:    http://localhost:1633/bzz/7c244b.../
 ```
 
-### Add a Post
+#### Add a Post
 
 Authors publish independently. Each author regenerates their blog page with the new post, uploads it, and updates their feed. The admin can then aggregate the latest posts into the homepage.
 
 Create `add-post.js`:
 
 ```js
-
+import { Bee, Topic, PrivateKey } from "@ethersphere/bee-js";
+import { readFileSync, writeFileSync } from "fs";
+import { config } from "dotenv";
 config();
 
 const [,, authorArg, title, ...bodyWords] = process.argv;
@@ -2219,11 +2236,11 @@ function generateAuthorHTML(name, posts) {
   const items = posts
     .map(
       (p) => `
-    
-      ${p.title}
+    <div style="border:1px solid #ddd; padding:12px; margin:8px 0; border-radius:4px;">
+      <h2 style="margin:0 0 4px 0;">${p.title}</h2>
       <small style="color:#888;">${p.date}</small>
-      ${p.body}
-    `
+      <p>${p.body}</p>
+    </div>`
     )
     .join("\n");
 
@@ -2231,8 +2248,8 @@ function generateAuthorHTML(name, posts) {
 <html>
 <head><meta charset="utf-8"><title>${name}'s Blog</title></head>
 <body style="max-width:680px; margin:40px auto; font-family:sans-serif;">
-  ${name}'s Blog
-  ${posts.length} post${posts.length !== 1 ? "s" : ""}
+  <h1>${name}'s Blog</h1>
+  <p>${posts.length} post${posts.length !== 1 ? "s" : ""}</p>
   ${items}
 </body>
 </html>`;
@@ -2251,14 +2268,16 @@ node add-post.js bob "Why Swarm?" "Censorship resistance matters."
 Authors are fully independent. Bob can publish a post without Alice's involvement, without any coordination, and without running any admin script. Each author controls only their own private key and topic. The admin (homepage aggregator) runs separately and at their own discretion.
 :::
 
-### Update the Homepage
+#### Update the Homepage
 
 The admin aggregates all author feeds and publishes an updated homepage with previews of their latest posts. This is the key demonstration of feeds referencing feeds: the aggregator reads the index feed to discover authors, then reads each author's feed to fetch their latest content.
 
 Create `update-index.js`:
 
 ```js
-
+import { Bee, Topic, EthAddress, PrivateKey } from "@ethersphere/bee-js";
+import { readFileSync, writeFileSync } from "fs";
+import { config } from "dotenv";
 config();
 
 const bee = new Bee(process.env.BEE_URL);
@@ -2309,12 +2328,12 @@ function generateHomepageHTML(authors, latestPosts) {
       (a) => {
         const latest = latestPosts.find((p) => p.author === a.name);
         const preview = latest
-          ? `${latest.title} — ${latest.date}${latest.body.slice(0, 120)}…`
-          : `No posts yet.`;
-        return `
-      ${a.name}
+          ? `<p><strong>${latest.title}</strong> — ${latest.date}</p><p>${latest.body.slice(0, 120)}…</p>`
+          : `<p><em>No posts yet.</em></p>`;
+        return `<div style="border:1px solid #ddd; padding:16px; margin:12px 0; border-radius:4px;">
+      <h2 style="margin:0 0 8px 0;"><a href="/bzz/${a.feedManifest}/">${a.name}</a></h2>
       ${preview}
-    `;
+    </div>`;
       }
     )
     .join("\n");
@@ -2323,8 +2342,8 @@ function generateHomepageHTML(authors, latestPosts) {
 <html>
 <head><meta charset="utf-8"><title>Multi-Author Blog</title></head>
 <body style="max-width:680px; margin:40px auto; font-family:sans-serif;">
-  Multi-Author Blog
-  ${authors.length} author${authors.length !== 1 ? "s" : ""}
+  <h1>Multi-Author Blog</h1>
+  <p>${authors.length} author${authors.length !== 1 ? "s" : ""}</p>
   ${cards}
 </body>
 </html>`;
@@ -2344,14 +2363,16 @@ The homepage now displays previews of the latest posts from all authors. The hom
 The `update-index.js` script reads local JSON sidecars (`alice-posts.json`, `bob-posts.json`) to populate post previews. In a production system, each post would be a separate Swarm upload, and the author's feed would store a JSON post-list reference (topic + manifest hash) instead of raw HTML. See [Etherjot](https://github.com/ethersphere/etherjot) for a full-featured example of this approach.
 :::
 
-### Read the Blog
+#### Read the Blog
 
 Any third party can read the blog and discover all authors using only the index feed manifest hash. No private keys are needed.
 
 Create `read.js`:
 
 ```js
-
+import { Bee, Topic, EthAddress } from "@ethersphere/bee-js";
+import { readFileSync } from "fs";
+import { config } from "dotenv";
 config();
 
 const bee = new Bee(process.env.BEE_URL);
@@ -2401,7 +2422,7 @@ node read.js
 # or: npm run read
 ```
 
-### Adding a New Author
+#### Adding a New Author
 
 Extending the system with a new author is straightforward. The new author gets their own key and topic. Their entry is appended to `authors.json`. Readers automatically discover them.
 
@@ -2425,7 +2446,7 @@ Then run `update-index.js` to refresh the homepage with the new author.
 Because the index feed always points to the *latest* `authors.json`, any reader who polls the index feed automatically discovers newly added authors. You don't need to notify readers through a separate channel — the feed is the notification channel.
 :::
 
-## Summary
+### Summary
 
 The multi-author blog demonstrates the key architectural pattern of large-scale Swarm applications: **composable feeds**.
 
@@ -2444,9 +2465,9 @@ This architecture scales to hundreds of feeds and can represent complex data str
 
 ## Developer Resources
 
-## Learn
+### Learn
 
-### Get Started
+#### Get Started
 
 - [What is Swarm](/docs/concepts/what-is-swarm) — Introduction to the decentralised storage network
 - [Developer introduction](/docs/develop/introduction) — Overview of building on Swarm
@@ -2456,7 +2477,7 @@ This architecture scales to hundreds of feeds and can represent complex data str
 - [The Book of Swarm ↗](https://docs.ethswarm.org/the-book-of-swarm.pdf) — Full technical book on Swarm's architecture and design
 - [Swarm Protocol Specification ↗](https://papers.ethswarm.org/p/swarm-protocol-spec/) — Formal spec for developers building clients or integrations
 
-### Key Concepts
+#### Key Concepts
 
 - [DISC](/docs/concepts/DISC/) — How data is stored and retrieved across the network
 - [Incentives & BZZ](/docs/concepts/incentives/overview) — Economic model and token mechanics
@@ -2466,7 +2487,7 @@ This architecture scales to hundreds of feeds and can represent complex data str
 - [Chunk types](/docs/develop/tools-and-features/chunk-types) — Content-addressed and single-owner chunks
 - [Node types](/docs/bee/working-with-bee/node-types) — Full, light, and ultra-light participation levels
 
-### Developer Guides
+#### Developer Guides
 
 - [Upload and download files](/docs/develop/upload-and-download) — Basic file operations via the API
 - [Host a website on Swarm](/docs/develop/host-your-website) — Deploy static sites to decentralised storage
@@ -2484,9 +2505,9 @@ This architecture scales to hundreds of feeds and can represent complex data str
 - [Start a private test network](/docs/develop/tools-and-features/starting-a-test-network) — Local multi-node dev environment
 - [bee-factory](/docs/develop/tools-and-features/bee-dev-mode) — Local Swarm dev stack, no real funds needed
 
-## Examples
+### Examples
 
-### Publishing & Websites
+#### Publishing & Websites
 
 - [Cafe137/etherjot ↗](https://github.com/Cafe137/etherjot) — Static blog generator, live at etherjot.eth.limo
 - [ethersphere/examples ↗](https://github.com/ethersphere/examples) — Collection of example apps and starters
@@ -2495,7 +2516,7 @@ This architecture scales to hundreds of feeds and can represent complex data str
 - [examples/website ↗](https://github.com/ethersphere/examples/tree/main/website) — Upload a static website to Swarm, publish it to a feed for a stable URL, and resolve it via ENS
 - [examples/routing-manifest ↗](https://github.com/ethersphere/examples/tree/main/routing-manifest) — Manifest-based routing demo for single-page apps
 
-### Streaming
+#### Streaming
 
 - [Solar-Punk-Ltd/swarm-stream-js ↗](https://github.com/Solar-Punk-Ltd/swarm-stream-js) — Core streaming library for Swarm
 - [Solar-Punk-Ltd/swarm-hls-stream ↗](https://github.com/Solar-Punk-Ltd/swarm-hls-stream) — HLS streaming over Swarm
@@ -2503,7 +2524,7 @@ This architecture scales to hundreds of feeds and can represent complex data str
 - [Solar-Punk-Ltd/swarm-stream-react-example ↗](https://github.com/Solar-Punk-Ltd/swarm-stream-react-example) — React media player consuming Swarm streams
 - [Solar-Punk-Ltd/swarm-ingestion-stream-react-example ↗](https://github.com/Solar-Punk-Ltd/swarm-ingestion-stream-react-example) — React app for live stream ingest to Swarm
 
-### Messaging & Chat
+#### Messaging & Chat
 
 - [Solar-Punk-Ltd/swarm-chat-js ↗](https://github.com/Solar-Punk-Ltd/swarm-chat-js) — Core chat library for Swarm
 - [Solar-Punk-Ltd/swarm-chat-aggregator-js ↗](https://github.com/Solar-Punk-Ltd/swarm-chat-aggregator-js) — Chat message aggregation layer
@@ -2515,9 +2536,9 @@ This architecture scales to hundreds of feeds and can represent complex data str
 - [Solar-Punk-Ltd/swarm-collaborative-docs ↗](https://github.com/Solar-Punk-Ltd/swarm-collaborative-docs) — Real-time collaborative document editing on Swarm
 - [Cafe137/gsoc-group-chat ↗](https://github.com/Cafe137/gsoc-group-chat) — Group chat using GSOC (Graffiti Single Owner Chunks)
 
-## Tools
+### Tools
 
-### SDKs & APIs
+#### SDKs & APIs
 
 - [bee-js ↗](https://bee-js.ethswarm.org/docs/) — Official JavaScript / TypeScript SDK
 - [bee-js getting started ↗](https://bee-js.ethswarm.org/docs/getting-started/) — Quickstart for bee-js integration
@@ -2527,13 +2548,13 @@ This architecture scales to hundreds of feeds and can represent complex data str
 - [Swarm Actions ↗](https://github.com/ethersphere/swarm-actions) — Deploy to Swarm from GitHub CI/CD workflows
 - [Swarm Quickstart Skills ↗](https://github.com/ethersphere/swarm-quickstart-skills) — Interactive Claude Code skills for guided Swarm onboarding
 
-### Libraries & Primitives
+#### Libraries & Primitives
 
 - [Solar-Punk-Ltd/file-manager-lib ↗](https://github.com/Solar-Punk-Ltd/file-manager-lib) — High-level file management primitives for Swarm
 - [Cafe137/feed-helper ↗](https://github.com/Cafe137/feed-helper) — Utility library for working with Swarm feeds
 - [fairDataSociety/fdp-storage ↗](https://github.com/fairDataSociety/fdp-storage) — Serverless web3 filesystem, Fair Data Protocol reference implementation
 
-### Developer Tools
+#### Developer Tools
 
 - [ethersphere/create-swarm-app ↗](https://github.com/ethersphere/create-swarm-app) — Boilerplate for building Swarm apps with JavaScript
 - [fairDataSociety/fdp-play ↗](https://github.com/fairDataSociety/fdp-play) — Docker-based local Bee cluster and FDP dev environment
@@ -2542,7 +2563,7 @@ This architecture scales to hundreds of feeds and can represent complex data str
 - [agazso/swarm-cid-converter ↗](https://github.com/agazso/swarm-cid-converter) — Convert Swarm hashes or links to CID and vice versa
 - [Solar-Punk-Ltd/ipfs-to-swarm ↗](https://github.com/Solar-Punk-Ltd/ipfs-to-swarm) — Migrate data from IPFS to Swarm
 
-### Gateways & Deploy
+#### Gateways & Deploy
 
 - [Beeport ↗](https://beeport.ethswarm.org) — Upload without running a node
 - Public content gateway — Access any content by hash (`https://<hash>.bzz.link`)
@@ -2552,16 +2573,16 @@ This architecture scales to hundreds of feeds and can represent complex data str
 - [ethersphere/swarm-gateway ↗](https://github.com/ethersphere/swarm-gateway) — Official Swarm HTTP content gateway
 - [Swarmy ↗](https://swarmy.cloud) — Swarm as a service, upload and retrieve without running a node
 
-### Network Tools
+#### Network Tools
 
 - [SwarmScan ↗](https://swarmscan.io/) — Network explorer and node statistics
 - [Swarm Gateway ↗](https://gateway.ethswarm.org/) — Share files via URL
 - [Swarm Desktop ↗](https://ethswarm.org/build/desktop) — GUI node for non-technical users
 - [Bee Dashboard ↗](https://github.com/ethersphere/bee-dashboard) — Web UI for node management
 
-## Community
+### Community
 
-### Community & Support
+#### Community & Support
 
 - [Discord ↗](https://discord.ethswarm.org) — Community chat and support
 - [GitHub — Ethersphere org ↗](https://github.com/ethersphere) — All official repositories
@@ -2604,7 +2625,7 @@ There are two main strategies for addressing routing:
 
 Now let’s look at each method:
 
-## Client-Side Hash Routing 
+### Client-Side Hash Routing 
 
 This section explains how to add hash based client side routing to your Swarm hosted site so that you can have clean URLs for each page of your website. 
 
@@ -2614,7 +2635,7 @@ Swarm has no server backend running code and so can’t rewrite paths. One appro
 
 You can do this easily using a template from **create-swarm-app** and then adding your own pages.
 
-### 1. Create a New Vite + React Project (with `create-swarm-app`)
+#### 1. Create a New Vite + React Project (with `create-swarm-app`)
 
 Run:
 
@@ -2636,7 +2657,7 @@ package.json
 
 You now have a fully working Vite/React app ready for Swarm uploads.
 
-### 2. Install React Router
+#### 2. Install React Router
 
 Navigate to the project directory:
 
@@ -2652,13 +2673,17 @@ npm install react-router-dom
 
 This gives you client-side navigation capability.
 
-### 3. Switch the App to Use Hash-Based Routing
+#### 3. Switch the App to Use Hash-Based Routing
 
 Swarm only serves literal files, so `/#/about` is the only reliable way to have “pages.”
 
 Replace your `./src/App.tsx` with:
 
 ```tsx
+import { HashRouter, Routes, Route, Link } from 'react-router-dom'
+import { Home } from './Home'
+import { About } from './About'
+import { NotFound } from './NotFound'
 
 export function App() {
     return (
@@ -2686,7 +2711,7 @@ This gives you usable routes:
 /#/anything → React 404 page
 ```
 
-### 4. Add Your Page Components
+#### 4. Add Your Page Components
 
 Create your page components inside `./src`:
 
@@ -2695,10 +2720,10 @@ Example `About.tsx`:
 ```tsx
 export function About() {
   return (
-    
-      About
-      This demo shows how to upload files or directories to Swarm using Bee-JS.
-    
+    <div style={{ padding: '20px' }}>
+      <h1>About</h1>
+      <p>This demo shows how to upload files or directories to Swarm using Bee-JS.</p>
+    </div>
   )
 }
 ```
@@ -2708,10 +2733,10 @@ Example `Home.tsx`:
 ```tsx
 export function Home() {
   return (
-    
-      Home
-      Welcome to your Swarm-powered app.
-    
+    <div style={{ padding: '20px' }}>
+      <h1>Home</h1>
+      <p>Welcome to your Swarm-powered app.</p>
+    </div>
   )
 }
 ```
@@ -2721,15 +2746,15 @@ Example `NotFound.tsx`:
 ```tsx
 export function NotFound() {
   return (
-    
-      Page Not Found
-      Return to Home
-    
+    <div style={{ padding: '20px' }}>
+      <h1>Page Not Found</h1>
+      <a href="./#/">Return to Home</a>
+    </div>
   )
 }
 ```
 
-### 5. Add a Static `404.html` for Non-Hash URLs
+#### 5. Add a Static `404.html` for Non-Hash URLs
 
 Swarm still needs a fallback for URLs like:
 
@@ -2752,14 +2777,14 @@ Create a `./public` directory and save a `404.html` file inside:
 </head>
 
 <nav style="display: flex; gap: 12px; padding: 12px">
-  Home
-  About
+  <a href="./#/">Home</a>
+  <a href="./#/about">About</a>
 </nav>
 
 <body>
-  404
-  This page doesn't exist.
-  Return to Home
+  <h1>404</h1>
+  <p>This page doesn't exist.</p>
+  <p><a href="./#/">Return to Home</a></p>
 </body>
 </html>
 ```
@@ -2769,7 +2794,7 @@ Vite will automatically include this in `dist/`.
 This file handles **non-hash** missing paths.
 React handles **hash** missing paths.
 
-### 6. Build the Project
+#### 6. Build the Project
 
 Before uploading, compile the Vite app into a static bundle:
 
@@ -2788,7 +2813,7 @@ dist/
 
 Everything inside `dist/` will be uploaded to your Swarm feed.
 
-### 7. Deploy Site
+#### 7. Deploy Site
 
 The project includes an `upload.js` script that uploads `./dist` to Swarm and publishes the result to a feed (so your URL stays stable across re-uploads). Set up your `.env` and run it:
 
@@ -2806,11 +2831,11 @@ The Home and About pages will be properly resolved by the routes we specified (`
 
 ![](/img/hash-routing.jpg)
 
-## Manifest Based Routing
+### Manifest Based Routing
 
 The second routing method involves directly manipulating the manifest so that routes resolve properly to the intended content. 
 
-### 1. Upload the Site with Default Manifest
+#### 1. Upload the Site with Default Manifest
 
 Download example project:
 
@@ -2885,7 +2910,7 @@ Scroll down the example web page, read the instructions in the example website a
 
 You will find that links to direct files with file extensions included like `/about.html` will work, but links to `/about` will not. This is because we have not yet modified our manifest to set up typical routing behavior.
 
-### 2. Fix Routing With Manifest Manipulation
+#### 2. Fix Routing With Manifest Manipulation
 
 Without manifest edits, routes only work via exact file paths like:
 
@@ -2897,7 +2922,7 @@ Without manifest edits, routes only work via exact file paths like:
 
 Trying to access `/about` or `/about/` will fail.
 
-#### Add Routing Behavior by Manifest Manipulation
+##### Add Routing Behavior by Manifest Manipulation
 
 We can easily add standard routing behavior by adding entries to our manifest which link the content reference with our desired URL paths:
 
@@ -2907,7 +2932,7 @@ node.addFork('about/', referenceForAbout, metadata)
 ```
 
 After this, both `/about` and `/about/` will resolve to the same content as `/about.html`.
- 
+
 Run the provided script to update the manifest:
 
 :::warning
@@ -2932,7 +2957,7 @@ URL: http://localhost:1633/bzz/1483be29a42ec1e40b4d639f800a8fd982db9d5146088672a
 
 Try navigating to the `/about` and `/about/` routes which previously led to a 404 page, they should now resolve properly. `/about.html` will still resolve properly as it did previously. 
 
-### 3. Remove Routes and Add New Ones
+#### 3. Remove Routes and Add New Ones
 
 Manifests control **which paths exist** on your site by mapping paths to immutable Swarm content references. To remove a page from your site, remove its route(s) from the manifest:
 
@@ -2999,7 +3024,7 @@ Now all our old links to the `about` page will 404. However, you can still reach
 
 Manually add them to the end of your website URL to check that they load properly. 
 
-### 4. Manifest Routing Enables Dynamic Content
+#### 4. Manifest Routing Enables Dynamic Content
 
 Once you understand manifest-based routing, you can dynamically:
 
@@ -3061,7 +3086,7 @@ A postage batch is required to upload data to Swarm. Postage stamp batches repre
 
 For a deeper understanding of how `depth` and `amount` parameters determine the data volume and storage duration of a postage batch, see the [postage stamp page](./../../concepts/incentives/postage-stamps.md).
 
-## Fund your node's wallet.
+### Fund your node's wallet.
 
 In order to purchase a postage stamp batch, your node's Gnosis Chain address needs to be funded with sufficient xDAI to pay gas for transaction fees on Gnosis Chain as well as sufficient xBZZ to pay for the cost of the postage stamp batch itself.
 
@@ -3071,7 +3096,7 @@ xDAI can be obtained from a wide range of centralized and decentralized exchange
 
 You can learn more details from the [Fund Your Node](./../../bee/installation/fund-your-node.md) section.
 
-## Buying a stamp batch
+### Buying a stamp batch
 
 When interacting with the Bee API directly, `amount` and `depth` are passed as path parameters:
 
@@ -3085,13 +3110,7 @@ And with Swarm CLI, they are set using option flags:
 swarm-cli stamp buy --depth <depth value> --amount <amount value>
 ```
 
-<Tabs
-defaultValue="api"
-values={[
-{label: 'API', value: 'api'},
-{label: 'Swarm CLI', value: 'swarm-cli'},
-]}>
-<TabItem value="api">
+**api**
 
 ```bash
 curl -s -X POST http://localhost:1633/stamps/100000000/20
@@ -3104,9 +3123,7 @@ curl -s -X POST http://localhost:1633/stamps/100000000/20
 }
 ```
 
-</TabItem>
-
-<TabItem value="swarm-cli">
+**swarm-cli**
 
 ```bash
 swarm-cli stamp buy --depth 20 --amount 100000000
@@ -3121,18 +3138,16 @@ When a mutable stamp reaches full capacity, it still permits new content uploads
 ? Confirm the purchase Yes
 Stamp ID: f4b9830676f4eeed4982c051934e64113dc348d7f5d2ab4398d371be0fbcdbf5
 ```
-</TabItem>
-</Tabs>
 
 :::info
 Once your batch has been purchased, it will take a few minutes for other Bee nodes in the Swarm to catch up and register your batch. Allow some time for your batch to propagate in the network before proceeding to the next step.
 :::
 
-## Setting stamp batch parameters and options
+### Setting stamp batch parameters and options
 
 When purchasing a batch of stamps there are several parameters and options which must be considered. The `depth` parameter will control how many chunks can be uploaded with a batch of stamps. The `amount` parameter determines how much xBZZ will be allocated per chunk, and therefore also controls how long the chunks will be stored. While the `immutable` header option sets the batch as either mutable or immutable, which can significantly alter the behavior of the batch utilisation (more details below).
 
-### Choosing *depth*
+#### Choosing *depth*
 
 :::caution
 The minimum value for `depth` is 17, however a higher depth value is recommended for most use cases due to the [mechanics of stamp batch utilisation](./../../concepts/incentives/postage-stamps.md#batch-utilisation). See [the depths utilisation table](./../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) to help decide which depth is best for your use case.
@@ -3142,7 +3157,7 @@ One notable aspect of batch utilisation is that the entire batch is considered f
 
 See the [postage stamp page](./../../concepts/incentives/postage-stamps.md) for a more complete explanation of how batch utilisation works and a [table](./../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) with the specific amounts of data which can be safely uploaded for each `depth` value. 
 
-### Choosing *amount*
+#### Choosing *amount*
 
 :::caution
 The minimum `amount` value for purchasing stamps is required to be at least enough to pay for 24 hours of storage. To find this value multiply the lastPrice value from the postage stamp contract times 17280 (the number of blocks in 24 hours). You can also use the [calculator](#calculators) below. This requirement is in place in order to prevent spamming the network.
@@ -3150,11 +3165,11 @@ The minimum `amount` value for purchasing stamps is required to be at least enou
 
 The `amount` parameter determines how much xBZZ is assigned per chunk for a postage stamp batch. You can use the calculators below to find the appropriate `amount` value for your target duration of storage and can also preview the price. For more information see the [postage stamp](./../../concepts/incentives/postage-stamps.md#batch-depth-and-batch-amount) page where a more complete description is included.
 
-### Mutable or Immutable?
+#### Mutable or Immutable?
 
 Depending on the use case, uploaders may desire to use mutable or immutable batches. The fundamental difference between immutable and mutable batches is that immutable batches become unusable once their capacity is filled, while for mutable batches, once their capacity is filled, they may continue to be used, however older chunks of data will be overwritten with the newer once over capacity. The default batch type is immutable. In order to set the batch type to mutable, the `immutable` header should be set to `false`. See [this section on postage stamp batch utilisation](./../../concepts/incentives/postage-stamps.md#which-type-of-batch-to-use) to learn more about mutable vs immutable batches, and about which type may be right for your use case.
 
-## Calculators
+### Calculators
 
 The following postage batch calculators allow you to conveniently find the depth and amount values for a given storage duration and storage volume, or to find the storage duration and storage volume for a given depth and amount. The results will display the cost in xBZZ for the postage batch. The current pricing information is sourced from the Swarmscan API and will vary over time. 
 
@@ -3162,27 +3177,17 @@ The following postage batch calculators allow you to conveniently find the depth
 The 'effective volume' is the volume of data that can be safely stored for each batch depth, with a failure rate of less than 0.1%. The 'theoretical max volume' is significantly higher than the effective volume at lower depths, and the two values trend towards the same value at higher depths. Effective volumes are available for all depths from 17 to 41, and depend on the encryption and erasure coding settings selected. For example, at depth 17, the effective volume ranges from 13.17 kB (encrypted, paranoid) to 44.70 kB (unencrypted, no erasure coding). [Learn more here](./../../concepts/incentives/postage-stamps.md#effective-utilisation-tables). 
 :::
 
-### Depth & Amount to Time & Volume Calculator
+#### Depth & Amount to Time & Volume Calculator
 
-<VolumeAndDurationCalc />
-
-### Time & Volume to Depth & Amount Calculator
+#### Time & Volume to Depth & Amount Calculator
 
 The recommended depth in this calculator's results is the lowest depth value whose [effective volume](./../../concepts/incentives/postage-stamps.md#effective-utilisation-tables) is greater than the entered volume. 
 
-<AmountAndDepthCalc />
-
-## Viewing Stamps
+### Viewing Stamps
 
 To check on your stamps, send a GET request to the stamp endpoint.
 
-<Tabs
-defaultValue="api"
-values={[
-{label: 'API', value: 'api'},
-{label: 'Swarm CLI', value: 'swarm-cli'},
-]}>
-<TabItem value="api">
+**api**
 
 ```bash
 curl http://localhost:1633/stamps
@@ -3209,9 +3214,7 @@ curl http://localhost:1633/stamps
 }
 ```
 
-</TabItem>
-
-<TabItem value="swarm-cli">
+**swarm-cli**
 
 ```bash
 swarm-cli stamp list
@@ -3225,14 +3228,12 @@ TTL: 5 hours 42 minutes 18 seconds
 Expires: 2023-10-26
 
 ```
-</TabItem>
-</Tabs>
 
 :::info
 It is not possible to reupload unencrypted content which was stamped using an expired postage stamp. 
 :::
 
-## Checking the remaining TTL (time to live) of your batch
+### Checking the remaining TTL (time to live) of your batch
 
 :::info
 At present, TTL is a primitive calculation based on the current storage price and the assumption that storage price will remain static in the future. As more data is uploaded into Swarm, the price of storage will begin to increase. For data that it is important to keep alive, make sure your batches have plenty of time to live!
@@ -3242,13 +3243,7 @@ In order to make sure your *batch* has sufficient *remaining balance* to be stor
 
 The remaining *time to live* in seconds is shown in the API in the returned json object as the value for `batchTTL`, and with Swarm CLI you will see the formatted TTL as the `TTL` value.
 
-<Tabs
-defaultValue="api"
-values={[
-{label: 'API', value: 'api'},
-{label: 'Swarm CLI', value: 'swarm-cli'},
-]}>
-<TabItem value="api">
+**api**
 
 ```bash
 curl http://localhost:1633/stamps
@@ -3275,9 +3270,7 @@ curl http://localhost:1633/stamps
 }
 ```
 
-</TabItem>
-
-<TabItem value="swarm-cli">
+**swarm-cli**
 
 ```bash
 swarm-cli stamp list
@@ -3291,10 +3284,8 @@ TTL: 5 hours 42 minutes 18 seconds
 Expires: 2023-10-26
 
 ```
-</TabItem>
-</Tabs>
 
-## Top up your batch
+### Top up your batch
 
 :::danger
 Don't let your batch run out! If it does, you will need to restamp and resync your content.
@@ -3302,21 +3293,13 @@ Don't let your batch run out! If it does, you will need to restamp and resync yo
 
 If your batch is starting to run out, or you would like to extend the life of your batch to protect against storage price rises, you can increase the batch TTL by topping up your batch using the stamps endpoint, passing in the relevant batchID into the HTTP PATCH request.
 
-<Tabs
-defaultValue="api"
-values={[
-{label: 'API', value: 'api'},
-{label: 'Swarm CLI', value: 'swarm-cli'},
-]}>
-<TabItem value="api">
+**api**
 
 ```bash
 curl -X PATCH "http://localhost:1633/stamps/topup/6d32e6f1b724f8658830e51f8f57aa6029f82ee7a30e4fc0c1bfe23ab5632b27/10000000"
 ```
 
-</TabItem>
-
-<TabItem value="swarm-cli">
+**swarm-cli**
 
 List available stamps.
 
@@ -3348,20 +3331,11 @@ Depth: 20
 Amount: 100000001000
 ```
 
-</TabItem>
-</Tabs>
-
-## Dilute your batch
+### Dilute your batch
 
 In order to store more data with a batch of stamps, you must "dilute" the batch. Dilution simply refers to increasing the depth of the batch, thereby allowing it to store a greater number of chunks. As dilution only increases the the depth of a batch and does not automatically top up the batch with more xBZZ, dilution will decrease the TTL of the batch. Therefore if you wish to store more with your batch but don't want to decrease its TTL, you will need to both dilute and top up your batch with more xBZZ.
 
-<Tabs
-defaultValue="api"
-values={[
-{label: 'API', value: 'api'},
-{label: 'Swarm CLI', value: 'swarm-cli'},
-]}>
-<TabItem value="api">
+**api**
 
 Here we call the `/stamps` endpoint and find a batch with `depth` 24 and a `batchTTL` of 2083223 which we wish to dilute:
 
@@ -3433,9 +3407,7 @@ We can see the new `depth` of 26 and a decreased `batchTTL` of 519265.
 }
 ```
 
-</TabItem>
-
-<TabItem value="swarm-cli">
+**swarm-cli**
 
 List available stamps, make sure to use the `--verbose` flag so that we can see the batch depth.
 
@@ -3474,10 +3446,7 @@ Depth: 20
 Amount: 100010002000
 ```
 
-</TabItem>
-</Tabs>
-
-## Stewardship
+### Stewardship
 
 The stewardship endpoint in combination with [pinning](./pinning.md) can be used to guarantee that important content is always available. It is used for checking whether the content for a Swarm reference is retrievable and for re-uploading the content if it is not.
 
@@ -3513,7 +3482,7 @@ Swarm is home to many types of chunks, but these can be categoried
 into 4 broad categories. Read [The Book of Swarm](https://www.ethswarm.org/the-book-of-swarm-2.pdf) for
 more information on how swarm comes together.
 
-## Content Addressed Chunks
+### Content Addressed Chunks
 
 Content addressed chunks are chunks whose addresses are determined by the BMT hashing algorithm. This means you can be sure that all content addressed chunks content is already verified - no more need to check md5 hashes of your downloaded data!
 
@@ -3521,11 +3490,11 @@ Content addressed chunks are chunks whose addresses are determined by the BMT ha
 To be able trust your data, you must run your own Bee node that automatically verifies data, using gateways puts your trust in the gateway operators.
 :::
 
-## Trojan Chunks
+### Trojan Chunks
 
 Trojan chunks are a special version of content addressed chunks that have been 'mined' so that their natural home is in a particular area of the Swarm. If the destination node is in the right neighborhood, it will be able to receive and decrypt the message. See [PSS](./pss.md) for more information, or check out the [bee-js](https://bee-js.ethswarm.org/docs/api/classes/Bee/#psssend) bindings.
 
-## Single Owner Chunks
+### Single Owner Chunks
 
 Single Owner Chunks are distinct from Trojan and Content Addressed
 Chunks and are the only other type of chunk which is allowed in
@@ -3536,7 +3505,7 @@ powers Swarm's [feeds](./feeds.md), but they are
 capable of much more! Look out for more chats about this soon, and for
 more info read [The Book of Swarm](https://www.ethswarm.org/the-book-of-swarm-2.pdf).
 
-## Custom Chunk Types
+### Custom Chunk Types
 
 Although all chunks must satisfy the constraints of either being addressed by the BMT hash of their payload, or assigned by the owner of an Ethereum private key pair, so much more is possible. How else can you use the DISC to distribute and store your data? We're excited to see what you come up with! 💡
 
@@ -3548,7 +3517,7 @@ Share your creations in the [#builders](https://discord.gg/8SMCfvm3kw) channel o
 
 [Erasure coding](./../../concepts/DISC/erasure-coding.md) is a powerful method for safeguarding data, offering robust protection against partial data loss. This technique involves dividing the original data into multiple fragments and generating extra parity fragments to introduce redundancy. A key advantage of erasure coding is its ability to recover the complete original data even if some fragments are lost. Additionally, it offers the flexibility to customize the level of data loss protection, making it a versatile and reliable choice for preserving data integrity on Swarm. For a more in depth dive into erasure coding on Swarm, see the [erasure coding paper](https://papers.ethswarm.org/p/erasure/) from the Swarm research team. 
 
-## Uploading With Erasure Coding
+### Uploading With Erasure Coding
 
 Erasure coding is available for the [`/bytes`](/api/#tag/Bytes) and [`/bzz`](/api/#tag/BZZ) endpoints, however it is not available for the [`/chunks`](/api/#tag/Chunk) endpoint which deals with single chunks. Since erasure coding relies on splitting data into chunks and the chunk is the smallest unit of data within Swarm which cannot be further subdivided, erasure coding is not applicable for the `/chunks` endpoint which deals with single chunks.
 
@@ -3576,23 +3545,21 @@ The accepted values for the `swarm-redundancy-level` header range from the defau
 
 For more details about each level of protection refer to the [erasure coding page](./../../concepts/DISC/erasure-coding.md) in the learn section and refer to the [erasure coding paper](https://papers.ethswarm.org/p/erasure/) for an even deeper dive.
 
-## Cost Calculator Widget
+### Cost Calculator Widget
 
 This calculator takes as input an amount of data and an erasure coding redundancy level, and outputs the number of additional parity chunks required to erasure code that amount of data as well as the increase in cost to upload vs. a non-erasure encoded upload:
 
-<RedundancyCalc />
-
 For more details of erasure coding costs, see [here](./../../concepts/DISC/erasure-coding.md).
 
-## Downloading Erasure Encoded Data
+### Downloading Erasure Encoded Data
 
 For a downloader, the process for downloading a file which has been erasure encoded does not require any changes from the [normal download process](./../upload-and-download.md). There are several options for adjusting the default behaviour for erasure encoded downloads, however there is no need to adjust them.
 
-### Default Download Behaviour
+#### Default Download Behaviour
 
 Erasure coding retrieval for downloads is enabled by default, so there is no need for a downloader to explicitly enable the feature. The default download behaviour is to use the DATA strategy with fallback enabled. With these settings, first an attempt will be made to download the data chunks only. If any of the data chunks are missing, then the retrieval method will fall back to the RACE strategy (PROX is not currently implemented and so will be skipped). With the RACE strategy, an attempt will be made to download all data and parity chunks, and chunks will continue to be downloaded until enough have been retrieved to reconstruct the original data. 
 
-### Options
+#### Options
 
 :::warning
 Do not adjust these options unless you know exactly what you are doing. The default settings are the best option for almost all cases. 
@@ -3660,11 +3627,11 @@ share your implementations in other languages in the
 [Discord Server](https://discord.gg/kHRyMNpw7t).
 :::
 
-## What are Feeds?
+### What are Feeds?
 
 A feed is a collection of Single Owner Chunks with predicatable addresses. This enables creators to upload pointers to data so that consumers of the feed are able to find the data in Swarm using only an _Ethereum address_ and _Topic ID_.
 
-## Creating and Updating a Feed
+### Creating and Updating a Feed
 
 In order to edit a feed, you will need to sign your chunks using an
 Ethereum keypair. For the intrepid, check out the [The Book of Swarm](https://www.ethswarm.org/the-book-of-swarm-2.pdf) on precise details on how to do
@@ -3673,11 +3640,11 @@ and [swarm-cli](./../../bee/working-with-bee/swarm-cli.md) provide facilities
 to achieve this using JavaScript and a node-js powered command line
 tool respectively.
 
-## No More ENS Transaction Charges
+### No More ENS Transaction Charges
 
 Swarm's feeds provide the ability to update your immutable content in a mutable world. Simply reference your feed's `manifest address` as the `content hash` in your ENS domain's resolver, and Bee will automatically provide the latest version of your website.
 
-## Use Cases for Feeds
+### Use Cases for Feeds
 
 Feeds are a hugely versatile data structure. They allow you to host frequently updated content such as websites, RSS feeds (for podcasts, news, etc.), or even a DNS style architecture on top of Swarm's decentralized DISC.
 
@@ -3693,7 +3660,7 @@ Another tool which is currently popular for running Bee in gateway mode is [Gate
 
 It acts as a reverse proxy that runs in front of a Bee node, allowing you to expose your node publicly. It proxies the Bee HTTP API and content endpoints, while optionally adding access control, postage batch auto-buy, and other optional features.
 
-## Public Access to Swarm
+### Public Access to Swarm
 
 A gateway can be used to run a public endpoint that allows users to:
 
@@ -3703,7 +3670,7 @@ A gateway can be used to run a public endpoint that allows users to:
 
 This makes Swarm content accessible to any web client, even if the user is not running a Bee node locally.
 
-## Authentication, Access Control, and Policy
+### Authentication, Access Control, and Policy
 
 The Swarm Gateway also acts as an access control and content moderation layer in front of a Bee node.
 
@@ -3718,7 +3685,7 @@ This makes it possible to run public, private, or semi-public gateways while ret
 
 For production deployments, the gateway is typically run behind an HTTPS reverse proxy to ensure encrypted connections.
 
-## Stamp Management
+### Stamp Management
 
 The Swarm Gateway can optionally manage postage stamps on behalf of the operator, including:
 
@@ -3728,7 +3695,7 @@ The Swarm Gateway can optionally manage postage stamps on behalf of the operator
 
 This is especially useful for gateways that accept uploads from users or applications.
 
-## Setting up a Gateway
+### Setting up a Gateway
 
 For a step by step guide on setting up a gateway yourself, refer to the [guide in the Develop on Swarm section](./../gateway.md).
 
@@ -3736,7 +3703,7 @@ For a step by step guide on setting up a gateway yourself, refer to the [guide i
 
 ## GSOC
 
-## Introduction
+### Introduction
 
 The Graffiti Several Owner Chunk (GSOC) feature enables a single Bee *service* node to receive messages from multiple Bee *writer* nodes. It is based on a [Single Owner Chunk (SOC)](./chunk-types.md#single-owner-chunks) with an address which is derived so that it falls within the neighborhood of the service node, ensuring updates are automatically synced as part of the normal full node syncing process. 
 
@@ -3748,18 +3715,18 @@ To receive messages in real time, the service node establishes a WebSocket conne
 GSOC was initially introduced in a [SWIP](https://github.com/ethersphere/SWIPs/blob/99e6cf90a4768b24d27e5339b205c18825b53322/SWIPs/swip-draft_graffiti-soc.md#gsoc-identifier), which outlines its core concepts and implementation details, and it is an evolution of the earlier [Graffiti feed](https://github.com/fairDataSociety/FIPs/blob/master/text/0062-graffiti-feed.md) feature.  
 :::  
 
-## *bee-js* GSOC Methods
+### *bee-js* GSOC Methods
 
 While you can interact with GSOC directly via the `/gsoc/subscribe/{address}` endpoint, the [bee-js](./bee-js.md) library is the recommended way for most users. The library includes three methods which make it easy to get started with GSOC:
 
-### `Bee.gsocMine()`
+#### `Bee.gsocMine()`
 
 The `Bee.gsocMine` method mines a GSOC private key corresponding to a specific overlay address: 
 
 - The service node uses this method to generate the private key for a GSOC in its own neighborhood, and then uses it with the `gsocSubscribe` method to listen for updates from writer nodes. 
 - A writer node uses this method to generate the private key it uses to send messages to the service node with the `gsocSend()` method. 
 
-#### Parameters
+##### Parameters
 
 - **`targetOverlay`** (`PeerAddress | Uint8Array | string`) – The overlay address of the service node.
 - **`identifier`** (`Identifier | Uint8Array | string`) – A unique, arbitrary value that can be modified to mine a GSOC private key derived from a specific value.
@@ -3767,7 +3734,7 @@ The `Bee.gsocMine` method mines a GSOC private key corresponding to a specific o
 
 The function returns a mined private key, which corresponds to a GSOC overlay address that falls within the `targetOverlay` neighborhood.
 
-#### Functionality:
+##### Functionality:
 
 1. Mines and returns a private key that generates a GSOC overlay address within the specified `proximity` of `targetOverlay`.
 2. The service node uses this method to mine a GSOC chunk whose overlay falls within its own neighborhood, and shares the values used as input with the writer node (`targetOverlay`, `identifier`, and `proximity`). 
@@ -3775,11 +3742,11 @@ The function returns a mined private key, which corresponds to a GSOC overlay ad
 
 This function allows users to derive a GSOC overlay address that aligns with a target node’s network neighborhood.
 
-### `Bee.gsocSend()`
+#### `Bee.gsocSend()`
 
 The `Bee.gsocSend` method is used by a writer node for sending GSOC messages. It creates an update for the GSOC using the provided `data` as the message, signs the update with the private key mined by the `gsocMine()` method, and uploads it to Swarm. 
 
-#### Parameters:
+##### Parameters:
 
 - **`postageBatchId`** (`BatchId | Uint8Array | string`) – The ID of the postage batch used to pay for the upload.
 - **`signer`** (`PrivateKey | Uint8Array | string`) – The private key used to sign the chunk.
@@ -3788,34 +3755,34 @@ The `Bee.gsocSend` method is used by a writer node for sending GSOC messages. It
 - **`options`** (`UploadOptions`, optional) – Additional upload configuration.
 - **`requestOptions`** (`BeeRequestOptions`, optional) – Custom request options.
 
-#### Functionality:
+##### Functionality:
 
 1. Used by the writer node to send a GSOC message using the private key returned from `gsocMine()`.
 2. Requires the `postageBatchId` for a valid postage stamp batch (ideally [mutable](./gsoc.md#script-requirements)) to send messages.
 
-### `Bee.gsocSubscribe()`
+#### `Bee.gsocSubscribe()`
 
 The `Bee.gsocSubscribe` method is used by the service node to establish a WebSocket connection to listen for GSOC messages. It subscribes to messages associated with a specific `address` and `identifier`. 
 
-#### Parameters:
+##### Parameters:
 
 - **`address`** (`EthAddress | Uint8Array | string`) – The Gnosis Chain address associated with the private key returned by the `gsocMine()` function.
 - **`identifier`** (`Identifier | Uint8Array | string`) – A unique identifier used to track the messages.
 - **`handler`** (`GsocMessageHandler`) – A callback function to handle incoming messages.
 
-#### Functionality:
+##### Functionality:
 
 1. The function is used by the service node to construct a GSOC address using the provided `identifier` and `address`.
 2. A WebSocket connection is opened to subscribe to update events for this GSOC address.
 3. Incoming messages are processed by the `handler` function.
 4. The function returns a `GsocSubscription` object with a `cancel` method to terminate the subscription.
 
-## Subscribe with the Bee API
+### Subscribe with the Bee API
 
 You can also subscribe to a GSOC address directly through the `/gsoc/subscribe/{address}` WebSocket endpoint.
 Bee sends each incoming GSOC message as one binary WebSocket message.
 
-Starting with Bee v2.8.3, two options control what each message contains.
+Two options control what each message contains.
 Set them as request headers, or as query parameters for clients that can't set headers, such as a browser `WebSocket`.
 If both are set, the query parameter takes precedence.
 
@@ -3857,11 +3824,17 @@ Bee buffers up to 256 pending messages per subscription.
 If your client reads messages more slowly than they arrive, Bee discards the oldest pending messages in favor of the newest ones.
 :::
 
-## Example Scripts
+:::info
+A node delivers a GSOC message to its subscribers only after it has checked the message's postage stamp and stored the chunk.
+A node that only forwards a message does not deliver it to its own subscribers.
+Other nodes in the neighborhood may still receive the message later through syncing.
+:::
+
+### Example Scripts
 
 The service node and writer node scripts below are a minimalistic example of how to use `bee-js` to set up a service node to listen for GSOC messages, and a writer node to send GSOC messages.
 
-### Script Requirements
+#### Script Requirements
 
 To run both nodes and send messages from the writer node to the service node you will need:
 
@@ -3878,13 +3851,13 @@ Since each GSOC update utilizes one slot within the ***same*** [postage batch bu
 Mutable batches allow updates to overwrite older ones, preventing full utilization and enabling indefinite GSOC messaging as long as the batch still has remaining TTL.  
 :::  
 
-### Service Node Script
+#### Service Node Script
 
 ✅ For your service node project, you must use a ***full node***.
 
 ❌ A service node does not need a postage stamp batch.
 
-#### Initialize Project
+##### Initialize Project
 
 First, initialize the service node project on a machine running a full Bee node in the background:
 
@@ -3915,6 +3888,7 @@ Read through the code and code comments for a more in-depth understanding of how
 :::
 
 ```javascript
+import { Bee, NULL_IDENTIFIER } from 'bee-js';
 
 // Configuration
 const BEE_HOST = 'http://localhost:1633'; // Change this if necessary
@@ -3951,13 +3925,13 @@ async function createGsocListener() {
 })();
 ```
 
-#### Update Configuration
+##### Update Configuration
 
 Update the constants in the configuration section with your own information:
 
 * Update `BEE_HOST` if your node is not using the default `http://localhost:1633`. 
 
-#### Run Service Node Script
+##### Run Service Node Script
 
 Start the service node:
 
@@ -3976,13 +3950,13 @@ Listening for GSOC updates...
 
 This means the service node has successfully mined a GSOC chunk that it falls into its own neighborhood, and is now listening for updates on that chunk. Copy the `Node overlay address:` value (`75703155f54cbb899a359a7e3daec75da7722baef9286522e58e86ccbfcd7f13` from the example output) and save it - we will need it for our writer node's configuration.
 
-### Writer Node Script
- 
+#### Writer Node Script
+
 ✅ For your writer node, either a light or a full node can be used
 
 ✅ A writer node needs a valid ***mutable*** (not technically required, but [strongly recommended](./gsoc.md#script-requirements)) postage stamp batch in order to send GSOC messages 
 
-#### Initialize Project
+##### Initialize Project
 
 We initialize our writer node using almost the same command as our service node, only the directory name has been changed.
 
@@ -4013,6 +3987,7 @@ Read through the code and code comments for a more in-depth understanding of how
 :::
 
 ```javascript
+import { Bee, NULL_IDENTIFIER } from 'bee-js';
 
 // Configuration
 const BEE_HOST = 'http://localhost:1643'; // Change this if necessary
@@ -4054,7 +4029,7 @@ async function sendGsocMessage(privateKey, name, body) {
 })();
 ```
 
-#### Update Configuration
+##### Update Configuration
 
 Update the configuration section constants with your own information:
 
@@ -4064,7 +4039,7 @@ Update the configuration section constants with your own information:
 
 After updating the configuration, run the writer node script (before running the writer node script, make sure the service node script has already been started and is currently listening for GSOC updates):
 
-#### Run Writer Node Script
+##### Run Writer Node Script
 
 ```bash
 node index.js
@@ -4100,11 +4075,11 @@ Manifests provide:
 
 They allow structured collections of files — including websites — to exist naturally on Swarm.
 
-## Why Manifests Matter
+### Why Manifests Matter
 
 Raw content hashes identify data immutably, but they don’t express relationships between files. A manifest adds this missing structure: it groups related files, assigns paths, stores metadata, and exposes the entire folder tree through URL-like navigation. Without manifests, every application on Swarm would need its own indexing and routing logic. 
 
-## When Manifests Are Created
+### When Manifests Are Created
 
 Manifests are created whenever you upload a directory via the `/bzz` endpoint, which is used internally by `swarm-cli` and `bee-js` for directory uploads. Bee scans the folder, builds the trie, and produces a manifest reference representing the entire directory tree.
 
@@ -4113,7 +4088,7 @@ By contrast:
 * `/bytes` and `/chunks` upload raw binary data only
 * They do not create manifests
 
-## Index and Error Document Options
+### Index and Error Document Options
 
 Directory uploads in `bee-js` support two optional helpers:
 
@@ -4126,7 +4101,7 @@ Directory uploads in `bee-js` support two optional helpers:
 
 These specify which file Bee should serve for the manifest root (`/`) and for invalid paths. These options can be used with normal directory uploads, not only websites — and any file type can be used — not only HTML. 
 
-## How Manifests Are Structured
+### How Manifests Are Structured
 
 A manifest is structured as a trie: nodes are connected by forks, and each fork is labelled with a path segment. The path to a node is the concatenation of the segments you follow from the root. If a node’s `target` is non-zero, the path represented by that node refers to a file and the target points to its Swarm content. If the `target` is zero, the node behaves like a directory or intermediate prefix.
 
@@ -4180,7 +4155,7 @@ The printed output below shows a decoded Mantaray manifest (using the [`manifest
 }
 ```
 
-### Key Concepts
+#### Key Concepts
 
 **Node** — Represents either a directory or a file inside the manifest.  
 - Directories have a zero target and may contain child nodes.  
@@ -4195,7 +4170,7 @@ In the JSON representation, the fork is the key (for example `"folder/"` or `"ro
 
 **Metadata** — Attributes stored with a node (for example `Content-Type`, filename, etc.).
 
-## Immutability
+### Immutability
 
 Manifests are immutable. When you add, remove, or move a file, Bee writes new manifest nodes rather than modifying existing ones. Each update produces a new manifest reference, and older versions remain accessible.
 
@@ -4203,7 +4178,7 @@ To provide a stable entry point even as the manifest changes, you can combine ma
 
 You can find examples of this in the [Building on Swarm](./../introduction.md) page.
 
-## Serving Files From a Manifest
+### Serving Files From a Manifest
 
 A manifest reference acts like the root of a filesystem. Requests such as:
 
@@ -4244,11 +4219,11 @@ swarm-cli download c8275d246e8a14ccd6f680ea0ecae543ebc0734e52676a5468a9a30db156b
 Bee resolves the underlying content automatically and returns the file correctly.
 :::
 
-## When to Modify the Manifest
+### When to Modify the Manifest
 
 Most Swarm users never need to manually inspect or modify a manifest. When you upload a directory, Bee creates one automatically and it "just works" for many common cases. You only need to modify the manifest when you want to change how paths resolve after the upload.
 
-### Websites
+#### Websites
 
 For simple single-page sites, no manual changes are required — setting `indexDocument` and `errorDocument` during upload is enough.
 
@@ -4260,13 +4235,13 @@ You need to modify the manifest when you want to change routing behavior, such a
 
 See the [Routing](./../routing.md) guide for details.
 
-### Directory Uploads
+#### Directory Uploads
 
 For one-time directory uploads that you don’t plan to change, you typically don’t need to touch the manifest. However, if you later want to add files, remove files, rename paths, or point new paths at existing content, the manifest must be updated.
 
 See the ["Filesystem"](./../files.md) guide for examples.
 
-## Putting It All Together
+### Putting It All Together
 
 A manifest turns a set of immutable chunks into a structured, navigable collection of files. It enables folder trees, static assets, multi-file application bundles, websites, and data archives to exist on Swarm in a coherent, accessible way. Whether you're uploading a small directory or a full site, the manifest is what ties everything together.
 
@@ -4280,7 +4255,7 @@ Each time a chunk is accessed, it is moved back to the end of the deletion queue
 
 Bee nodes provide a facility to **pin** important content so that it is not deleted by the node's garbage collection routine. Chunks can be _pinned_ either during upload, or retrospectively using the Swarm reference.
 
-## How do I pin content during upload? {#pin-during-upload}
+### How do I pin content during upload? {#pin-during-upload}
 
 To store content so that it will persist even when Bee's garbage collection routine is deleting old chunks, we simply pass the `Swarm-Pin` header set to `true` when uploading.
 
@@ -4294,7 +4269,7 @@ curl -H "Swarm-Pin: true" -H "Swarm-Postage-Batch-Id: 78a26be9b42317fe6f0cbea3e4
 }
 ```
 
-## How do I manage pinned content? {#administer-pinned-content}
+### How do I manage pinned content? {#administer-pinned-content}
 
 To check what content is currently pinned on your node, query the `pins` endpoint of your Bee API:
 
@@ -4318,7 +4293,7 @@ curl localhost:1633/pins/1bfe7c3ce4100ae7f02b62e38d3e8d4c3a86ea368349614a8782740
 
 A `404` response indicates the content is not available.
 
-### How do I unpin content? {#unpinning-content}
+#### How do I unpin content? {#unpinning-content}
 
 We can unpin content by sending a `DELETE` request to the pinning endpoint using the same reference:
 
@@ -4344,7 +4319,7 @@ curl localhost:1633/pins/1bfe7c3ce4100ae7f02b62e38d3e8d4c3a86ea368349614a8782740
 Pinning and unpinning is possible for files (as in the example) and also the chunks, directories, and bytes endpoints. See the [API](/api/) documentation for more details.
 :::
 
-### How do I pin already-uploaded content? {#pinning-already-uploaded-content}
+#### How do I pin already-uploaded content? {#pinning-already-uploaded-content}
 
 The previous example showed how we can pin content upon upload. It is also possible to pin content that is already uploaded and present in the Swarm.
 
@@ -4384,7 +4359,7 @@ Out of the ashes of Ethereum's vision for a leak-proof decentralised anonymous m
 
 PSS provides a pub-sub facility that can be used for a variety of tasks. Nodes are able to listen to messages received for a specific topic in their nearest neighborhood and create messages destined for another neighborhood which are sent over the network using Swarm's usual data dissemination protocols.
 
-## Prerequisites
+### Prerequisites
 
 :::warning
 **You must be running a full node to receive PSS messages.** Ultra-light and light nodes cannot subscribe to or receive messages. Full nodes connected to a blockchain RPC endpoint are required for PSS functionality.
@@ -4395,7 +4370,7 @@ Additionally, to send PSS messages, you will need:
 - The recipient's Swarm address prefix (at least 2 bytes)
 - The recipient's public key
 
-### Subscribe and Receive Messages
+#### Subscribe and Receive Messages
 
 Once your Bee node is up and running, you will be able to subscribe to feeds using WebSockets. For testing, it is useful to use the [websocat](https://docs.rs/crate/websocat/1.0.1) command line utility.
 
@@ -4411,7 +4386,7 @@ Our node is now watching for new messages received in its nearest neighborhood.
 Because a message is disguised as a normal chunk in Swarm, you will receive the message upon syncing the chunk, even if your node is not online at the moment when the message was send to you.
 :::
 
-### Send Messages
+#### Send Messages
 
 Messages can be sent simply by sending a `POST` request to the PSS API endpoint.
 
@@ -4441,7 +4416,13 @@ localhost:1833/pss/send/test-topic/7bc5?recipient=0349f7b9a6fa41b3a123c64706a072
 
 More information on how to buy a postage stamp batch and get its batch id can be found [here](./buy-a-stamp-batch.md).
 
-### Send Messages in a Test Network
+:::info
+`POST /pss/send` returns `500` when no peer accepted the message and the sending node is itself the closest node to the target.
+If you get `500`, send the message again.
+A receiving node delivers a message to its subscribers only after it has checked the message's postage stamp.
+:::
+
+#### Send Messages in a Test Network
 
 Now, let's see this in action by setting up two Bee nodes on a test network, connecting them, and sending PSS messages from one to the other.
 
@@ -4605,7 +4586,7 @@ In Swarm, all data is _public_ by default. To protect sensitive content, it must
 
 The Bee client can encrypt files and directories during upload, producing a reference that bundles a Swarm address with a decryption key. Only those in possession of the full reference can decrypt the content.
 
-## Encrypt and Upload a File
+### Encrypt and Upload a File
 
 Include the `Swarm-Encrypt: true` header with your upload request:
 
@@ -4643,7 +4624,7 @@ If you lose the decryption key portion of the reference, the encrypted data beco
 Encryption is disabled by default on all Swarm gateways to protect your data. [Install Bee on your computer](./../../bee/installation/getting-started.md) to use the encryption feature.
 :::
 
-## Encrypt and Upload a Directory
+### Encrypt and Upload a Directory
 
 To upload an entire directory with encryption, package it as a tar archive and set the `Swarm-Collection: true` header:
 
@@ -4660,7 +4641,7 @@ curl --data-binary @site.tar \
 
 The response follows the same 128-character reference format. All files in the collection are encrypted with the same key, and the full reference is required to access any file within it.
 
-## Download and Decrypt a File
+### Download and Decrypt a File
 
 Supply the full 128-character reference to the `/bzz` endpoint. Bee downloads all the relevant chunks, decrypts them, and returns the original content:
 
@@ -4680,11 +4661,12 @@ Never use public gateways when requesting full encrypted references. The hash co
 When running without a blockchain connection, bandwidth incentive payments (SWAP) cannot be made so there is a risk of getting blocklisted by other peers for unpaid services.
 :::
 
-## Configuration
+### Configuration
 
-To run Bee as an ultra-light node `full-node` and `swap-enable` must both be set to `false`, and the `blockchain-rpc-endpoint` value should be set to an empty string `""` or commented out in the [configuration](./../bee/working-with-bee/configuration.md).
+To run Bee as an ultra-light node, set `node-mode` to `ultra-light` and leave `swap-enable` unset or `false` in the [configuration](./../bee/working-with-bee/configuration.md#how-to-set-node-type).
+An ultra-light node does not use `blockchain-rpc-endpoint`.
 
-## Mode of Operation
+### Mode of Operation
 
 The target audience for this mode of operations are users who want to try out running a node but don't
 want to go through the hassle of blockchain onboarding. Ultra-light nodes will be able to download data as long as the data consumed does not exceed the payment threshold (`payment-threshold` in [configuration](./../bee/working-with-bee/configuration.md)) set by peers they connect to.
@@ -4715,7 +4697,7 @@ The runnable Node.js scripts for this guide are in [`examples/upload-and-downloa
 - Uploads always require a **postage stamp batch**.
 - Ultra-light nodes can download but **cannot upload**.
 
-## Upload & Download with bee-js
+### Upload & Download with bee-js
 
 The `bee-js` library is the **official SDK for building Swarm-based applications**. It works in both **browser** and **Node.js** environments and **greatly simplifies development** compared with using the Bee HTTP API directly. It is the recommended method for developing applications on Swarm.
 
@@ -4729,7 +4711,7 @@ Refer to the [`bee-js` documentation](https://bee-js.ethswarm.org/docs/) for mor
 - **Both:** [`uploadFile`](https://bee-js.ethswarm.org/docs/api/classes/Bee/#uploadfile) (with some environment specific usage), [`downloadFile`](https://bee-js.ethswarm.org/docs/api/classes/Bee/#downloadfile)
   :::
 
-### Single file — Node.js
+#### Single file — Node.js
 
 **Step-by-step Walkthrough:**
 
@@ -4764,6 +4746,8 @@ Refer to the [`bee-js` documentation](https://bee-js.ethswarm.org/docs/) for mor
 **Full example:**
 
 ```js
+import { Bee, Size, Duration } from "@ethersphere/bee-js";
+import { readFile } from "node:fs/promises";
 
 // 1) Connect to your Bee node HTTP API
 const bee = new Bee("http://localhost:1633");
@@ -4792,7 +4776,7 @@ console.log(file.contentType); // "text/plain"
 console.log(file.data.toUtf8()); // Prints file content
 ```
 
-### Single file — Browser
+#### Single file — Browser
 
 :::info
 When working with browsers you can use the [`File` interface](https://developer.mozilla.org/en-US/docs/Web/API/File). The filename is taken from the `File` object itself, but can be overwritten through the second argument of the `uploadFile` function.
@@ -4829,6 +4813,7 @@ When working with browsers you can use the [`File` interface](https://developer.
    `console.log(downloaded.data.toUtf8()) // prints file content`
 
 ```js
+import { Bee, Size, Duration } from "@ethersphere/bee-js";
 
 // 1) Connect to your Bee node HTTP API
 const bee = new Bee("http://localhost:1633");
@@ -4852,7 +4837,7 @@ console.log(file.contentType); // "text/plain"
 console.log(downloaded.data.toUtf8()); // prints file content
 ```
 
-### Multiple files — Browser
+#### Multiple files — Browser
 
 Use **`uploadFiles`** for multi-file upload in the browser. It accepts `File[]`/`FileList`. When using `<input type="file" webkitdirectory multiple>`, each file’s **relative path** is preserved. To download a specific file later, pass the **collection reference** plus the **same relative path**.
 
@@ -4866,7 +4851,7 @@ Use **`uploadFiles`** for multi-file upload in the browser. It accepts `File[]`/
 
 ```js
 const files = [
-  new File(["Hello Swarm"], "index.html", { type: "text/html" }),
+  new File(["<h1>Hello Swarm</h1>"], "index.html", { type: "text/html" }),
   new File(["body{font-family:sans-serif}"], "assets/main.css", {
     type: "text/css",
   }),
@@ -4886,6 +4871,7 @@ const files = [
    `console.log(page.data.toUtf8()) // prints file content`
 
 ```js
+import { Bee, Size, Duration } from "@ethersphere/bee-js";
 
 // 1. Initialize a Bee object
 const bee = new Bee("http://localhost:1633");
@@ -4899,7 +4885,7 @@ console.log("Batch ID:", String(batchId));
 
 // 3. Create files for upload
 const files = [
-  new File(["Hello Swarm"], "index.html", { type: "text/html" }),
+  new File(["<h1>Hello Swarm</h1>"], "index.html", { type: "text/html" }),
   new File(["body{font-family:sans-serif}"], "assets/main.css", {
     type: "text/css",
   }),
@@ -4919,7 +4905,7 @@ console.log(style.name); // "main.css"
 console.log(style.data.toUtf8()); // prints file content
 ```
 
-### Multiple files — Node.js
+#### Multiple files — Node.js
 
 **Step-by-step Walkthrough:**
 
@@ -4948,6 +4934,7 @@ console.log(style.data.toUtf8()); // prints file content
 **Full example:**
 
 ```js
+import { Bee, Size, Duration } from "@ethersphere/bee-js";
 
 // 1) Connect to your Bee node HTTP API
 const bee = new Bee("http://localhost:1633");
@@ -4977,7 +4964,7 @@ console.log(stylesheet.name); // "example.txt"
 console.log(stylesheet.data.toUtf8()); // prints file content
 ```
 
-## Upload & Download with the Bee API (advanced)
+### Upload & Download with the Bee API (advanced)
 
 The **Bee HTTP API** offers the **lowest-level access** to a Bee node. It is **more complex and harder to use** than **bee-js** because you must manage headers, content types, and postage parameters yourself. **Unless you specifically require raw HTTP control**, we **do not recommend** using the Bee API directly — use **bee-js** instead for application development.
 
@@ -4989,7 +4976,7 @@ The Bee API exposes three HTTP endpoints:
 - **`/bytes`** — upload & download raw data
 - **`/chunks`** — upload & download individual chunks
 
-### Upload with **/bzz**
+#### Upload with **/bzz**
 
 While `bee-js` allows postage stamp batches to be purchased by specifying storage duration and data size, the raw Bee API requires `amount` and `depth` parameters directly. The relationship between these parameters and the storage size and duration of the batch is complex, so `bee-js` is strongly encouraged for newcomers. [Learn more](./tools-and-features/buy-a-stamp-batch.md).
 

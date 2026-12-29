@@ -14,8 +14,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://docs.ethswarm.org/#organization","name":"Swarm Foundation","url":"https://www.ethswarm.org","logo":"https://docs.ethswarm.org/img/logo-512.png","sameAs":["https://twitter.com/ethswarm","https://github.com/ethersphere","https://www.reddit.com/r/ethswarm"]},{"@type":"WebSite","@id":"https://docs.ethswarm.org/#website","name":"Swarm Documentation","url":"https://docs.ethswarm.org","publisher":{"@id":"https://docs.ethswarm.org/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://docs.ethswarm.org/search?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous">
 <script src="/matomo.js" async></script><link rel="stylesheet" href="/assets/css/styles.949a1287.css">
-<script src="/assets/js/runtime~main.8617891f.js" defer="defer"></script>
-<script src="/assets/js/main.3c7102ee.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.339e51f2.js" defer="defer"></script>
+<script src="/assets/js/main.64ea5dfd.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -25,7 +25,7 @@
 <p>You may build the Bee client software directly from the <a href="https://github.com/ethersphere/bee" target="_blank" rel="noopener noreferrer" class="">source</a>.</p>
 <p>Prerequisites for installing directly from source are:</p>
 <ul>
-<li class=""><strong>go</strong> - download the latest release from <a href="https://go.dev/dl" target="_blank" rel="noopener noreferrer" class="">go.dev</a>.</li>
+<li class=""><strong>go</strong> - download the latest release from <a href="https://go.dev/dl" target="_blank" rel="noopener noreferrer" class="">go.dev</a>. Bee v2.8.5 needs Go 1.27.4 or later.</li>
 <li class=""><strong>git</strong> - download from <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="">git-scm.com</a>.</li>
 <li class=""><strong>make</strong> - <a href="https://www.gnu.org/software/make/" target="_blank" rel="noopener noreferrer" class="">make</a> is usually included by default in most UNIX operating systems, and can be installed and used on almost any other operating system where it is not included by default.</li>
 </ul>
@@ -41,7 +41,7 @@
 </li>
 <li class="">
 <p>Checkout the required version:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#f2f2f2;--prism-background-color:#101411"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#f2f2f2;background-color:#101411"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#f2f2f2"><span class="token plain">git checkout v2.8.3</span><br></div></code></pre></div></div>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#f2f2f2;--prism-background-color:#101411"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#f2f2f2;background-color:#101411"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#f2f2f2"><span class="token plain">git checkout v2.8.5</span><br></div></code></pre></div></div>
 </li>
 <li class="">
 <p>Build the binary:</p>
@@ -50,7 +50,7 @@
 <li class="">
 <p>Check that you are able to run the <code>bee</code> command. Success can be verified by running:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#f2f2f2;--prism-background-color:#101411"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#f2f2f2;background-color:#101411"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#f2f2f2"><span class="token plain">dist/bee version</span><br></div></code></pre></div></div>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#f2f2f2;--prism-background-color:#101411"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#f2f2f2;background-color:#101411"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#f2f2f2"><span class="token plain">2.8.3</span><br></div></code></pre></div></div>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#f2f2f2;--prism-background-color:#101411"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#f2f2f2;background-color:#101411"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#f2f2f2"><span class="token plain">2.8.5</span><br></div></code></pre></div></div>
 </li>
 <li class="">
 <p>(optional) Additionally, you may also like to move the Bee binary to somewhere in your <code>$PATH</code></p>
