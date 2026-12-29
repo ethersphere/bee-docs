@@ -71,7 +71,6 @@ This is the documentation for [Swarm](https://www.ethswarm.org/) and its referen
 - [PSS Messaging (usage)](https://docs.ethswarm.org/docs/develop/messaging/pss): Send messages through the Swarm network
 - [GSOC](https://docs.ethswarm.org/docs/develop/messaging/gsoc): Graffiti Several Owner Chunk for pub/sub messaging patterns
 - [Add Access Control (usage)](https://docs.ethswarm.org/docs/develop/store-data/act): Encrypt content for specific recipients using ACT
-- [Gateway Proxy](https://docs.ethswarm.org/docs/develop/tools-and-features/gateway-proxy): Proxy for browser-based Swarm access
 - [bee-factory](https://docs.ethswarm.org/docs/develop/get-started/local-development): Local Swarm development stack (5 Bee nodes plus a local chain) started with a single command
 - [Starting a Private Network](https://docs.ethswarm.org/docs/develop/get-started/starting-a-test-network): Multi-node test clusters
 - [Dynamic Content](https://docs.ethswarm.org/docs/develop/feeds/dynamic-content): Updatable content using feeds

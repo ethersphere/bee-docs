@@ -13,7 +13,7 @@ The Bee API provides full access to all core functionalities of a Bee node, incl
 :::danger
 Make sure that your api-addr (default 1633) is never exposed to the internet. If you do not have a firewall or other security measures in place, manually setting your Bee API address from the default `1633` to `127.0.0.1:1633` is strongly recommended to prevent unauthorized access.
 
-You may also consider using the [Gateway Proxy tool](../../develop/tools-and-features/gateway-proxy.md) to protect your node's API endpoint.
+You may also consider running a [gateway](run-a-gateway.md) in front of your node to protect its API endpoint.
 :::
 
 Detailed information about Bee API endpoints can be found in the [API reference docs](/api/).

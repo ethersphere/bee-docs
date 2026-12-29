@@ -96,4 +96,5 @@ export default [
   { from: '/docs/develop/introduction', to: '/docs/develop/get-started/quickstart' },
   { from: '/docs/develop/tools-and-features/introduction', to: '/docs/develop/get-started/choose-a-tool' },
   { from: '/docs/develop/tools-and-features/bee-js', to: '/docs/develop/get-started/choose-a-tool' },
+  { from: '/docs/develop/tools-and-features/gateway-proxy', to: '/docs/bee/operate/run-a-gateway' },
 ];

@@ -41,7 +41,7 @@ description: A curated list of Swarm developer resources — docs, SDKs, example
 - [Encrypt uploads](/docs/develop/store-data/store-with-encryption) — Client-side encryption before uploading
 - [Erasure coding](/docs/develop/store-data/erasure-coding) — Redundant storage for fault tolerance
 - [Pinning content](/docs/develop/store-data/pinning) — Keep content locally pinned to your node
-- [Run a local gateway proxy](/docs/develop/tools-and-features/gateway-proxy) — Serve Swarm content over HTTP
+- [Run a gateway](/docs/bee/operate/run-a-gateway) — Serve Swarm content over HTTP
 - [Start a private test network](/docs/develop/get-started/starting-a-test-network) — Local multi-node dev environment
 - [bee-factory](/docs/develop/get-started/local-development) — Local Swarm dev stack, no real funds needed
 
