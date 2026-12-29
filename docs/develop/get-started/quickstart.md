@@ -28,7 +28,7 @@ Other ways to get a node:
 Install Bee with the shell script:
 
 ```bash
-curl -s https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.3 bash
+curl -s https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.5 bash
 ```
 
 The [shell script install](../../bee/install/shell-script.md#run-shell-script) page covers other versions and `wget`.
@@ -44,6 +44,7 @@ npm install --global @ethersphere/swarm-cli
 ```bash
 bee start \
   --password YOUR_SECURE_PASSWORD \
+  --node-mode light \
   --swap-enable \
   --api-addr 127.0.0.1:1633 \
   --blockchain-rpc-endpoint https://xdai.fairdatasociety.org
