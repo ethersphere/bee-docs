@@ -14,6 +14,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Get started',
+      link: { type: 'generated-index', slug: '/bee/get-started' },
       items: [
         'bee/get-started/getting-started',
         'bee/get-started/quick-start',
@@ -25,6 +26,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Install',
+      link: { type: 'generated-index', slug: '/bee/install' },
       items: [
         'bee/install/shell-script-install',
         'bee/install/docker',
@@ -37,6 +39,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Configure',
+      link: { type: 'generated-index', slug: '/bee/configure' },
       items: [
         'bee/configure/configuration',
         'bee/configure/connectivity',
@@ -50,6 +53,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Operate',
+      link: { type: 'generated-index', slug: '/bee/operate' },
       items: [
         'bee/operate/introduction',
         'bee/operate/bee-api',
@@ -67,6 +71,7 @@ module.exports = {
     {
       type: 'category',
       label: 'How it works',
+      link: { type: 'generated-index', slug: '/bee/how-it-works' },
       items: [
         'bee/how-it-works/kademlia',
         'bee/how-it-works/neighborhoods',
@@ -80,6 +85,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Reference',
+      link: { type: 'generated-index', slug: '/bee/reference' },
       items: [
         'bee/reference/bee-faq',
         'bee/reference/general-faq',
@@ -92,6 +98,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Contribute',
+      link: { type: 'generated-index', slug: '/bee/contribute' },
       items: [
         'bee/contribute/introduction',
         'bee/contribute/protocols',
@@ -103,6 +110,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Get started',
+      link: { type: 'generated-index', slug: '/develop/get-started' },
       items: [
         'develop/get-started/quickstart',
         'develop/get-started/choose-a-tool',
@@ -115,6 +123,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Store data',
+      link: { type: 'generated-index', slug: '/develop/store-data' },
       items: [
         'develop/store-data/upload-and-download',
         'develop/store-data/files',
@@ -129,6 +138,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Host websites',
+      link: { type: 'generated-index', slug: '/develop/websites' },
       items: [
         'develop/websites/host-your-website',
         'develop/websites/routing',
@@ -138,6 +148,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Updatable content',
+      link: { type: 'generated-index', slug: '/develop/feeds' },
       items: [
         'develop/feeds/dynamic-content',
         'develop/feeds/multi-author-blog',
@@ -147,6 +158,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Messaging',
+      link: { type: 'generated-index', slug: '/develop/messaging' },
       items: [
         'develop/messaging/pss',
         'develop/messaging/gsoc',
@@ -156,6 +168,7 @@ module.exports = {
     {
       type: 'category',
       label: 'How it works',
+      link: { type: 'generated-index', slug: '/develop/how-it-works' },
       items: [
         'develop/how-it-works/what-is-swarm',
         'develop/how-it-works/disc',
@@ -172,6 +185,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Reference',
+      link: { type: 'generated-index', slug: '/develop/reference' },
       items: [
         'develop/reference/swarm-cli',
         'develop/reference/cheatsheets',
