@@ -182,13 +182,5 @@ module.exports = {
       ],
       collapsed: false
     },
-    {
-      type: 'category',
-      label: 'Tools and Features',
-      items: [
-        'develop/tools-and-features/gateway-proxy',
-      ],
-      collapsed: false
-    },
   ],
 };

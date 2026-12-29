@@ -300,3 +300,9 @@ You can also verify that HTTP is redirected to HTTPS:
 ```bash
 curl -I http://your-domain.example/health
 ```
+
+## Part 3 — Optional features
+
+`swarm-gateway` can do more than this guide sets up.
+It can require the auth secret for every request, making the gateway private, apply content moderation rules from a database, and buy or top up postage stamp batches for uploads by itself.
+The [swarm-gateway README](https://github.com/ethersphere/swarm-gateway#environment-variables) lists the environment variables to use for each feature.
