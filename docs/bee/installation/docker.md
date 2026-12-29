@@ -12,6 +12,9 @@ It's recommended to only use the exact version number tags.
 Make sure to check that you're on the latest version of Bee by reviewing the tags for Bee on [Docker Hub](https://hub.docker.com/r/ethersphere/bee/tags), and replace 2.8.3 in the commands below if there is a newer full release. 
 :::
 
+Avoid the `latest` tag, which Docker also uses if you leave the tag out.
+It is usually built from the `master` branch and can include unreleased changes.
+
 :::warning
 Note that in all the examples below we map the Bee API to 127.0.0.1 (localhost), since we do not want to expose our Bee API endpoint to the public internet, as that would allow anyone to control our node. Make sure you do the same, and it's also recommended to use a  firewall to protect access to your node(s).
 :::
