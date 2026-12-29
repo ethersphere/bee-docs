@@ -12,10 +12,16 @@ This is guide contains a detailed explanation of how to use the ACT feature, but
 In this section we'll provide information on how to use the **swarm-cli** to upload, download data with ACT or update the grantee list. 
 
 :::warning
-ACT is not supported on the `/chunks` and `/soc` endpoints.
-As of Bee v2.8.3, these endpoints no longer accept the `Swarm-Act` header, because ACT never protected data correctly on them.
-To upload content with ACT, use the `/bzz` or `/bytes` endpoint.
-If you uploaded data to `/chunks` or `/soc` with ACT on an earlier Bee version, don't rely on it being access-controlled, and re-upload it through `/bzz` or `/bytes`.
+ACT works only on the `/bzz` and `/bytes` endpoints.
+The `/chunks` and `/soc` endpoints ignore the `Swarm-Act` header and return a plain reference, so data uploaded to them is not access-controlled.
+:::
+
+:::info
+ACT uploads and grantee lists return 81-byte references (162 hex characters), and Bee also accepts 64-byte ACT references.
+If your app checks reference length, make it accept 81-byte references: a client that accepts only 32-byte or 64-byte references, such as bee-js 13.2.0, cannot use them.
+
+Bee always encrypts ACT content.
+When the upload did not ask for encryption, the response carries the `Swarm-Encryption-Forced: true` header.
 :::
 
 ## Upload

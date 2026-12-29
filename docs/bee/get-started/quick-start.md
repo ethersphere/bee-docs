@@ -22,7 +22,7 @@ The [Develop Quickstart](../../develop/get-started/quickstart.md) sets up a ligh
 Install Bee with the shell script:
 
 ```bash
-curl -s https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.3 bash
+curl -s https://raw.githubusercontent.com/ethersphere/bee/master/install.sh | TAG=v2.8.5 bash
 ```
 
 The [shell script install](../install/shell-script.md#run-shell-script) page covers other versions and `wget`.
@@ -40,8 +40,7 @@ npm install --global @ethersphere/swarm-cli
 ```bash
 bee start \
   --password YOUR_SECURE_PASSWORD \
-  --full-node \
-  --swap-enable \
+  --node-mode full \
   --api-addr 127.0.0.1:1633 \
   --blockchain-rpc-endpoint https://xdai.fairdatasociety.org
 ```
