@@ -332,6 +332,11 @@ a:hover.navbar__link,
   font-weight: 500;
 }
 
+.navbar__link.navbar__link--active {
+  color: var(--sw-text-primary);
+  box-shadow: inset 0 -2px 0 var(--sw-green-name);
+}
+
 .dropdown__menu {
   border: 1px solid var(--sw-line-default);
   transition: opacity 0.2s linear;
