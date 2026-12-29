@@ -127,8 +127,8 @@ If your client reads messages more slowly than they arrive, Bee discards the old
 :::
 
 :::info
-From Bee v2.8.4, a node delivers a GSOC message to its subscribers only after it has checked the message's postage stamp and stored the chunk.
-A node that only forwards a message no longer delivers it to its own subscribers.
+A node delivers a GSOC message to its subscribers only after it has checked the message's postage stamp and stored the chunk.
+A node that only forwards a message does not deliver it to its own subscribers.
 Other nodes in the neighborhood may still receive the message later through syncing.
 :::
 

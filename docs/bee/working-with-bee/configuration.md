@@ -422,7 +422,7 @@ For a deeper dive into each node type and its features and limitations, refer to
 
 ### How to Set Node Type
 
-From Bee v2.8.4, set the node type with the `node-mode` option.
+Set the node type with the `node-mode` option.
 It accepts `full`, `light`, `ultra-light`, or `bootnode` (`bootnode` is only for operators of network bootnodes).
 
 | Node Type        | `node-mode`   | `blockchain-rpc-endpoint` | Turned on by the mode                                           | Functionality                                                                      |
@@ -764,7 +764,7 @@ Ensure `nat-addr` and `nat-wss-addr` if used are set to valid `host:port` values
 ## Private network addresses
 
 With the default `allow-private-cidrs: false`, Bee does not advertise private IP addresses to the network.
-From Bee v2.8.4, it also does not dial peers at private addresses, including DNS names that resolve to private addresses.
+It also does not dial peers at private addresses, including DNS names that resolve to private addresses.
 
 If your nodes reach each other over a private network, for example on a LAN, with docker-compose, or in Kubernetes, set:
 
@@ -785,7 +785,7 @@ Each entry is a full origin with scheme, host, and port, such as `http://localho
 cors-allowed-origins: ["http://localhost:3000"]
 ```
 
-From Bee v2.8.4, a browser app on an origin that is not listed gets `403` for `POST`, `PUT`, `PATCH`, and `DELETE` requests.
+A browser app on an origin that is not listed gets `403` for `POST`, `PUT`, `PATCH`, and `DELETE` requests.
 A page on a different port of the same host counts as a different origin.
 Read requests and requests from clients other than browsers, such as `curl` or a Node.js script, are not affected.
 
@@ -793,9 +793,9 @@ The equivalent flag is `--cors-allowed-origins` and the environment variable is 
 
 ## Transaction fee priority (Optional)
 
-From Bee v2.8.4, Bee can set transaction fees from recent network fees, read with `eth_feeHistory` over the last `fee-history-block-count` blocks (default `100`).
+Bee can set transaction fees from recent network fees, read with `eth_feeHistory` over the last `fee-history-block-count` blocks (default `100`).
 There are three priority levels: `low`, `market`, and `aggressive`.
-Nothing changes unless you use them.
+Bee uses a level only where you set one:
 
 - API clients choose a level per request with the `Fee-Priority` header, on endpoints that send transactions.
   `transaction-fee-priority-min` (default `low`) and `transaction-fee-priority-max` (default `aggressive`) limit which levels the header can ask for.
@@ -815,7 +815,7 @@ A node that holds less than that amount skips the round.
 ## Postage snapshot file (Optional)
 
 Bee ships with a built-in snapshot of postage batch data, so a new node does not need to sync it all from the chain.
-From Bee v2.8.4, the `postage-snapshot-file` option loads a snapshot from a file instead, such as one made with [batch-export](https://github.com/ethersphere/batch-export).
+The `postage-snapshot-file` option loads a snapshot from a file instead, such as one made with [batch-export](https://github.com/ethersphere/batch-export).
 The file is NDJSON and can be gzip-compressed.
 
 ```yaml
@@ -825,7 +825,7 @@ postage-snapshot-file: /path/to/snapshot.ndjson.gz
 
 ## PubSub broker (Optional)
 
-Bee v2.8.4 adds broker pub/sub (BPS, SWIP-74), for real-time messages between apps.
+Broker pub/sub (BPS, SWIP-74) carries real-time messages between apps.
 A broker is a full node that relays a channel's messages to the nodes that listen on it.
 It uses bandwidth but stores nothing and spends no postage.
 
@@ -850,9 +850,9 @@ If you do not wish to run your own Ethereum node, you may use a blockchain RPC s
 resolver-options: ["https://mainnet.infura.io/v3/<<your-api-key>>"]
 ```
 
-From Bee v2.8.4, Bee resolves ENS names through the ENS Universal Resolver.
-A contract address in `resolver-options` (the `contract-addr@` part) is now read as a Universal Resolver address, not an ENS registry address.
-If you pinned the ENS registry address there, replace it with the Universal Resolver address `0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe`, or remove it to use the default.
+Bee resolves ENS names through the ENS Universal Resolver.
+A contract address in `resolver-options` (the `contract-addr@` part) is read as a Universal Resolver address, not an ENS registry address.
+Without one, Bee uses the Universal Resolver at `0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe`.
 Names that need off-chain resolution (CCIP-Read) are not supported and return `503`.
 
 ## Sepolia Testnet Configuration 

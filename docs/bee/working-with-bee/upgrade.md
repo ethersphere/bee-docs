@@ -58,10 +58,12 @@ If you are upgrading from v2.8.3 or older, note that Bee v2.8.4 includes these c
   This includes DNS names that resolve to private addresses, so check LAN, docker-compose, and Kubernetes setups.
 - **Browser writes from other origins:** `POST`, `PUT`, `PATCH`, and `DELETE` requests from browser apps on another origin or port get `403` unless the origin is in [`cors-allowed-origins`](./configuration.md#cors-allowed-origins).
 - **ENS:** Bee resolves names through the ENS Universal Resolver.
-  If you pinned an ENS registry address in `resolver-options`, see [ENS Resolution](./configuration.md#ens-resolution-optional).
+  If you pinned an ENS registry address in `resolver-options`, replace it with the Universal Resolver address `0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe` or remove it (see [ENS Resolution](./configuration.md#ens-resolution-optional)).
 - **Direct uploads report sync failures:** Uploads with `Swarm-Deferred-Upload: false`, and `POST /chunks` or `POST /soc` without a tag, return `500 could not sync chunk` when no node in the chunk's neighborhood stores it.
   Send the upload again.
   Earlier versions returned `201`.
+- **PSS send failures:** `POST /pss/send` returns `500` when no peer accepted the message and the sending node is itself the closest node to the target.
+  Earlier versions returned `201` for a message that was never delivered.
 - **Content type:** API responses now carry `X-Content-Type-Options: nosniff`, so browsers follow each file's declared content type.
   Scripts or stylesheets uploaded with the wrong content type may stop loading in the browser, and need to be uploaded again with the correct type.
 - **API changes:** The `/chunks/stream` WebSocket protocol, feed lookups, and ACT reference length changed, and the OpenAPI version is now 9.3.0.

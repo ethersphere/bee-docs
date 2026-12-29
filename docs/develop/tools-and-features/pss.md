@@ -66,8 +66,7 @@ localhost:1833/pss/send/test-topic/7bc5?recipient=0349f7b9a6fa41b3a123c64706a072
 More information on how to buy a postage stamp batch and get its batch id can be found [here](./buy-a-stamp-batch.md).
 
 :::info
-From Bee v2.8.4, `POST /pss/send` returns `500` when no peer accepted the message and the sending node is itself the closest node to the target.
-Earlier versions returned `201` for a message that was never delivered.
+`POST /pss/send` returns `500` when no peer accepted the message and the sending node is itself the closest node to the target.
 If you get `500`, send the message again.
 A receiving node delivers a message to its subscribers only after it has checked the message's postage stamp.
 :::

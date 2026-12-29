@@ -192,7 +192,7 @@ curl -X GET http://localhost:1633/redistributionstate | jq
 * `"hasSufficientFunds": <bool>` - Shows whether the node has enough xDAI balance to submit at least five storage incentives redistribution related transactions.  If `false` the node will not be permitted to participate in next round.
 * `"isFrozen": <bool>` - Shows node frozen status.
 * `"isFullySynced": <bool>` - Shows whether node's localstore has completed full historical syncing with all connected peers.
-  From Bee v2.8.4, it covers only the node's storage radius, and a node with [reserve doubling](#reserve-doubling) can take part in a round while it is `false`.
+  It covers only the node's storage radius, and a node with [reserve doubling](#reserve-doubling) can take part in a round while it is `false`.
 * `"phase": <string>` - Current phase of [redistribution game](./../../concepts/incentives/redistribution-game.md) (`commit`, `reveal`, or `claim`).
 * `"round": <integer>` - Current round of redistribution game. The round number is determined by dividing the current Gnosis Chain block height by the number of blocks in one round. One round takes 152 blocks, so using the "block" output from the example above we can confirm that the round number is 176319 (block 26800488 / 152 blocks = round 176319).   
 * `"lastWonRound": <integer>` - Number of round last won by this node.
@@ -356,7 +356,7 @@ After ensuring the node has at least 20 xBZZ staked and the `reserve-capacity-do
 After restarting your node, it should then begin syncing chunks from its sister neighborhood. 
 
 Filling the sister neighborhood can take hours.
-From Bee v2.8.4, the node only needs to be synced in the part of its reserve that a round samples, so it keeps taking part in rounds while the rest fills.
+The node only needs to be synced in the part of its reserve that a round samples, so it keeps taking part in rounds while the rest fills.
 After the last new chunk arrives, the node becomes eligible again in about 10 minutes.
 
 The `/status/neighborhoods` endpoint can be used to confirm that the node has doubled its reserve and is now syncing with its sister neighborhood:
