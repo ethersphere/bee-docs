@@ -666,7 +666,7 @@ This is especially useful for operators on paid or rate-limited RPC providers wh
 ### Postage sync block range
 
 Bee syncs postage stamp contract events by requesting logs from your RPC endpoint in fixed block ranges.
-Starting with Bee v2.8.3, the `postage-sync-block-range` option sets the maximum number of blocks in each `eth_getLogs` request:
+The `postage-sync-block-range` option sets the maximum number of blocks in each `eth_getLogs` request:
 
 ```yaml
 # bee.yaml
@@ -733,7 +733,6 @@ bee start \
 
 :::info
 Chequebook verification is an optional defense layer for full node operators who want to avoid connecting to peers that do not maintain a sufficient chequebook balance. 
-It was introduced in Bee v2.8.0.
 :::
 
 ## NAT address

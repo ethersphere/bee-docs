@@ -84,7 +84,7 @@ The `Bee.gsocSubscribe` method is used by the service node to establish a WebSoc
 You can also subscribe to a GSOC address directly through the <a href="/api/#tag/GSOC" target="_blank" rel="noopener noreferrer">`/gsoc/subscribe/{address}`</a> WebSocket endpoint.
 Bee sends each incoming GSOC message as one binary WebSocket message.
 
-Starting with Bee v2.8.3, two options control what each message contains.
+Two options control what each message contains.
 Set them as request headers, or as query parameters for clients that can't set headers, such as a browser `WebSocket`.
 If both are set, the query parameter takes precedence.
 

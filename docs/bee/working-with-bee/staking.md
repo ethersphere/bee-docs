@@ -132,7 +132,7 @@ Only stake your xBZZ if you intend to participate as a full node, as withdrawals
 
 ### Minimum Deposit
 
-Starting with Bee v2.8.3, the [`GET /stake`](/api/#tag/Staking/paths/~1stake/get) endpoint also returns `minimumDeposit`, the smallest amount in [PLUR](./../../references/glossary.md#plur) that your node can deposit as its next stake:
+The [`GET /stake`](/api/#tag/Staking/paths/~1stake/get) endpoint also returns `minimumDeposit`, the smallest amount in [PLUR](./../../references/glossary.md#plur) that your node can deposit as its next stake:
 
 ```bash
 curl -s http://localhost:1633/stake | jq
@@ -208,7 +208,7 @@ curl -X GET http://localhost:1633/redistributionstate | jq
 
 :::warning
 Do not shut down or update your node during an active redistribution round as it may cause them to lose out on winnings or become frozen. To see if your node is playing the current round, check if `lastPlayedRound` equals `round` in the output from the [`/redistributionstate` endpoint](/api/#tag/RedistributionState/paths/~1redistributionstate/get).
-From Bee v2.8.3, you can [pause participation](#pause-redistribution-participation) to find a safe moment to shut down.
+You can [pause participation](#pause-redistribution-participation) to find a safe moment to shut down.
 :::
 
 You should also check the [`/status`](/api/#tag/Node-Status/paths/~1status/get) endpoint: 
@@ -243,7 +243,7 @@ If your node is not operating properly such as getting frozen or not participati
 
 ### Pause Redistribution Participation
 
-Starting with Bee v2.8.3, you can stop a full node from committing in new redistribution rounds without restarting it, for example before planned maintenance.
+You can stop a full node from committing in new redistribution rounds without restarting it, for example before planned maintenance.
 Send a `PATCH` request to the [`/redistributionstate`](/api/#tag/RedistributionState) endpoint:
 
 ```bash

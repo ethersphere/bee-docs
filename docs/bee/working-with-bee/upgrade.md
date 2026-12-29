@@ -12,7 +12,7 @@ Bee sure to [back up](./backups.md) your keys and [cash out your cheques](./cash
 
 :::warning
 Nodes should not be shut down or updated in the middle of a round they are playing in as it may cause them to lose out on winnings or become frozen. To see if your node is playing the current round, check if `lastPlayedRound` equals `round` in the output from the [`/redistributionstate` endpoint](/api/#tag/RedistributionState/paths/~1redistributionstate/get). See [staking section](./staking.md) for more information on staking and troubleshooting.
-From Bee v2.8.3, you can [pause redistribution participation](./staking.md#pause-redistribution-participation) to find a safe moment to shut down.
+You can [pause redistribution participation](./staking.md#pause-redistribution-participation) to find a safe moment to shut down.
 :::
 
 
