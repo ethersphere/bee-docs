@@ -170,6 +170,7 @@ export default {
       {
         generateLLMsTxt: true,
         generateLLMsFullTxt: true,
+        generateMarkdownFiles: true,
         title: 'Ethereum Swarm Documentation',
         description: 'Swarm is a decentralized server — a network for hosting data and apps, publishing, and communicating without a single provider in control.',
         rootContent: LLMS_ROOT_CONTENT,
@@ -212,6 +213,16 @@ export default {
           },
         ],
       }
+    ],
+    [
+      'docusaurus-plugin-copy-page-button',
+      {
+        enabledActions: ['copy', 'view'],
+        customStyles: {
+          button: { style: { borderRadius: 0 } },
+          dropdown: { style: { borderRadius: 0 } },
+        },
+      },
     ],
     [
       '@docusaurus/plugin-client-redirects',

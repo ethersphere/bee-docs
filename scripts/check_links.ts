@@ -648,7 +648,7 @@ function checkLlmsTxt(): LlmsTxtResult | null {
   const content = fs.readFileSync(llmsTxtPath, 'utf8');
   const llmsPaths = new Set<string>();
   for (const m of content.matchAll(new RegExp(`${escaped}([^)\\s]+)`, 'g'))) {
-    llmsPaths.add(m[1]);
+    llmsPaths.add(m[1].replace(/\.md$/, ''));
   }
 
   const buildPaths = new Set<string>();

@@ -58,6 +58,8 @@ The `prebuild` npm hook runs automatically before `build` and does these things,
 ## llms.txt (AI-agent docs)
 
 - `/llms.txt`, `/llms-full.txt` and the slices (`llms-api.txt`, `llms-node-ops.txt`) are **generated** by `docusaurus-plugin-llms` at build time; there is no source file to edit.
+- The same plugin writes a Markdown copy of each page at its URL plus `.md`, and `llms.txt` links to those copies.
+  The "Copy page" button comes from `docusaurus-plugin-copy-page-button`, which converts the rendered page in the browser; keep its `generateMarkdownRoutes` off so the two plugins don't both write `.md` files.
 - An `llms.txt` entry is its page's frontmatter `title` and `description`, so every new page needs a `description`.
 - The headings come from `DEVELOP_SECTIONS` and `BEE_SECTIONS` in `docusaurus.config.mjs`, in sidebar order; a new sidebar group must be added there.
   Each section's `routeBasePath` must be its full route (`docs/<section>/<group>`), or pages that share a file name get each other's URLs.

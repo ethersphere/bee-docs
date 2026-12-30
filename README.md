@@ -69,6 +69,10 @@ See the documentation for the above command and the plugin at its github repo [h
   This is the entry point AI agents use to find relevant pages.
 - **`/llms-full.txt`**: the full text of every page in a single file.
 - **`/llms-api.txt`** and **`/llms-node-ops.txt`**: the full text of the Develop pages and of the Bee Node pages.
+- **`/docs/<page>.md`**: a Markdown copy of each page, at the page's URL plus `.md`.
+  The entries in `llms.txt` link to these copies.
+
+`docusaurus-plugin-copy-page-button` adds the "Copy page" button to every docs page, so readers can copy the page as Markdown or view it as plain text.
 
 ### Keeping `llms.txt` up to date
 
