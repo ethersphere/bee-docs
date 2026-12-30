@@ -1,7 +1,7 @@
 ---
 title: Ultra Light Nodes
 id: ultra-light-nodes
-description: Guide for running minimal ultra-light nodes with limited functionality and resource requirements.
+description: Run Bee as an ultra-light node, which can download limited amounts of data without a blockchain connection but can't upload.
 ---
 
 :::danger

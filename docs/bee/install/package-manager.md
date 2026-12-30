@@ -1,7 +1,7 @@
 ---
 title: Package Manager Install
 id: package-manager-install
-description: Guides installation using system package managers (APT RPM Homebrew) with background service configuration and management.
+description: Install Bee with APT, RPM or Homebrew, run it as a background service, then fund and check the node.
 ---
 
 import Tabs from '@theme/Tabs';

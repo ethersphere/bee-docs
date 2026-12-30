@@ -1,7 +1,7 @@
 ---
 title: Manifests
 id: manifests
-description: Guide for using manifests to organize and address multiple files as a single unit in Swarm.
+description: Explains how manifests map file paths to content, so a folder or website can be served from a single Swarm reference.
 ---
 
 

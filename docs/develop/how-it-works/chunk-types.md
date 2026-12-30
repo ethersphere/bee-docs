@@ -1,7 +1,7 @@
 ---
 title: Chunk Types
 id: chunk-types
-description: Explains different chunk types including content-addressed and single-owner chunks used in Swarm.
+description: Explains the types of chunk Swarm uses, including content-addressed, single-owner and trojan chunks, and what each one is for.
 ---
 
 Swarm is home to many types of chunks, but these can be categoried

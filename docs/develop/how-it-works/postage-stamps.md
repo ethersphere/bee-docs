@@ -1,7 +1,7 @@
 ---
 title: Postage Stamps 
 id: postage-stamps
-description: Details prepaid batch system for uploading data to Swarm with dynamic pricing based on network redundancy signals.
+description: Explains how postage stamp batches prepay for storage on Swarm, and how depth and amount set how much you can store and for how long.
 ---
 
 Postage stamps are used to pay for storing data on Swarm. They are purchased in batches, granting a prepaid right to store data on Swarm, similar to how real-world postage stamps pay for mail delivery.

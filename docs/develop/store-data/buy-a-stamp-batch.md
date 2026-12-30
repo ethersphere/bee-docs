@@ -1,7 +1,7 @@
 ---
 title: Postage Stamp Batches
 id: buy-a-stamp-batch
-description: Guide for purchasing postage stamp batches required for uploading data to Swarm.
+description: Buy a postage stamp batch to pay for uploads, choose its depth and amount, and top it up or dilute it later.
 ---
 import VolumeAndDurationCalc from '@site/src/components/VolumeAndDurationCalc.js';
 import AmountAndDepthCalc from '@site/src/components/AmountAndDepthCalc.js';

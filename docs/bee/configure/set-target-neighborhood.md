@@ -1,7 +1,7 @@
 ---
 title: Set Target Neighborhood
 id: set-target-neighborhood
-description: Explains how to strategically assign node neighborhoods using Swarmscan data to optimize staking rewards and network resilience.
+description: Choose which neighborhood your Bee node joins, with the automatic suggester or by setting it yourself.
 ---
 
 In older versions of Bee, [neighborhood](../how-it-works/neighborhoods.md) assignment was random by default. However, we can maximize a node's chances of winning xBZZ and also strengthen the resiliency of the network by strategically assigning neighborhoods to new nodes (see the [staking section](../operate/staking.md) for more details).

@@ -1,7 +1,7 @@
 ---
 title: Build from Source
 id: build-from-source
-description: Guides developers through compiling Bee directly from source code using Go git and make with step-by-step instructions.
+description: Compile Bee from its source code with Go, Git and Make.
 ---
 
 Bee is written using the [Go](https://go.dev) language.

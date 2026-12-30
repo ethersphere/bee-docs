@@ -1,7 +1,7 @@
 ---
 title: Connectivity
 id: connectivity
-description: Explains network setup and NAT configuration to ensure Bee nodes can communicate with peers on both private and public networks.
+description: Make your Bee node reachable by other nodes, whether it runs on a public server or behind a home router.
 ---
 
 To fully connect to the swarm, your Bee node needs to be able to both

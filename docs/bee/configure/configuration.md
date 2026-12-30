@@ -1,7 +1,7 @@
 ---
 title: Configuration
 id: configuration
-description: Documents all Bee configuration options available through YAML files environment variables and command-line flags.
+description: Configure Bee with a YAML file, environment variables or command-line flags, and look up what each option does.
 ---
 
 import Tabs from '@theme/Tabs';

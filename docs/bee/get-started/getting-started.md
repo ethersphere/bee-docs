@@ -1,7 +1,7 @@
 ---
 title: Getting Started
 id: getting-started
-description: Introduces Bee node types their requirements and available installation methods to help users choose appropriate setup approaches.
+description: Choose a Bee node type, check its requirements and pick an installation method.
 ---
 
 Running a Bee node means choosing a node type (full, light, or ultra-light), meeting the software, hardware, and network requirements, and picking an installation method. This guide covers each so you can choose the right setup.

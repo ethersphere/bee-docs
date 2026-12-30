@@ -1,7 +1,7 @@
 ---
 title: GSOC
 id: gsoc
-description: Graffiti Several Owner Chunk (GSOC) — a many-to-one messaging feature that lets one full Bee node receive messages from many writer nodes.
+description: Receive messages from many writer nodes on one full Bee node with GSOC (Graffiti Several Owner Chunk).
 ---
 
 ## Introduction

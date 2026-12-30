@@ -1,6 +1,6 @@
 {
   "name": "Ethereum Swarm Storage Agent",
-  "description": "Decentralized storage agent powered by Ethereum Swarm. Upload, download, and manage data on the Swarm network — a censorship-resistant, decentralized storage and communication system built on Ethereum. Supports raw data, files, folders, mutable feeds, and postage stamp lifecycle management via the swarm-mcp toolset.",
+  "description": "Agent for Swarm, a decentralized server for hosting data and apps, publishing, and communicating without a single provider in control. Upload, download and manage data via the swarm-mcp toolset: raw data, files, folders, mutable feeds and the postage stamp lifecycle.",
   "url": "https://docs.ethswarm.org",
   "provider": {
     "organization": "Ethersphere",

@@ -1,7 +1,7 @@
 ---
 title: Website Routing
 id: routing
-description: Explains message routing protocols and peer discovery mechanisms in the Swarm network.
+description: Make the pages of a multi-page website load at the right URLs on Swarm, using hash routing or manifest entries.
 ---
 
 

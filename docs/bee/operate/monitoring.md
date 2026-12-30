@@ -1,7 +1,7 @@
 ---
 title: Monitoring Your Node
 id: monitoring
-description: Explains how to monitor Bee node metrics using Prometheus and Grafana for tracking cheque rates and network performance.
+description: Collect your Bee node's metrics with Prometheus and view them in Grafana.
 ---
 
 Bee nodes expose runtime metrics in Prometheus format, which you can collect and visualise with Grafana to understand what your Bee has been up to.

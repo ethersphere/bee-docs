@@ -1,7 +1,7 @@
 ---
 title: Bee API
 id: bee-api
-description: Comprehensive reference for Bee's HTTP API endpoints enabling programmatic access to node management uploads downloads and monitoring.
+description: Query a running Bee node over its HTTP API, and check its status, peers and storage.
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

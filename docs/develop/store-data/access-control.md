@@ -1,7 +1,7 @@
 ---
 title: Add Access Control
 id: act
-description: Guide for implementing encryption and access control in decentralized applications using Bee.
+description: Upload content that only the people you choose can read, and change who has access, using swarm-cli.
 ---
 
 :::info

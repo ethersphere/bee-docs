@@ -1,7 +1,7 @@
 ---
 title: Shell Script Install
 id: shell-script-install
-description: Provides flexible installation using an automated shell script supporting Linux and macOS with customizable configuration options.
+description: Install Bee on Linux or macOS with the official shell script, then start, fund and back up your node.
 ---
 
 import Tabs from '@theme/Tabs';

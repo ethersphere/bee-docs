@@ -1,7 +1,7 @@
 ---
 title: Swarm Cheatsheet
 id: cheatsheets
-description: A dense printable quick-reference for building on Swarm — what it is, its limits, and curated links to get started.
+description: Read or print a two-page quick reference to what Swarm is, its limits and where to start building.
 hide_table_of_contents: true
 ---
 

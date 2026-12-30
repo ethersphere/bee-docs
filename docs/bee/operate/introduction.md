@@ -1,7 +1,7 @@
 ---
 title: Introduction
 id: introduction
-description: Overview of node operation topics including configuration API access backups monitoring and upgrade procedures.
+description: Find the guides for running a Bee node day to day, from configuration and monitoring to backups and upgrades.
 ---
 
 In this section we cover everything a node operator needs to know about working with Bee:

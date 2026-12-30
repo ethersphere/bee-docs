@@ -1,7 +1,7 @@
 ---
 title: bee-factory
 id: local-development
-description: Documentation for bee-factory, the recommended local Swarm development stack for testing and prototyping Bee applications.
+description: Run five Bee nodes and a local blockchain with one command, so you can develop and test without real xBZZ.
 ---
 
 `bee-factory` is the recommended way to run a local Swarm development environment. It spins up 5 Bee nodes connected to a local Anvil blockchain — all wired together in a single command, with no real xBZZ required.
