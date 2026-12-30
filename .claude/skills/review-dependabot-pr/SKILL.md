@@ -147,7 +147,7 @@ comm -13 "$R/master-warn.txt" "$R/pr-warn.txt"
 ```
 
 Lines that only appear locally are new warnings.
-The `⚠` pattern catches the per-page `Missing from llms.txt` lines, so a change in which pages are missing shows up even when the count is the same.
+The `⚠` pattern catches the llms slice patterns that match no files.
 CI-only lines (`##[warning]Node.js 20 is deprecated`, git hints) appear only on the master side and are ignored by `comm -13`.
 Ignore Node `DeprecationWarning` lines and `npm warn` lines that come from a different local Node or npm version, and say so in the notes.
 Anything else new, especially `[WARNING]` broken links or llms.txt warnings, is a flag.

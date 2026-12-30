@@ -4,24 +4,46 @@ import rehypeKatex from 'rehype-katex';
 import redirects from './redirects.mjs';
 
 // Task-group folders in sidebar order. The llms files list each section's pages group by group in this order.
-const BEE_GROUPS = [
-  'docs/bee/get-started/**',
-  'docs/bee/install/**',
-  'docs/bee/configure/**',
-  'docs/bee/operate/**',
-  'docs/bee/how-it-works/**',
-  'docs/bee/reference/**',
-  'docs/bee/contribute/**',
-];
-const DEVELOP_GROUPS = [
-  'docs/develop/get-started/**',
-  'docs/develop/store-data/**',
-  'docs/develop/websites/**',
-  'docs/develop/feeds/**',
-  'docs/develop/messaging/**',
-  'docs/develop/how-it-works/**',
-  'docs/develop/reference/**',
-];
+const llmsSections = (section, label, groups) =>
+  Object.entries(groups).map(([group, name]) => ({
+    path: `docs/${section}/${group}`,
+    routeBasePath: `docs/${section}/${group}`,
+    label: `${label}: ${name}`,
+  }));
+const DEVELOP_SECTIONS = llmsSections('develop', 'Develop', {
+  'get-started': 'Get started',
+  'store-data': 'Store data',
+  websites: 'Host websites',
+  feeds: 'Updatable content',
+  messaging: 'Messaging',
+  'how-it-works': 'How it works',
+  reference: 'Reference',
+});
+const BEE_SECTIONS = llmsSections('bee', 'Bee Node', {
+  'get-started': 'Get started',
+  install: 'Install',
+  configure: 'Configure',
+  operate: 'Operate',
+  'how-it-works': 'How it works',
+  reference: 'Reference',
+  contribute: 'Contribute',
+});
+const DEVELOP_GROUPS = DEVELOP_SECTIONS.map(({ path }) => `${path}/**`);
+const BEE_GROUPS = BEE_SECTIONS.map(({ path }) => `${path}/**`);
+
+const LLMS_ROOT_CONTENT = `This is the documentation for [Swarm](https://www.ethswarm.org/) and its reference node implementation, [Bee](https://github.com/ethersphere/bee). It covers building on Swarm, running a Bee node, and using Swarm Desktop.
+
+- [Full documentation](https://docs.ethswarm.org/llms-full.txt): Every page of these docs in one file
+- [API & Development](https://docs.ethswarm.org/llms-api.txt): Every Develop page in one file, for agents building on Swarm
+- [Node Operations](https://docs.ethswarm.org/llms-node-ops.txt): Every Bee Node page in one file, for agents running nodes
+- [API Reference](https://docs.ethswarm.org/api/): Interactive OpenAPI documentation for all Bee endpoints
+- [OpenAPI spec (Swarm.yaml)](https://docs.ethswarm.org/openapi.yaml): Machine-readable API definition
+- [bee-js documentation](https://bee-js.ethswarm.org/): JavaScript/TypeScript SDK for Swarm
+- [The Book of Swarm](https://www.ethswarm.org/The-Book-of-Swarm.pdf): Comprehensive technical reference
+- [Swarm Whitepaper](https://www.ethswarm.org/swarm-whitepaper.pdf): Original design paper
+- [A2A Agent Card](https://docs.ethswarm.org/.well-known/agent-card.json): Machine-readable agent capabilities for A2A protocol discovery
+- [Swarm MCP Server](https://github.com/ethersphere/swarm-mcp): MCP server for AI agents to interact with Swarm programmatically
+- [Swarm Quickstart Skills](https://github.com/ethersphere/swarm-quickstart-skills): Interactive Claude Code skills for guided Swarm onboarding`;
 
 // Code block colours. The ethswarm.org design system has no syntax palette, so these are built
 // from its tokens (see src/css/custom.css): greens and greys, no orange (orange marks actions).
@@ -76,7 +98,7 @@ export default {
         type: 'application/openapi+yaml',
       },
     },
-    // Machine-readable pointer to the hand-curated llms.txt index (no standard rel yet;
+    // Machine-readable pointer to the generated llms.txt index (no standard rel yet;
     // rel="alternate" + text/plain is the least-surprising choice for AI-agent discovery).
     {
       tagName: 'link',
@@ -146,16 +168,21 @@ export default {
     [
       'docusaurus-plugin-llms',
       {
-        generateLLMsTxt: false,
+        generateLLMsTxt: true,
         generateLLMsFullTxt: true,
         title: 'Ethereum Swarm Documentation',
-        description: 'Swarm is a decentralised storage and communication system for a sovereign digital society.',
+        description: 'Swarm is a decentralized server — a network for hosting data and apps, publishing, and communicating without a single provider in control.',
+        rootContent: LLMS_ROOT_CONTENT,
+        docsDir: [
+          ...DEVELOP_SECTIONS,
+          ...BEE_SECTIONS,
+          { path: 'docs/desktop', routeBasePath: 'docs/desktop', label: 'Desktop' },
+        ],
         excludeImports: true,
         removeDuplicateHeadings: true,
         includeOrder: [
-          ...BEE_GROUPS,
           ...DEVELOP_GROUPS,
-          'docs/develop/**',
+          ...BEE_GROUPS,
           'docs/desktop/**',
         ],
         customLLMFiles: [
