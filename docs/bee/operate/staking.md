@@ -1,7 +1,7 @@
 ---
 title: Staking
 id: staking
-description: Walkthrough of depositing xBZZ to participate in the storage incentives redistribution game and earn network rewards.
+description: Stake xBZZ on a full node so it can compete for storage rewards in the redistribution game, and manage the stake.
 ---
 
 Staking locks up xBZZ so your full node can join the **redistribution game** and earn a share of the network's storage-rent rewards. Staking requires a fully synced full node and a minimum of 10 xBZZ, and the stake is non-refundable.

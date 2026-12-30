@@ -1,7 +1,7 @@
 ---
 title: Price Oracle
 id: price-oracle
-description: Describes smart contract mechanism for dynamically adjusting postage stamp prices based on network utilization data.
+description: Explains how the price oracle contract raises or lowers postage stamp prices to keep data redundancy near its fourfold target.
 ---
 
 ## How does the price oracle set stamp prices? {#stamp-prices}

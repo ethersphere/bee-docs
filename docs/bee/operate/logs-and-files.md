@@ -1,7 +1,7 @@
 ---
 title: Logging in Bee
 id: logs-and-files
-description: Guides log access rotation verbosity levels and structured logging integration with monitoring tools like Prometheus and Grafana.
+description: Find your Bee node's logs on each platform, and set how much detail it logs.
 ---
 
 This section provides an overview of logging in Bee, including log locations, exporting logs, managing verbosity levels, and using fine-grained control for specific loggers.

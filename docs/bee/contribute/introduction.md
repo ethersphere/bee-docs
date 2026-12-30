@@ -2,7 +2,7 @@
 title: Contribute to Bee Development
 id: introduction
 sidebar_label: Overview
-description: Overview of how to contribute to Bee development including code standards and contribution process.
+description: Find the source code, coding guidelines and developer chat you need to contribute to Bee, and learn how to propose changes to Swarm.
 ---
 
 Bee is developed in the open on GitHub, and contributions are welcome via pull request. We love PRs! 🐝

@@ -2,7 +2,7 @@
 title: Multi-Author Blog
 id: multi-author-blog
 sidebar_label: Multi-Author Blog
-description: Build a decentralized multi-author blog on Swarm using linked feeds — each author has their own feed, and a master index feed ties them together.
+description: Build a blog where each author publishes to their own feed and a shared index feed brings the posts together.
 ---
 
 

@@ -1,7 +1,7 @@
 ---
 title: Uninstalling Bee
 id: uninstalling-bee
-description: Instructions for cleanly removing Bee installations across different operating systems and package managers.
+description: Remove Bee, its configuration and its data from your system, and check that nothing is left.
 ---
 
 Choose the appropriate uninstallation method based on how Bee was installed:

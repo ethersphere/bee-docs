@@ -1,7 +1,7 @@
 ---
 title: Community
 id: community
-description: The Swarm Foundation, fellowships, grants, Awesome Swarm, and official Swarm channels.
+description: Find Swarm's official channels, and learn about the Swarm Foundation, its fellowships and its grants.
 ---
 
 

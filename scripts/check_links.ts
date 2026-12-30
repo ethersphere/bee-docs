@@ -639,8 +639,8 @@ function checkHtmlFiles(): HtmlCheckResult {
 
 function checkLlmsTxt(): LlmsTxtResult | null {
   if (!SITE_DOMAIN) return null;
-  const llmsTxtPath = path.join(PROJECT_DIR, 'static', 'llms.txt');
-  if (!fs.existsSync(llmsTxtPath) || !fs.existsSync(BUILD_DIR)) return null;
+  const llmsTxtPath = path.join(BUILD_DIR, 'llms.txt');
+  if (!fs.existsSync(llmsTxtPath)) return null;
 
   const baseUrl = `https://${SITE_DOMAIN}/docs/`;
   const escaped = baseUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -648,7 +648,7 @@ function checkLlmsTxt(): LlmsTxtResult | null {
   const content = fs.readFileSync(llmsTxtPath, 'utf8');
   const llmsPaths = new Set<string>();
   for (const m of content.matchAll(new RegExp(`${escaped}([^)\\s]+)`, 'g'))) {
-    llmsPaths.add(m[1]);
+    llmsPaths.add(m[1].replace(/\.md$/, ''));
   }
 
   const buildPaths = new Set<string>();
@@ -663,6 +663,7 @@ function checkLlmsTxt(): LlmsTxtResult | null {
     // content pages, so they must not count as "missing from llms.txt".
     const html = fs.readFileSync(htmlFile, 'utf8');
     if (/<meta[^>]+http-equiv=["']refresh["']/i.test(html)) continue;
+    if (/class="generatedIndexPage_/.test(html)) continue;
     buildPaths.add(docPath);
   }
 
@@ -860,7 +861,7 @@ function writeReport(
   if (llmsTxtResult) {
     lines.push('---\n');
     lines.push('## Section 7: llms.txt Coverage\n');
-    lines.push('_Compares `static/llms.txt` entries against the build output._\n');
+    lines.push('_Compares the generated `llms.txt` entries against the build output._\n');
     if (llmsTxtResult.stale.length) {
       lines.push('### Stale entries (in llms.txt but not in build)\n');
       for (const p of llmsTxtResult.stale) lines.push(`- \`https://${SITE_DOMAIN}/docs/${p}\``);

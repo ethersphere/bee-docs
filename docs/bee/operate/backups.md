@@ -1,7 +1,7 @@
 ---
 title: Backups
 id: backups
-description: Details critical backup procedures for keys password and node data across various installation methods and platforms.
+description: Back up and restore your Bee node's keys, password and data, and import its blockchain keys into a wallet.
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

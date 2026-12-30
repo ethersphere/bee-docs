@@ -1,7 +1,7 @@
 ---
 title: Fund Your Node
 id: fund-your-node
-description: Outlines xDAI and xBZZ token requirements by use case and provides guidance on acquiring tokens from exchanges and faucets.
+description: Find out how much xDAI and xBZZ your Bee node needs, where to get the tokens, and how to send them to its wallet.
 ---
 
 ## Overview

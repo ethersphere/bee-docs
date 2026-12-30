@@ -1,7 +1,7 @@
 ---
 title: Node Types
 id: node-types
-description: Compares full light and ultra-light node types with their features requirements and configuration for different use cases.
+description: Compares full, light and ultra-light Bee nodes, including what each one can do and how to configure it.
 ---
 
 

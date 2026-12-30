@@ -1,7 +1,7 @@
 ---
 title: Host a Webpage
 id: host-your-website
-description: Comprehensive guide for uploading and hosting websites on Swarm with content addressing.
+description: Upload a static website to Swarm, keep the same URL when you update it, and connect it to an ENS domain.
 ---
 
 

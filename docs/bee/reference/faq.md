@@ -1,7 +1,7 @@
 ---
 title: Bee FAQ
 id: bee-faq
-description: Addresses common questions about running Bee nodes including setup installation troubleshooting and blockchain interactions.
+description: Answers common questions about running a Bee node, including setup, connectivity and error messages.
 ---
 
 ## Running a Bee Node

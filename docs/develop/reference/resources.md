@@ -3,7 +3,7 @@ title: Developer Resources
 id: resources
 sidebar_label: Developer Resources
 hide_table_of_contents: false
-description: A curated list of Swarm developer resources — docs, SDKs, example projects, gateways, network tools, and community links.
+description: Find Swarm guides, SDKs, example projects, gateways, network tools and community links in one list.
 ---
 
 ## Learn

@@ -28,7 +28,7 @@ npm run check:links -- --mode live --site-domain docs.ethswarm.org
 
 Node >=20, npm >=9.6 (see `.nvmrc` / `package.json` engines).
 
-There is **no test suite and no linter** — validation is the build, the OpenAPI spec and `llms.txt` validators (run in `prebuild`), and the link checker.
+There is **no test suite and no linter** — validation is the build, the OpenAPI spec and llms config validators (run in `prebuild`), and the link checker.
 
 ## Build pipeline gotchas
 
@@ -37,7 +37,7 @@ The `prebuild` npm hook runs automatically before `build` and does these things,
 2. `scripts/validate-openapi-spec.mjs` — checks every `$ref` in `static/openapi.yaml` resolves; **exits 1 and blocks the build** if not.
 3. Copies `static/.well-known/agent-card.json` → `static/.well-known/agent.json`.
 4. `scripts/fetch-awesome-swarm.mjs` and `scripts/fetch-cheatsheets.mjs` — fetch external content at build time.
-5. `scripts/validate-llms-txt.mjs` — validates `static/llms.txt` coverage (informational, **always exit 0**, never blocks the build).
+5. `scripts/validate-llms-txt.mjs` — checks that the `includePatterns` of the llms slices match files (informational, **always exit 0**, never blocks the build).
 
 `onBrokenLinks: 'warn'` — broken internal links warn rather than fail the build. Use the link checker to catch them.
 
@@ -57,9 +57,13 @@ The `prebuild` npm hook runs automatically before `build` and does these things,
 
 ## llms.txt (AI-agent docs)
 
-- `static/llms.txt` — **hand-curated** index of every doc page, one line each. Edit by hand when pages are added/renamed/deleted.
-- `/llms-full.txt` and the sliced variants — **auto-generated** at build time; do not hand-edit.
-- When the prebuild validator warns about a stale link or missing coverage, fix `static/llms.txt` (update the path or add a `- [Title](url): description` line in the right section). A few navigation-only landing pages are intentionally excluded — those warnings are expected.
+- `/llms.txt`, `/llms-full.txt` and the slices (`llms-api.txt`, `llms-node-ops.txt`) are **generated** by `docusaurus-plugin-llms` at build time; there is no source file to edit.
+- The same plugin writes a Markdown copy of each page at its URL plus `.md`, and `llms.txt` links to those copies.
+  The "Copy page" button comes from `docusaurus-plugin-copy-page-button`, which converts the rendered page in the browser; keep its `generateMarkdownRoutes` off so the two plugins don't both write `.md` files.
+- An `llms.txt` entry is its page's frontmatter `title` and `description`, so every new page needs a `description`.
+- The headings come from `DEVELOP_SECTIONS` and `BEE_SECTIONS` in `docusaurus.config.mjs`, in sidebar order; a new sidebar group must be added there.
+  Each section's `routeBasePath` must be its full route (`docs/<section>/<group>`), or pages that share a file name get each other's URLs.
+- `npm run check:links` reports `llms.txt` entries that lead nowhere and pages that aren't listed; both counts should be 0.
 
 ## Content conventions (from CODING.md)
 

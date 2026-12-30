@@ -1,7 +1,7 @@
 ---
 title: General FAQ
 id: general-faq
-description: Answers to common questions about Swarm, the BZZ token, and community channels.
+description: Answers common questions about Swarm, its community channels and the BZZ token.
 ---
 
 

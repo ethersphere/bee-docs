@@ -2,7 +2,7 @@
 title: Manage Files
 id: files
 sidebar_label: Manage Files
-description: Upload, download, and manage files, directories, and collections on Swarm using the Bee API and bee-js.
+description: Upload a folder to Swarm with bee-js, then inspect, add and move its files by updating the manifest.
 ---
 
 

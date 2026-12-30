@@ -2,7 +2,7 @@
 title: Dynamic Content
 id: dynamic-content
 sidebar_label: Dynamic Content
-description: Learn how to use feeds to create updateable content on Swarm — with a complete example project that builds a simple blog.
+description: Use feeds to publish content you can update at one stable Swarm address, and build a simple blog as a worked example.
 ---
 
 

@@ -1,7 +1,7 @@
 ---
 title: AI Agent Skills
 id: ai-agent-skills
-description: Interactive Claude Code skills that guide you through setting up Bee and building on Swarm.
+description: Install Claude Code skills that walk you through setting up Bee and building on Swarm.
 ---
 
 [Swarm Quickstart Skills](https://github.com/ethersphere/swarm-quickstart-skills)

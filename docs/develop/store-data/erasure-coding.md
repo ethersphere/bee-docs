@@ -1,7 +1,7 @@
 ---
 title: Erasure Coding
 id: erasure-coding
-description: Guide for using optional erasure coding to add redundancy and protection to uploaded data.
+description: Add erasure coding to an upload with the Bee API, choose a protection level, estimate the cost and download the data.
 ---
 
 import RedundancyCalc from '@site/src/components/RedundancyCalc.js';

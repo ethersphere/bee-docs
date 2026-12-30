@@ -1,7 +1,7 @@
 ---
 title: Feeds
 id: feeds
-description: Explains mutable content feeds allowing for updating content while maintaining a static address.
+description: Explains how feeds use single-owner chunks to give changing content one fixed address.
 ---
 
 Swarm feeds cleverly combine

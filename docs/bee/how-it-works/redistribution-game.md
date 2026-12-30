@@ -1,7 +1,7 @@
 ---
 title: Redistribution Game
 id: redistribution-game
-description: Explains game-theoretic system distributing xBZZ from postage stamps to full nodes that honestly store data.
+description: Explains how xBZZ from postage stamps goes to staked full nodes that prove they store data, and how dishonest nodes are penalized.
 ---
 
 The redistribution game distributes xBZZ collected from [postage stamp](../../develop/how-it-works/postage-stamps.md) purchases, rewarding nodes for providing storage. Redistribution rewards incentivize nodes to continue providing storage to the network. The game is designed so that the most profitable strategy for participants is to store their assigned data honestly.

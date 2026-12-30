@@ -1,7 +1,7 @@
 ---
 title: Protocols
 id: protocols
-description: Technical documentation of core Bee protocols and their implementation details for developers.
+description: Describes the protocols Bee nodes use to find peers, sync chunks and retrieve data, and how a node should behave in each.
 ---
 
 ## Protocols specifications

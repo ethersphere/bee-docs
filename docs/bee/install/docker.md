@@ -1,7 +1,7 @@
 ---
 title: Docker Install
 id: docker
-description: Provides comprehensive steps for deploying Bee nodes using Docker containers with volume management and network configuration.
+description: Install and run a Bee node with Docker, from starting the container to funding, staking and backing up the node.
 ---
 
 The following is a guide for installing a Bee node using Docker. Docker images for Bee are hosted at [Docker Hub](https://hub.docker.com/r/ethersphere/bee). Using Docker to operate your Bee node offers many benefits, such as ease of deployment and consistency across environments. 

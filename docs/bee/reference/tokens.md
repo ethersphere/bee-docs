@@ -1,7 +1,7 @@
 ---
 title: Tokens
 id: tokens
-description: Information about xBZZ and xDAI tokens including where to obtain them.
+description: Explains the tokens used with Swarm, including BZZ, xBZZ and xDAI, and how to get and bridge them.
 ---
 
 

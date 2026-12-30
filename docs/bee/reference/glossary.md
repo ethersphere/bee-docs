@@ -1,7 +1,7 @@
 ---
 title: Glossary
 id: glossary
-description: Comprehensive glossary of terms and concepts used throughout Swarm documentation.
+description: Defines the terms used in the Swarm docs, such as chunk, neighborhood, postage stamp and xBZZ.
 ---
 
 
