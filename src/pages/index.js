@@ -1,73 +1,114 @@
 import React from 'react';
-import clsx from 'clsx';
 import Layout from '@theme/Layout';
+import CodeBlock from '@theme/CodeBlock';
+import ThemedImage from '@theme/ThemedImage';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './styles.module.css';
-import {Redirect} from '@docusaurus/router';
 
-function Home() {
-  const context = useDocusaurusContext();
-  const {siteConfig = {}} = context;
+const SAMPLE = `// npm install @ethersphere/bee-js
+import { Bee, Duration, Size } from '@ethersphere/bee-js'
+
+const bee = new Bee('http://localhost:1633')
+
+const batchId = await bee.storage.buy(
+  Size.fromMegabytes(1),
+  Duration.fromDays(1),
+)
+
+const { reference } = await bee.file.upload(
+  batchId,
+  'Hello, Swarm!',
+  'hello.txt',
+)`;
+
+const cards = [
+  {
+    icon: 'bee',
+    label: 'Node operators',
+    title: 'Run a Bee node',
+    description: 'Install, configure and stake a node that can earn by storing data.',
+    to: '/docs/bee/get-started',
+  },
+  {
+    icon: 'desktop',
+    label: 'Desktop app',
+    title: 'Swarm Desktop',
+    description: 'Run a node and publish content without code.',
+    to: '/docs/desktop/introduction',
+  },
+];
+
+function Icon({name}) {
   return (
-    <Layout title="Welcome" description="Hello and welcome to Swarm! 🐝">
-      <Head>
-        <meta property="og:image" content="https://docs.ethswarm.org/img/preview-image.png" />
-        <meta property="og:image:alt" content="Swarm Docs, docs.ethswarm.org" />
-        <meta property="og:title" content="Home of the official Bee client docs" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://docs.ethswarm.org/"/>
-        <meta property="og:description" content="How to operate and manage a Bee client for the Swarm network" />
-        <meta name="twitter:image" content="https://docs.ethswarm.org/img/preview-image.png" />
-        <meta name="twitter:card" content="summary_large_image" />      
-      </Head>
-      <div className={styles.titleContainer}>
-        <p className={styles.eyebrow}>Documentation</p>
-        <h1 className={styles.mainTitle}>Swarm Documentation</h1>
-        <p className={styles.subTitle}>Official documentation of the decentralised data storage and distribution protocol built to power the next generation of censorship-resistant, unstoppable, serverless dapps.</p>
-      </div>
-      <div className={styles.container}>
-        <a className={styles.sectionButton} href="/docs/develop/how-it-works/what-is-swarm">
-          <div className={styles.sectionButtonInner}>
-            <img className={styles.sectionImageLearnDark} src="img/learn-dark.svg"></img>
-            <img className={styles.sectionImageLearnLight} src="img/learn-light.svg"></img>
-            <p className={styles.cardLabel}>Concepts</p>
-            <h3 className={styles.buttonTitle}>Learn about Swarm</h3>
-            <p className={styles.description}>Get to know more about the Swarm's decentralised data storage and distribution technology.</p>
-          </div>
-        </a> 
-        <a className={styles.sectionButton} href="/docs/desktop/introduction">
-          <div className={styles.sectionButtonInner}>
-            <img className={styles.sectionImageDesktopDark} src="img/desktop-dark.svg"></img>
-            <img className={styles.sectionImageDesktopLight} src="img/desktop-light.svg"></img>
-            <p className={styles.cardLabel}>Desktop app</p>
-            <h3 className={styles.buttonTitle}>Use Swarm Desktop</h3>
-            <p className={styles.description}>Install the Swarm Desktop client to quickly spin up a Bee node and start interacting with the Swarm network.</p>
-          </div>
-        </a> 
-        <a className={styles.sectionButton} href="/docs/bee/get-started/getting-started">
-          <div className={styles.sectionButtonInner}>
-            <img className={styles.sectionImageDevelopDark} src="img/bee-dark.svg"></img>
-            <img className={styles.sectionImageDevelopLight} src="img/bee-light.svg"></img>            
-            <p className={styles.cardLabel}>Node operators</p>
-            <h3 className={styles.buttonTitle}>Run a Bee Node</h3>
-            <p className={styles.description}>Operate a Bee node to connect with other peers all over the world to become part of Swarm network.</p>
-          </div>
-        </a>
-        <a className={styles.sectionButton} href="/docs/develop/get-started/quickstart">
-          <div className={styles.sectionButtonInner}>
-            <img className={styles.sectionImageDevelopDark} src="img/develop-dark.svg"></img>
-            <img className={styles.sectionImageDevelopLight} src="img/develop-light.svg"></img>
-            <p className={styles.cardLabel}>Developers</p>
-            <h3 className={styles.buttonTitle}>Develop on Swarm</h3>
-            <p className={styles.description}>Swarm empowers developers to create and host decentralised dapps, NFT meta-data, media files, and much more!</p>
-          </div>
-        </a>
-      </div>
-    </Layout>
+    <ThemedImage
+      className={styles.icon}
+      alt=""
+      sources={{
+        light: useBaseUrl(`/img/${name}-dark.svg`),
+        dark: useBaseUrl(`/img/${name}-light.svg`),
+      }}
+    />
   );
 }
 
-export default Home;
+export default function Home() {
+  return (
+    <Layout
+      title="Build on Swarm"
+      description="Documentation for Swarm, a decentralized server: build with bee-js, swarm-cli or the Bee API, run a Bee node, or publish with Swarm Desktop.">
+      <Head>
+        <meta property="og:image" content="https://docs.ethswarm.org/img/preview-image.png" />
+        <meta property="og:image:alt" content="Swarm Docs, docs.ethswarm.org" />
+        <meta property="og:title" content="Swarm Documentation" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://docs.ethswarm.org/" />
+        <meta name="twitter:image" content="https://docs.ethswarm.org/img/preview-image.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Head>
+      <main className={styles.page}>
+        <section className={styles.hero}>
+          <div>
+            <Icon name="develop" />
+            <p className={styles.eyebrow}>Swarm documentation</p>
+            <h1 className={styles.title}>Build on Swarm</h1>
+            <p className={styles.subtitle}>
+              Everything a server does, without a single off switch.
+              Host data and apps, publish content and communicate using bee-js, swarm-cli or the Bee API.
+            </p>
+            <div className={styles.buttons}>
+              <Link className="button button--primary button--lg" to="/docs/develop/get-started/quickstart">
+                Start building →
+              </Link>
+              <Link className="button button--secondary button--lg" to="/api/">
+                API reference
+              </Link>
+            </div>
+          </div>
+          <div className={styles.code}>
+            <CodeBlock language="js">{SAMPLE}</CodeBlock>
+          </div>
+        </section>
+        <p className={styles.aiLine}>
+          Using an AI assistant? Point it at <a href="/llms.txt">llms.txt</a> ·{' '}
+          <a href="/llms-full.txt">llms-full.txt</a> · <a href="/openapi.yaml">openapi.yaml</a> ·{' '}
+          <a href="https://github.com/ethersphere/swarm-mcp">swarm-mcp</a>
+        </p>
+        <ul className="hub-grid">
+          {cards.map(({icon, label, title, description, to}) => (
+            <li className="hub-card" key={to}>
+              <Link className="hub-card__link" to={to}>
+                <Icon name={icon} />
+                <p className={styles.cardLabel}>{label}</p>
+                <h2 className="hub-card__title">{title}</h2>
+                <p className="hub-card__desc">{description}</p>
+                <span className="hub-card__cta">Get started</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </Layout>
+  );
+}
