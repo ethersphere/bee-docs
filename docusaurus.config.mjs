@@ -77,7 +77,7 @@ const prismLight = {
 /** @type {import('@docusaurus/types').Config} */
 export default {
   title: 'Swarm Documentation',
-  tagline: 'Welcome to the Swarm',
+  tagline: 'Everything a server does, without a single off switch.',
   url: 'https://docs.ethswarm.org',
   baseUrl: '/', 
 

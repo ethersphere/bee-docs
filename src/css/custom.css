@@ -298,13 +298,13 @@ a:hover.navbar__link,
   color: var(--sw-text-on-accent);
 }
 
-.button--secondary {
+.button.button--secondary {
   background: transparent;
   border-color: var(--sw-line-strong);
   color: var(--sw-text-primary);
 }
 
-.button--secondary:hover {
+.button.button--secondary:hover {
   background: var(--sw-bg-surface-hover);
   border-color: var(--sw-light-edge);
   color: var(--sw-text-primary);
@@ -772,26 +772,7 @@ html[data-has-hydrated='true'] .redocusaurus {
   }
 }
 
-/* ---- hub pages (docs/develop/introduction.md): header and card grid ---- */
-
-.hub-hero {
-  padding: 2.5rem 0 1rem;
-  background: transparent;
-}
-
-.hub-title {
-  font-family: var(--sw-font-display);
-  font-weight: 500;
-  font-size: 2.2rem;
-  letter-spacing: -0.02em;
-  margin: 0 0 .25rem;
-  color: var(--sw-text-primary);
-}
-
-.hub-sub {
-  margin: 0 0 .75rem;
-  color: var(--sw-text-secondary);
-}
+/* ---- homepage cards (src/pages/index.js) ---- */
 
 .hub-grid {
   list-style: none;
