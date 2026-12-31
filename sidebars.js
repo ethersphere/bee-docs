@@ -107,6 +107,7 @@ module.exports = {
     },
   ],
   develop: [
+    'develop/introduction/index',
     {
       type: 'category',
       label: 'Get started',

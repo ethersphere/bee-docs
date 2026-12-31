@@ -11,6 +11,7 @@ const llmsSections = (section, label, groups) =>
     label: `${label}: ${name}`,
   }));
 const DEVELOP_SECTIONS = llmsSections('develop', 'Develop', {
+  introduction: 'Introduction',
   'get-started': 'Get started',
   'store-data': 'Store data',
   websites: 'Host websites',
@@ -276,12 +277,13 @@ export default {
       items: [
         {
           type: 'dropdown',
-          to: '/docs/develop/get-started',
+          to: '/docs/develop/introduction',
           activeBasePath: '/docs/develop/',
           activeClassName: 'navbar__link--active',
           label: 'Develop',
           position: 'left',
           items: [
+            { to: '/docs/develop/introduction', label: 'Introduction', activeBasePath: '/docs/develop/introduction' },
             { to: '/docs/develop/get-started', label: 'Get started', activeBasePath: '/docs/develop/get-started' },
             { to: '/docs/develop/store-data', label: 'Store data', activeBasePath: '/docs/develop/store-data' },
             { to: '/docs/develop/websites', label: 'Host websites', activeBasePath: '/docs/develop/websites' },
