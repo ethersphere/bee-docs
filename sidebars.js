@@ -55,7 +55,6 @@ module.exports = {
       label: 'Operate',
       link: { type: 'generated-index', slug: '/bee/operate' },
       items: [
-        'bee/operate/introduction',
         'bee/operate/bee-api',
         'bee/operate/run-a-gateway',
         'bee/operate/staking',

@@ -38,7 +38,7 @@ export default [
   { from: '/docs/bee/installation/hive', to: '/docs/bee/configure/hive' },
   { from: '/docs/bee/working-with-bee/bcrypt', to: '/docs/bee/configure/bcrypt' },
   { from: '/docs/develop/ultra-light-nodes', to: '/docs/bee/configure/ultra-light-nodes' },
-  { from: '/docs/bee/working-with-bee/introduction', to: '/docs/bee/operate/introduction' },
+  { from: '/docs/bee/working-with-bee/introduction', to: '/docs/bee/operate' },
   { from: '/docs/bee/working-with-bee/bee-api', to: '/docs/bee/operate/bee-api' },
   { from: '/docs/bee/working-with-bee/staking', to: '/docs/bee/operate/staking' },
   { from: '/docs/bee/working-with-bee/cashing-out', to: '/docs/bee/operate/cashing-out' },
