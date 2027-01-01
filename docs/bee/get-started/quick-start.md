@@ -124,13 +124,16 @@ It has synced its chunks when `Fully synced` under `Redistribution` is `true`.
 ## 4. Stake xBZZ (optional)
 
 Staking deposits xBZZ in the staking contract, so the node can play the redistribution game.
-Read [Staking](../operate/staking.md#minimum-deposit) before you stake: it gives the minimum deposit and the limited cases in which staked xBZZ can be withdrawn.
+The deposit is non-refundable.
+Read [Staking](../operate/staking.md#staking-overview) before you stake: it gives the minimum deposit and the limited cases in which staked xBZZ can be withdrawn.
 
 Stake 10 xBZZ:
 
 ```bash
-swarm-cli stake deposit --bzz 10
+swarm-cli stake deposit 10 --yes
 ```
+
+`--yes` confirms that you accept the non-refundable deposit; without it, swarm-cli exits without staking.
 
 Check the stake:
 
