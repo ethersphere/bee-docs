@@ -220,7 +220,9 @@ docker stop swarm-gateway
 docker rm swarm-gateway
 ```
 
-Recreate it **without** publishing port 80:
+Recreate it **without** publishing port 80.
+Caddy will forward all public requests to the gateway, including uploads.
+If you [restricted uploads](#7-optional-restrict-uploads-using-authentication) in Part 1, add the `AUTH_SECRET` and `SOFT_AUTH` lines to this command too, because the new container doesn't keep the old one's settings.
 
 ```bash
 docker run -d --restart unless-stopped \

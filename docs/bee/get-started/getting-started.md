@@ -7,7 +7,8 @@ description: Choose a Bee node type, check its requirements and pick an installa
 Running a Bee node means choosing a node type (full, light, or ultra-light), meeting the software, hardware, and network requirements, and picking an installation method. This guide covers each so you can choose the right setup.
 
 :::tip
-If you want to get a Bee node up and running ASAP, check out the [Quick Start](./quick-start.md) guide.
+To set up a full node step by step, follow the [Quick Start](./quick-start.md) guide.
+For a light node to build with, follow the [Develop Quickstart](../../develop/get-started/quickstart.md).
 :::
 
 ## Overview
