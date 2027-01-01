@@ -3,6 +3,49 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import redirects from './redirects.mjs';
 
+// Task-group folders in sidebar order. The llms files list each section's pages group by group in this order.
+const llmsSections = (section, label, groups) =>
+  Object.entries(groups).map(([group, name]) => ({
+    path: `docs/${section}/${group}`,
+    routeBasePath: `docs/${section}/${group}`,
+    label: `${label}: ${name}`,
+  }));
+const DEVELOP_SECTIONS = llmsSections('develop', 'Develop', {
+  introduction: 'Introduction',
+  'get-started': 'Get started',
+  'store-data': 'Store data',
+  websites: 'Host websites',
+  feeds: 'Updatable content',
+  messaging: 'Messaging',
+  'how-it-works': 'How it works',
+  reference: 'Reference',
+});
+const BEE_SECTIONS = llmsSections('bee', 'Bee Node', {
+  'get-started': 'Get started',
+  install: 'Install',
+  configure: 'Configure',
+  operate: 'Operate',
+  'how-it-works': 'How it works',
+  reference: 'Reference',
+  contribute: 'Contribute',
+});
+const DEVELOP_GROUPS = DEVELOP_SECTIONS.map(({ path }) => `${path}/**`);
+const BEE_GROUPS = BEE_SECTIONS.map(({ path }) => `${path}/**`);
+
+const LLMS_ROOT_CONTENT = `This is the documentation for [Swarm](https://www.ethswarm.org/) and its reference node implementation, [Bee](https://github.com/ethersphere/bee). It covers building on Swarm, running a Bee node, and using Swarm Desktop.
+
+- [Full documentation](https://docs.ethswarm.org/llms-full.txt): Every page of these docs in one file
+- [API & Development](https://docs.ethswarm.org/llms-api.txt): Every Develop page in one file, for agents building on Swarm
+- [Node Operations](https://docs.ethswarm.org/llms-node-ops.txt): Every Bee Node page in one file, for agents running nodes
+- [API Reference](https://docs.ethswarm.org/api/): Interactive OpenAPI documentation for all Bee endpoints
+- [OpenAPI spec (Swarm.yaml)](https://docs.ethswarm.org/openapi.yaml): Machine-readable API definition
+- [bee-js documentation](https://bee-js.ethswarm.org/): JavaScript/TypeScript SDK for Swarm
+- [The Book of Swarm](https://www.ethswarm.org/The-Book-of-Swarm.pdf): Comprehensive technical reference
+- [Swarm Whitepaper](https://www.ethswarm.org/swarm-whitepaper.pdf): Original design paper
+- [A2A Agent Card](https://docs.ethswarm.org/.well-known/agent-card.json): Machine-readable agent capabilities for A2A protocol discovery
+- [Swarm MCP Server](https://github.com/ethersphere/swarm-mcp): MCP server for AI agents to interact with Swarm programmatically
+- [Swarm Quickstart Skills](https://github.com/ethersphere/swarm-quickstart-skills): Interactive Claude Code skills for guided Swarm onboarding`;
+
 // Code block colours. The ethswarm.org design system has no syntax palette, so these are built
 // from its tokens (see src/css/custom.css): greens and greys, no orange (orange marks actions).
 const prismDark = {
@@ -35,7 +78,7 @@ const prismLight = {
 /** @type {import('@docusaurus/types').Config} */
 export default {
   title: 'Swarm Documentation',
-  tagline: 'Welcome to the Swarm',
+  tagline: 'Everything a server does, without a single off switch.',
   url: 'https://docs.ethswarm.org',
   baseUrl: '/', 
 
@@ -56,7 +99,7 @@ export default {
         type: 'application/openapi+yaml',
       },
     },
-    // Machine-readable pointer to the hand-curated llms.txt index (no standard rel yet;
+    // Machine-readable pointer to the generated llms.txt index (no standard rel yet;
     // rel="alternate" + text/plain is the least-surprising choice for AI-agent discovery).
     {
       tagName: 'link',
@@ -126,47 +169,32 @@ export default {
     [
       'docusaurus-plugin-llms',
       {
-        generateLLMsTxt: false,
+        generateLLMsTxt: true,
         generateLLMsFullTxt: true,
+        generateMarkdownFiles: true,
         title: 'Ethereum Swarm Documentation',
-        description: 'Swarm is a decentralised storage and communication system for a sovereign digital society.',
+        description: 'Swarm is a decentralized server — a network for hosting data and apps, publishing, and communicating without a single provider in control.',
+        rootContent: LLMS_ROOT_CONTENT,
+        docsDir: [
+          ...DEVELOP_SECTIONS,
+          ...BEE_SECTIONS,
+          { path: 'docs/desktop', routeBasePath: 'docs/desktop', label: 'Desktop' },
+        ],
         excludeImports: true,
         removeDuplicateHeadings: true,
         includeOrder: [
-          'docs/concepts/**',
-          'docs/bee/installation/**',
-          'docs/bee/working-with-bee/**',
-          'docs/bee/faq.*',
-          'docs/develop/**',
+          ...DEVELOP_GROUPS,
+          ...BEE_GROUPS,
           'docs/desktop/**',
-          'docs/references/**',
         ],
         customLLMFiles: [
           {
             filename: 'llms-api.txt',
             includePatterns: [
-              'docs/develop/upload-and-download.md',
-              'docs/develop/files.md',
-              'docs/develop/tools-and-features/buy-a-stamp-batch.md',
-              'docs/develop/tools-and-features/feeds.md',
-              'docs/develop/tools-and-features/pss.md',
-              'docs/develop/tools-and-features/gsoc.md',
-              'docs/develop/tools-and-features/chunk-types.md',
-              'docs/develop/tools-and-features/manifests.md',
-              'docs/develop/tools-and-features/pinning.md',
-              'docs/develop/tools-and-features/store-with-encryption.md',
-              'docs/develop/tools-and-features/erasure-coding.md',
-              'docs/develop/tools-and-features/bee-js.md',
-              'docs/develop/tools-and-features/gateway-proxy.md',
-              'docs/develop/access-control.md',
-              'docs/develop/dynamic-content.md',
-              'docs/develop/ultra-light-nodes.md',
-              'docs/develop/host-your-website.md',
-              'docs/develop/routing.md',
-              'docs/develop/multi-author-blog.md',
-              'docs/develop/resources-md.md',
-              'docs/bee/working-with-bee/bee-api.md',
+              'docs/develop/**',
             ],
+            orderPatterns: DEVELOP_GROUPS,
+            includeUnmatchedLast: true,
             fullContent: true,
             title: 'Swarm API & Development',
             description: 'API usage, uploads, downloads, stamps, feeds, chunks, and integration patterns — for agents building on Swarm.',
@@ -175,19 +203,10 @@ export default {
           {
             filename: 'llms-node-ops.txt',
             includePatterns: [
-              'docs/bee/installation/**',
-              'docs/bee/working-with-bee/configuration.md',
-              'docs/bee/working-with-bee/node-types.md',
-              'docs/bee/working-with-bee/monitoring.md',
-              'docs/bee/working-with-bee/staking.md',
-              'docs/bee/working-with-bee/cashing-out.md',
-              'docs/bee/working-with-bee/backups.md',
-              'docs/bee/working-with-bee/upgrade.md',
-              'docs/bee/working-with-bee/logs-and-files.md',
-              'docs/bee/working-with-bee/uninstalling-bee.md',
-              'docs/bee/working-with-bee/bcrypt.md',
-              'docs/bee/faq.md',
+              'docs/bee/**',
             ],
+            orderPatterns: BEE_GROUPS,
+            includeUnmatchedLast: true,
             fullContent: true,
             title: 'Swarm Node Operations',
             description: 'Installation, configuration, monitoring, staking, backups, and troubleshooting — for DevOps and sysadmin agents.',
@@ -195,6 +214,16 @@ export default {
           },
         ],
       }
+    ],
+    [
+      'docusaurus-plugin-copy-page-button',
+      {
+        enabledActions: ['copy', 'view'],
+        customStyles: {
+          button: { style: { borderRadius: 0 } },
+          dropdown: { style: { borderRadius: 0 } },
+        },
+      },
     ],
     [
       '@docusaurus/plugin-client-redirects',
@@ -246,77 +275,56 @@ export default {
       title: '',
       logo: { alt: 'Swarm', src: 'img/swarm-logo-on-light.svg', srcDark: 'img/swarm-logo-on-dark.svg' },
       items: [
-        { 
-          type: 'dropdown',
-          activeBasePath: 'concepts',
-          label: 'Concepts',
-          position: 'left',
-          className: 'inter',
-          items: [
-            { to: '/docs/concepts/introduction', label: 'Introduction' },
-            { to: '/docs/concepts/what-is-swarm', label: 'What is Swarm?' },
-            { to: '/docs/concepts/DISC/', label: 'DISC Storage' },
-            { to: '/docs/concepts/incentives/overview', label: 'Incentives' },
-            { to: '/docs/concepts/pss', label: 'PSS' },
-            { to: '/docs/concepts/access-control', label: 'Access Control' },
-          ]
-        },
         {
           type: 'dropdown',
-          activeBasePath: 'bee',
-          label: 'Bee Client',
-          position: 'left',
-          items: [
-            { to: '/docs/bee/installation/getting-started', label: 'Installation' },
-            { to: '/docs/bee/working-with-bee/introduction', label: 'Working With Bee' },
-            { to: '/docs/bee/bee-faq', label: 'Bee FAQ' },
-          ]
-        },
-        { 
-          type: 'dropdown',
-          activeBasePath: 'develop',
+          to: '/docs/develop/introduction',
+          activeBasePath: '/docs/develop/',
+          activeClassName: 'navbar__link--active',
           label: 'Develop',
           position: 'left',
           items: [
-            { to: '/docs/develop/introduction', label: 'Getting Started' },  
-            { to: '/docs/develop/introduction', label: 'Building on Swarm' },
-            { to: '/docs/develop/tools-and-features/introduction', label: 'Tools and Features' },
-            { to: '/docs/develop/contribute/introduction', label: 'Contribute to Bee Development' },
-          ]
+            { to: '/docs/develop/introduction', label: 'Introduction', activeBasePath: '/docs/develop/introduction' },
+            { to: '/docs/develop/get-started', label: 'Get started', activeBasePath: '/docs/develop/get-started' },
+            { to: '/docs/develop/store-data', label: 'Store data', activeBasePath: '/docs/develop/store-data' },
+            { to: '/docs/develop/websites', label: 'Host websites', activeBasePath: '/docs/develop/websites' },
+            { to: '/docs/develop/feeds', label: 'Updatable content', activeBasePath: '/docs/develop/feeds' },
+            { to: '/docs/develop/messaging', label: 'Messaging', activeBasePath: '/docs/develop/messaging' },
+            { to: '/docs/develop/how-it-works', label: 'How it works', activeBasePath: '/docs/develop/how-it-works' },
+            { to: '/docs/develop/reference', label: 'Reference', activeBasePath: '/docs/develop/reference' },
+          ],
         },
         {
           type: 'dropdown',
-          activeBasePath: 'desktop',
-          label: 'Desktop App',
+          to: '/docs/bee/get-started',
+          activeBasePath: '/docs/bee/',
+          activeClassName: 'navbar__link--active',
+          label: 'Bee Node',
+          position: 'left',
+          items: [
+            { to: '/docs/bee/get-started', label: 'Get started', activeBasePath: '/docs/bee/get-started' },
+            { to: '/docs/bee/install', label: 'Install', activeBasePath: '/docs/bee/install' },
+            { to: '/docs/bee/configure', label: 'Configure', activeBasePath: '/docs/bee/configure' },
+            { to: '/docs/bee/operate', label: 'Operate', activeBasePath: '/docs/bee/operate' },
+            { to: '/docs/bee/how-it-works', label: 'How it works', activeBasePath: '/docs/bee/how-it-works' },
+            { to: '/docs/bee/reference/bee-faq', label: 'FAQ', activeBasePath: '/docs/bee/reference' },
+            { to: '/docs/bee/contribute', label: 'Contribute', activeBasePath: '/docs/bee/contribute' },
+          ],
+        },
+        {
+          type: 'dropdown',
+          to: '/docs/desktop/introduction',
+          activeBasePath: '/docs/desktop/',
+          activeClassName: 'navbar__link--active',
+          label: 'Desktop',
           position: 'left',
           items: [
             { to: '/docs/desktop/introduction', label: 'Introduction' },
             { to: '/docs/desktop/install', label: 'Install' },
-            { to: '/docs/desktop/configuration', label: 'Configuration' },
-            { to: '/docs/desktop/access-content', label: 'Access Content' },
-            { to: '/docs/desktop/postage-stamps', label: 'Postage Stamps' },
-            { to: '/docs/desktop/upload-content', label: 'Upload Content' },
-            { to: '/docs/desktop/backup-restore', label: 'Backup and Restore' },
-            { to: '/docs/desktop/publish-a-website', label: 'Publish a Static Website' },
-            { to: '/docs/desktop/start-a-blog', label: 'Start a Blog' }
-          ]
+            { to: '/docs/desktop/upload-content', label: 'Upload content' },
+            { to: '/docs/desktop/publish-a-website', label: 'Publish a website' },
+          ],
         },
-        { 
-          type: 'dropdown',
-          activeBasePath: 'references',
-          label: 'References',
-          position: 'left',
-          items: [
-            { to: '/docs/references/smart-contracts', label: 'Smart Contracts' },
-            { to: '/docs/references/tokens', label: 'Tokens' },
-            { to: '/docs/references/community', label: 'Community' },
-            { to: '/docs/references/glossary', label: 'Glossary' },
-            { to: '/docs/references/fair-data-society', label: 'Fair Data Society' },
-            { to: '/docs/references/awesome-list', label: 'Awesome Swarm' },
-            { to: '/docs/references/faq', label: 'FAQ' },
-          ]
-        },
-        { to: '/api/', activeBasePath: '/api/', label: 'API Specification', position: 'left' },
+        { to: '/api/', label: 'API', position: 'left' },
         { href: 'https://github.com/ethersphere/bee', position: 'right', className: 'header-github-link', 'aria-label': 'GitHub repository' },
       ],
     },

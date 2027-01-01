@@ -11,7 +11,7 @@
 - [ ] Merged latest `master` and resolved conflicts
 - [ ] `npm run build` succeeds
 - [ ] Links checked (`npm run check:links`) where relevant
-- [ ] `static/llms.txt` updated if pages were added / renamed / deleted
+- [ ] New pages have a frontmatter `description` (it becomes their `llms.txt` entry)
 - [ ] Content follows [CODING.md](../CODING.md) conventions (`Swarm` vs `swarm`, ..)
 - [ ] Self-reviewed the diff
 - [ ] Commits are signed off (`git commit -s`)

@@ -28,7 +28,7 @@ npm run check:links -- --mode live --site-domain docs.ethswarm.org
 
 Node >=20, npm >=9.6 (see `.nvmrc` / `package.json` engines).
 
-There is **no test suite and no linter** — validation is the build, the OpenAPI spec and `llms.txt` validators (run in `prebuild`), and the link checker.
+There is **no test suite and no linter** — validation is the build, the OpenAPI spec and llms config validators (run in `prebuild`), and the link checker.
 
 ## Build pipeline gotchas
 
@@ -37,14 +37,19 @@ The `prebuild` npm hook runs automatically before `build` and does these things,
 2. `scripts/validate-openapi-spec.mjs` — checks every `$ref` in `static/openapi.yaml` resolves; **exits 1 and blocks the build** if not.
 3. Copies `static/.well-known/agent-card.json` → `static/.well-known/agent.json`.
 4. `scripts/fetch-awesome-swarm.mjs` and `scripts/fetch-cheatsheets.mjs` — fetch external content at build time.
-5. `scripts/validate-llms-txt.mjs` — validates `static/llms.txt` coverage (informational, **always exit 0**, never blocks the build).
+5. `scripts/validate-llms-txt.mjs` — checks that the `includePatterns` of the llms slices match files (informational, **always exit 0**, never blocks the build).
 
 `onBrokenLinks: 'warn'` — broken internal links warn rather than fail the build. Use the link checker to catch them.
 
 ## Architecture / where things live
 
-- **`docs/`** — all documentation content, grouped into top-level sections: `bee/`, `concepts/`, `desktop/`, `develop/`, `references/`. Page ordering and the sidebar tree are defined manually in **`sidebars.js`** (not auto-generated) — adding a doc file requires adding it to `sidebars.js`.
-- **`docusaurus.config.mjs`** — single source of site config: plugins, presets, redirects (`@docusaurus/plugin-client-redirects`), the OpenAPI integration (`redocusaurus`), and three `docusaurus-plugin-llms` slice configs (`llms-api.txt`, `llms-node-ops.txt`, etc.).
+- **`docs/`** — all documentation content, in three top-level sections: `develop/` (for builders), `bee/` (for node operators) and `desktop/` (Swarm Desktop).
+  Develop and Bee Node pages live in task-group folders, `docs/<section>/<group>/<page>`, and a page's URL is its folder path plus its `id` (frontmatter `id`, or the file name if there is none; for example `docs/develop/store-data/files.md` is served at `/docs/develop/store-data/files`).
+  Develop groups: `get-started`, `store-data`, `websites`, `feeds`, `messaging`, `how-it-works`, `reference`; Bee Node groups: `get-started`, `install`, `configure`, `operate`, `how-it-works`, `reference`, `contribute`.
+  Develop opens with an overview page, `docs/develop/introduction/index.md`, which links to the guides by goal; add new guides to its table.
+  Moving a page changes its URL, so add a redirect from the old URL in `redirects.mjs`.
+  Page ordering and the sidebar tree are defined manually in **`sidebars.js`** (not auto-generated) — adding a doc file requires adding it to `sidebars.js`.
+- **`docusaurus.config.mjs`** — single source of site config: plugins, presets, redirects (`@docusaurus/plugin-client-redirects`, with the redirect list in `redirects.mjs`), the OpenAPI integration (`redocusaurus`), and three `docusaurus-plugin-llms` slice configs (`llms-api.txt`, `llms-node-ops.txt`, etc.).
 - **`openapi/`** — `Swarm.yaml` + `SwarmCommon.yaml`. The API reference page is compiled from these at build time via redocusaurus. Kept in sync with the [OpenAPI specs in the Bee repo](https://github.com/ethersphere/bee/tree/master/openapi) by the `update-openapi` workflow (see below) — they are **not** edited by hand.
 - **`.github/workflows/`** — `build.yaml` (build on push/PR), `gh-pages.yaml` (deploy on `v*.*.*` tag push), and two Bee-sync workflows: `update-openapi.yaml` (daily; pulls openapi specs + bumps version strings from the latest stable Bee tag and opens a PR labelled `openapi-auto-update`) and `tag-on-openapi-merge.yaml` (tags the merge commit `vX.Y.Z` when that PR merges, triggering the deploy). Both need the `BOT_PAT` secret and fail loudly without it.
 - **`src/components/`** — interactive calculators embedded in docs via MDX (e.g. `AmountAndDepthCalc.js`, `RedundancyCalc.js`, `VolumeAndDurationCalc.js`). `src/config/globalVariables.js` holds shared constants.
@@ -53,9 +58,13 @@ The `prebuild` npm hook runs automatically before `build` and does these things,
 
 ## llms.txt (AI-agent docs)
 
-- `static/llms.txt` — **hand-curated** index of every doc page, one line each. Edit by hand when pages are added/renamed/deleted.
-- `/llms-full.txt` and the sliced variants — **auto-generated** at build time; do not hand-edit.
-- When the prebuild validator warns about a stale link or missing coverage, fix `static/llms.txt` (update the path or add a `- [Title](url): description` line in the right section). A few navigation-only landing pages are intentionally excluded — those warnings are expected.
+- `/llms.txt`, `/llms-full.txt` and the slices (`llms-api.txt`, `llms-node-ops.txt`) are **generated** by `docusaurus-plugin-llms` at build time; there is no source file to edit.
+- The same plugin writes a Markdown copy of each page at its URL plus `.md`, and `llms.txt` links to those copies.
+  The "Copy page" button comes from `docusaurus-plugin-copy-page-button`, which converts the rendered page in the browser; keep its `generateMarkdownRoutes` off so the two plugins don't both write `.md` files.
+- An `llms.txt` entry is its page's frontmatter `title` and `description`, so every new page needs a `description`.
+- The headings come from `DEVELOP_SECTIONS` and `BEE_SECTIONS` in `docusaurus.config.mjs`, in sidebar order; a new sidebar group must be added there.
+  Each section's `routeBasePath` must be its full route (`docs/<section>/<group>`), or pages that share a file name get each other's URLs.
+- `npm run check:links` reports `llms.txt` entries that lead nowhere and pages that aren't listed; both counts should be 0.
 
 ## Content conventions (from CODING.md)
 

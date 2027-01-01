@@ -132,7 +132,7 @@ npm run build > "$R/build.log" 2>&1; echo "build exit $?"
 
 - `--allow-git=all` is needed on npm 12 for the `github:` dependency `plugin-image-zoom`.
 - npm 12 blocking install scripts for core-js, esbuild, or fsevents is expected and not a failure.
-- Use `npm run build`, not `build:quiet`: `build:quiet` skips the `prebuild` hook and fails on the missing `references/awesome-list` doc.
+- Use `npm run build`, not `build:quiet`: `build:quiet` skips the `prebuild` hook and fails on the missing `develop/reference/awesome-list` doc.
 - Both exits must be 0, and `build.log` must contain `[SUCCESS] Generated static files in "build"`.
 
 Compare warnings against the CI build of the commit the PR is based on (`$BASE` from step 3), falling back to master's latest successful build:
@@ -147,7 +147,7 @@ comm -13 "$R/master-warn.txt" "$R/pr-warn.txt"
 ```
 
 Lines that only appear locally are new warnings.
-The `⚠` pattern catches the per-page `Missing from llms.txt` lines, so a change in which pages are missing shows up even when the count is the same.
+The `⚠` pattern catches the llms slice patterns that match no files.
 CI-only lines (`##[warning]Node.js 20 is deprecated`, git hints) appear only on the master side and are ignored by `comm -13`.
 Ignore Node `DeprecationWarning` lines and `npm warn` lines that come from a different local Node or npm version, and say so in the notes.
 Anything else new, especially `[WARNING]` broken links or llms.txt warnings, is a flag.
@@ -167,9 +167,9 @@ For those, and for anything else not in the table, record "no rendered feature a
 |---|---|
 | `redocusaurus`, `redoc`, `@redocly/*`, `styled-components` | `/api/` renders the endpoint list |
 | `@docsearch/js`, `@docusaurus/theme-search-algolia` | search box opens and returns results (swizzled `src/theme/SearchBar`) |
-| `@docusaurus/theme-mermaid`, `mermaid` | diagrams render on `/docs/develop/contribute/protocols` |
-| `katex`, `rehype-katex`, `remark-math` | formulas render on `/docs/concepts/incentives/postage-stamps` |
-| `react`, `react-dom`, `@docusaurus/*` | calculators work on `/docs/develop/tools-and-features/buy-a-stamp-batch` |
+| `@docusaurus/theme-mermaid`, `mermaid` | diagrams render on `/docs/bee/contribute/protocols` |
+| `katex`, `rehype-katex`, `remark-math` | formulas render on `/docs/develop/how-it-works/postage-stamps` |
+| `react`, `react-dom`, `@docusaurus/*` | calculators work on `/docs/develop/store-data/buy-a-stamp-batch` |
 
 Get the preview URL from the Netlify comment:
 

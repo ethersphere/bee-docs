@@ -1,36 +1,4 @@
 module.exports = {
-  concepts: [
-    'concepts/introduction',
-    'concepts/what-is-swarm',
-    {
-      type: 'category',
-      label: 'DISC Storage',
-      items: [
-        'concepts/DISC/disc',
-        'concepts/DISC/kademlia',
-        'concepts/DISC/neighborhoods',
-        'concepts/DISC/erasure-coding',
-      ],
-      collapsed: false
-    },
-    {
-      type: 'category',
-      label: 'Incentives',
-      items: [
-        'concepts/incentives/overview',
-        'concepts/incentives/redistribution-game',
-        'concepts/incentives/postage-stamps',
-        'concepts/incentives/bandwidth-incentives',
-        'concepts/incentives/price-oracle',
-        
-      ],
-      collapsed: false
-    },
-    'concepts/pss',
-    'concepts/access-control',
-    
-   
-  ],
   desktop: [
     'desktop/introduction',
     'desktop/install',
@@ -45,103 +13,188 @@ module.exports = {
   bee: [
     {
       type: 'category',
-      label: 'Installation',
+      label: 'Get started',
+      link: { type: 'generated-index', slug: '/bee/get-started' },
       items: [
-        'bee/installation/getting-started',
-        'bee/installation/quick-start',
-        'bee/installation/shell-script-install',
-        'bee/installation/docker',
-        'bee/installation/package-manager-install',
-        'bee/installation/build-from-source',
-        'bee/installation/set-target-neighborhood',
-        'bee/installation/hive',
-        'bee/installation/connectivity',
-        'bee/installation/fund-your-node',
+        'bee/get-started/getting-started',
+        'bee/get-started/quick-start',
+        'bee/get-started/node-types',
+        'bee/get-started/fund-your-node',
       ],
       collapsed: false
     },
     {
       type: 'category',
-      label: 'Working With Bee',
+      label: 'Install',
+      link: { type: 'generated-index', slug: '/bee/install' },
       items: [
-        'bee/working-with-bee/introduction',
-        'bee/working-with-bee/configuration',
-        'bee/working-with-bee/node-types',
-        'bee/working-with-bee/bee-api',
-        'bee/working-with-bee/logs-and-files',
-        'bee/working-with-bee/swarm-cli',
-        'bee/working-with-bee/staking',
-        'bee/working-with-bee/cashing-out',
-        'bee/working-with-bee/monitoring',
-        'bee/working-with-bee/backups',
-        'bee/working-with-bee/upgrading-bee',
-        'bee/working-with-bee/uninstalling-bee',
-        
+        'bee/install/shell-script-install',
+        'bee/install/docker',
+        'bee/install/package-manager-install',
+        'bee/install/build-from-source',
+        { type: 'ref', id: 'develop/get-started/ai-agent-skills' },
       ],
       collapsed: false
     },
-    'bee/bee-faq',
-  ],
-  develop: [
     {
       type: 'category',
-      label: 'Develop',
+      label: 'Configure',
+      link: { type: 'generated-index', slug: '/bee/configure' },
       items: [
-        'develop/introduction',
-        'develop/upload-and-download',
-        'develop/host-your-website',
-        'develop/files',
-        'develop/routing',
-        'develop/gateway-proxy',
-        'develop/dynamic-content',
-        'develop/multi-author-blog',
-        'develop/act',
-        'develop/resources',
+        'bee/configure/configuration',
+        'bee/configure/connectivity',
+        'bee/configure/set-target-neighborhood',
+        'bee/configure/hive',
+        'bee/configure/bcrypt',
+        'bee/configure/ultra-light-nodes',
       ],
       collapsed: false
     },
-
     {
       type: 'category',
-      label: 'Tools and Features',
+      label: 'Operate',
+      link: { type: 'generated-index', slug: '/bee/operate' },
       items: [
-        'develop/tools-and-features/introduction',
-        'develop/tools-and-features/ai-agent-skills',
-        'develop/tools-and-features/cheatsheets',
-        'develop/tools-and-features/buy-a-stamp-batch',
-        'develop/tools-and-features/bee-js',
-        'develop/tools-and-features/gateway-proxy',
-        'develop/tools-and-features/chunk-types',
-        'develop/tools-and-features/feeds',
-        'develop/tools-and-features/manifests',
-        'develop/tools-and-features/pss',
-        'develop/tools-and-features/gsoc',
-        'develop/tools-and-features/pinning',
-        'develop/tools-and-features/erasure-coding',
-        'develop/tools-and-features/store-with-encryption',
-        'develop/tools-and-features/bee-dev-mode',
-        'develop/tools-and-features/starting-a-test-network',
+        'bee/operate/bee-api',
+        'bee/operate/run-a-gateway',
+        'bee/operate/staking',
+        'bee/operate/cashing-out',
+        'bee/operate/monitoring',
+        'bee/operate/logs-and-files',
+        'bee/operate/backups',
+        'bee/operate/upgrading-bee',
+        'bee/operate/uninstalling-bee',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'How it works',
+      link: { type: 'generated-index', slug: '/bee/how-it-works' },
+      items: [
+        'bee/how-it-works/kademlia',
+        'bee/how-it-works/neighborhoods',
+        'bee/how-it-works/incentives',
+        'bee/how-it-works/redistribution-game',
+        'bee/how-it-works/bandwidth-incentives',
+        'bee/how-it-works/price-oracle',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Reference',
+      link: { type: 'generated-index', slug: '/bee/reference' },
+      items: [
+        'bee/reference/bee-faq',
+        'bee/reference/general-faq',
+        'bee/reference/glossary',
+        'bee/reference/tokens',
+        'bee/reference/smart-contracts',
       ],
       collapsed: false
     },
     {
       type: 'category',
       label: 'Contribute',
+      link: { type: 'generated-index', slug: '/bee/contribute' },
       items: [
-        'develop/contribute/introduction',
-        'develop/contribute/protocols',
+        'bee/contribute/introduction',
+        'bee/contribute/protocols',
       ],
       collapsed: false
     },
-
   ],
-  References: [
-    'references/smart-contracts',
-    'references/tokens',
-    'references/glossary',
-    'references/community',
-    'references/fair-data-society',
-    'references/faq',
-    'references/awesome-list',
-     ],
+  develop: [
+    'develop/introduction/index',
+    {
+      type: 'category',
+      label: 'Get started',
+      link: { type: 'generated-index', slug: '/develop/get-started' },
+      items: [
+        'develop/get-started/quickstart',
+        'develop/get-started/choose-a-tool',
+        'develop/get-started/ai-agent-skills',
+        'develop/get-started/local-development',
+        'develop/get-started/starting-a-test-network',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Store data',
+      link: { type: 'generated-index', slug: '/develop/store-data' },
+      items: [
+        'develop/store-data/upload-and-download',
+        'develop/store-data/files',
+        'develop/store-data/buy-a-stamp-batch',
+        'develop/store-data/store-with-encryption',
+        'develop/store-data/act',
+        'develop/store-data/pinning',
+        'develop/store-data/erasure-coding',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Host websites',
+      link: { type: 'generated-index', slug: '/develop/websites' },
+      items: [
+        'develop/websites/host-your-website',
+        'develop/websites/routing',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Updatable content',
+      link: { type: 'generated-index', slug: '/develop/feeds' },
+      items: [
+        'develop/feeds/dynamic-content',
+        'develop/feeds/multi-author-blog',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Messaging',
+      link: { type: 'generated-index', slug: '/develop/messaging' },
+      items: [
+        'develop/messaging/pss',
+        'develop/messaging/gsoc',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'How it works',
+      link: { type: 'generated-index', slug: '/develop/how-it-works' },
+      items: [
+        'develop/how-it-works/what-is-swarm',
+        'develop/how-it-works/disc',
+        'develop/how-it-works/chunk-types',
+        'develop/how-it-works/manifests',
+        'develop/how-it-works/feeds',
+        'develop/how-it-works/postage-stamps',
+        'develop/how-it-works/erasure-coding',
+        'develop/how-it-works/pss',
+        'develop/how-it-works/access-control',
+      ],
+      collapsed: false
+    },
+    {
+      type: 'category',
+      label: 'Reference',
+      link: { type: 'generated-index', slug: '/develop/reference' },
+      items: [
+        'develop/reference/swarm-cli',
+        'develop/reference/cheatsheets',
+        'develop/reference/resources',
+        'develop/reference/community',
+        'develop/reference/awesome-list',
+        'develop/reference/fair-data-society',
+      ],
+      collapsed: false
+    },
+  ],
 };

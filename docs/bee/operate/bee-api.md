@@ -1,0 +1,600 @@
+---
+title: Bee API
+id: bee-api
+description: Query a running Bee node over its HTTP API, and check its status, peers and storage.
+---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+The Bee HTTP API is the primary interface to a running Bee node. API-endpoints can be queried using familiar HTTP requests, and will respond with semantically accurate [HTTP status and error codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) as well as data payloads in [JSON](https://www.json.org/json-en.html) format where appropriate.
+
+The Bee API provides full access to all core functionalities of a Bee node, including uploading, downloading, staking, postage stamp batch purchasing and management, and node monitoring. By default, it runs on port `:1633`.
+
+:::danger
+Make sure that your api-addr (default 1633) is never exposed to the internet. If you do not have a firewall or other security measures in place, manually setting your Bee API address from the default `1633` to `127.0.0.1:1633` is strongly recommended to prevent unauthorized access.
+
+You may also consider running a [gateway](run-a-gateway.md) in front of your node to protect its API endpoint.
+:::
+
+Detailed information about Bee API endpoints can be found in the [API reference docs](/api/).
+
+## Interacting With the API
+
+You can interact with the Bee API using standard HTTP requests, allowing you to programmatically access all of your Bee node's various functions such as [purchasing stamp batches](../../develop/store-data/buy-a-stamp-batch.md), [uploading and downloading](../../develop/store-data/upload-and-download.md), [staking](./staking.md), and more.
+
+### Alternatives for Working with the API
+
+For developers, the [Bee JS library](../../develop/get-started/choose-a-tool.md) offers a more convenient way to interact with the API in a NodeJS environment.
+
+For many other common use cases, you may prefer to make use of the [Swarm CLI](../../develop/reference/swarm-cli.md) tool, as it offers a convenient command line based interface for interacting with your node's API.
+
+## Exploring Node Status
+
+After installing and starting up your node, we can begin to understand the node's status by interacting with the API.
+
+For example, to determine how many nodes your Bee node is currently connected to, run:
+
+```bash
+curl -s http://localhost:1633/peers | jq '.peers | length'
+```
+
+```
+23
+```
+
+Great! We can see that we are currently connected with 23 other nodes!
+
+:::info
+Here we are using the `jq` command line utility to count the amount of objects in the `peers` array in the JSON response we have received from our API, learn more about how to install and use `jq` [here](https://jqlang.org/).
+:::
+
+Let's review a handful of endpoints which will provide you with important information relevant to detecting and diagnosing problems with your nodes.
+
+### _/status_
+
+The `/status` endpoint returns a quick summary of some important metrics for your node.
+
+```bash
+curl -s  http://localhost:1633/status | jq
+```
+
+```json
+{
+  "overlay": "1e2054bec3e681aeb0b365a1f9a574a03782176bd3ec0bcf810ebcaf551e4070",
+  "proximity": 256,
+  "beeMode": "full",
+  "reserveSize": 3215597,
+  "reserveSizeWithinRadius": 3215806,
+  "pullsyncRate": 1.5622222222222222,
+  "storageRadius": 10,
+  "connectedPeers": 89,
+  "neighborhoodSize": 12,
+  "batchCommitment": 11615207424,
+  "isReachable": true,
+  "lastSyncedBlock": 41786200,
+  "committedDepth": 10,
+  "isWarmingUp": false
+}
+```
+
+- `"overlay"` - Your node's overlay address.
+- `"proximity"` - The proximity order (PO), representing how closely related this node is to your own node in Swarm's Kademlia network.
+- `"beeMode"` - The mode of your node, can be `"full"`, `"light"`, or `"ultraLight"`.
+- `"reserveSize"` - The number of chunks your node is currently storing in its reserve. This value should be roughly similar across nodes in the network. It should be identical for nodes within the same neighborhood.
+- `"reserveSizeWithinRadius"` - The number of chunks your node is currently storing which fall within its storage radius.
+- `"pullsyncRate"` - The rate at which your node is currently syncing chunks from other nodes in the network. It counts only chunks within the node's storage radius.
+- `"storageRadius"` - The storage radius (radius of responsibility ) is the proximity order of chunks for which your node is responsible for storing. It should generally match the radius shown on [Swarmscan](https://swarmscan.io/neighborhoods).
+- `"connectedPeers"` - The number of peers your node is connected to.
+- `"neighborhoodSize"` - The number of total neighbors in your neighborhood, not including your own node. The more nodes in your neighborhood, the lower your chance of winning rewards as a staking node.
+- `"batchCommitment"` - The total number of chunks which would be stored on the Swarm network if 100% of all postage batches were fully utilised.
+- `"isReachable"` - Whether or not your node is reachable on the p2p API by other nodes on the Swarm network (port 1634 by default).
+- `"lastSyncedBlock"` - The last block number from the connected blockchain that your node has synced up to.
+- `"committedDepth"` - The storage depth currently committed by your node, which defines how much of your reserve is actually being used to store chunks. Is equal to `"storageRadius"` plus the [doubling factor](./staking.md#reserve-doubling) specified in the `reserve-capacity-doubling` option (which is zero by default).
+- `"isWarmingUp"` - Indicates whether your node is still in the warm-up phase (building up its reserve and syncing with the network) or has reached normal operation.
+
+### _/status/peers_
+
+The `/status/peers` endpoint returns information about all the peers of the node making the request. The type of the object returned is the same as that returned from the `/status` endpoint. This endpoint is useful for diagnosing syncing / availability issues with your node.
+
+The list is sorted by Kademlia proximity, not geographical distance. Nodes with lower PO values are further away, while higher PO values indicate closer neighbors. The most distant nodes with PO (proximity order) of zero are at the top of the list and the closest nodes with higher POs at the bottom of the list. The nodes at the bottom of the list with a PO equal or greater than the storage depth make up the nodes in your own node's neighborhood. It's possible that not all nodes in your neighborhood will appear in this list each time you call the endpoint if the connection between your nodes and the rest of the nodes in the neighborhood is not stable.
+
+Here are the last few entries:
+
+```bash
+ curl -s http://localhost:1633/status/peers | jq
+```
+
+```json
+ ...
+  {
+      "overlay": "1e1547d0d629469ff0d8fd2cbb6435df8fd913f2e948f177d733356d784b7ea4",
+      "proximity": 10,
+      "beeMode": "full",
+      "reserveSize": 3217677,
+      "reserveSizeWithinRadius": 3215613,
+      "pullsyncRate": 0,
+      "storageRadius": 10,
+      "connectedPeers": 153,
+      "neighborhoodSize": 12,
+      "batchCommitment": 11615207424,
+      "isReachable": true,
+      "lastSyncedBlock": 41786375,
+      "committedDepth": 10,
+      "isWarmingUp": false
+    },
+    {
+      "overlay": "1e09531ee3d8031b130b1c7d530dac26f57d2b9cfd368a979ef227331deb2ae5",
+      "proximity": 10,
+      "beeMode": "full",
+      "reserveSize": 3215934,
+      "reserveSizeWithinRadius": 3215613,
+      "pullsyncRate": 0,
+      "storageRadius": 10,
+      "connectedPeers": 166,
+      "neighborhoodSize": 12,
+      "batchCommitment": 11615207424,
+      "isReachable": true,
+      "lastSyncedBlock": 41786375,
+      "committedDepth": 10,
+      "isWarmingUp": false
+    },
+    {
+      "overlay": "1e1ad7975d88430b8ede359ca231e73aaffaeefe35d6f32e709ff37dc3028eaa",
+      "proximity": 10,
+      "beeMode": "full",
+      "reserveSize": 3215364,
+      "reserveSizeWithinRadius": 3215344,
+      "pullsyncRate": 0,
+      "storageRadius": 10,
+      "connectedPeers": 150,
+      "neighborhoodSize": 12,
+      "batchCommitment": 11614158848,
+      "isReachable": true,
+      "lastSyncedBlock": 41786375,
+      "committedDepth": 10,
+      "isWarmingUp": false
+    },
+    {
+      "overlay": "1e30c8fe93339f8637a339b5d4d85ec42731a193be8987c6457f4ea72c93cfb7",
+      "proximity": 11,
+      "beeMode": "full",
+      "reserveSize": 3218783,
+      "reserveSizeWithinRadius": 3215613,
+      "pullsyncRate": 0,
+      "storageRadius": 10,
+      "connectedPeers": 165,
+      "neighborhoodSize": 12,
+      "batchCommitment": 11615207424,
+      "isReachable": true,
+      "lastSyncedBlock": 41786375,
+      "committedDepth": 10,
+      "isWarmingUp": false
+    },
+    {
+      "overlay": "1e3c168d12e0f590640454c01e2825522ca60eb0a1c7dfaac9da2329e9d87300",
+      "proximity": 11,
+      "beeMode": "full",
+      "reserveSize": 3215635,
+      "reserveSizeWithinRadius": 3215613,
+      "pullsyncRate": 0,
+      "storageRadius": 10,
+      "connectedPeers": 169,
+      "neighborhoodSize": 12,
+      "batchCommitment": 11615207424,
+      "isReachable": true,
+      "lastSyncedBlock": 41786375,
+      "committedDepth": 10,
+      "isWarmingUp": false
+    },
+    {
+      "overlay": "1e3f2e9b0f6d45aa1fd710e7fca4a7890d2cbde829cd2722674ab120544e3772",
+      "proximity": 11,
+      "beeMode": "full",
+      "reserveSize": 3215645,
+      "reserveSizeWithinRadius": 3215613,
+      "pullsyncRate": 0,
+      "storageRadius": 10,
+      "connectedPeers": 163,
+      "neighborhoodSize": 12,
+      "batchCommitment": 11615207424,
+      "isReachable": true,
+      "lastSyncedBlock": 41786375,
+      "committedDepth": 10,
+      "isWarmingUp": false
+    },
+    {
+      "overlay": "1e288371f2e3c3325c1a3af5008d7c81fa4ab1d176e1c6bbb3f9ace4655dc05d",
+      "proximity": 12,
+      "beeMode": "full",
+      "reserveSize": 3215644,
+      "reserveSizeWithinRadius": 3215613,
+      "pullsyncRate": 0,
+      "storageRadius": 10,
+      "connectedPeers": 165,
+      "neighborhoodSize": 12,
+      "batchCommitment": 11615207424,
+      "isReachable": true,
+      "lastSyncedBlock": 41786375,
+      "committedDepth": 10,
+      "isWarmingUp": false
+    },
+    {
+      "overlay": "1e2c2b11a118a0be240af19421a8a323610869247625fa28a7590d765a21c566",
+      "proximity": 12,
+      "beeMode": "full",
+      "reserveSize": 3215633,
+      "reserveSizeWithinRadius": 3215613,
+      "pullsyncRate": 0,
+      "storageRadius": 10,
+      "connectedPeers": 172,
+      "neighborhoodSize": 12,
+      "batchCommitment": 11615207424,
+      "isReachable": true,
+      "lastSyncedBlock": 41786370,
+      "committedDepth": 10,
+      "isWarmingUp": false
+    },
+    {
+      "overlay": "1e20ef01ddab9112a9a26618d901c761f20d8bcb8328c143ab13e9846be9ad82",
+      "proximity": 16,
+      "beeMode": "full",
+      "reserveSize": 3215652,
+      "reserveSizeWithinRadius": 3215613,
+      "pullsyncRate": 0,
+      "storageRadius": 10,
+      "connectedPeers": 164,
+      "neighborhoodSize": 12,
+      "batchCommitment": 11615207424,
+      "isReachable": true,
+      "lastSyncedBlock": 41786375,
+      "committedDepth": 10,
+      "isWarmingUp": false
+    }
+  ]
+}
+```
+
+And we can compare these entries to our own node's `/status` results for diagnostic purposes:
+
+```bash
+ curl -s http://localhost:1633/status | jq
+```
+
+```json
+{
+  "overlay": "1e2054bec3e681aeb0b365a1f9a574a03782176bd3ec0bcf810ebcaf551e4070",
+  "proximity": 256,
+  "beeMode": "full",
+  "reserveSize": 3215597,
+  "reserveSizeWithinRadius": 3215806,
+  "pullsyncRate": 1.5622222222222222,
+  "storageRadius": 10,
+  "connectedPeers": 89,
+  "neighborhoodSize": 12,
+  "batchCommitment": 11615207424,
+  "isReachable": true,
+  "lastSyncedBlock": 41786200,
+  "committedDepth": 10,
+  "isWarmingUp": false
+}
+```
+
+From the results we can see that our node's neighborhood size and batch commitment are generally in line with other nodes in the same neighborhood. Any significant discrepancy may indicate a problem with your node.
+
+### _/redistributionstate_
+
+This endpoint provides an overview of values related to storage fee redistribution game (in other words, staking rewards). You can use this endpoint to check whether or not your node is participating properly in the redistribution game.
+
+```bash
+curl -s http://localhost:1633/redistributionstate | jq
+```
+
+```json
+{
+  "minimumGasFunds": "11080889201250000",
+  "hasSufficientFunds": true,
+  "isFrozen": false,
+  "isFullySynced": true,
+  "phase": "claim",
+  "round": 212859,
+  "lastWonRound": 207391,
+  "lastPlayedRound": 210941,
+  "lastFrozenRound": 210942,
+  "lastSelectedRound": 212553,
+  "lastSampleDuration": 491687776653,
+  "block": 32354719,
+  "reward": "1804537795127017472",
+  "fees": "592679945236926714",
+  "isHealthy": true,
+  "enabled": true,
+  "hasCommittedThisRound": false,
+  "hasRevealedThisRound": false
+}
+```
+
+* `"minimumGasFunds"` - The minimum required xDAI denominated in wei (1 xDAI = 10^18 wei) required for a node to participate in the redistribution game.
+* `"hasSufficientFunds"` - Whether your node has at least the `"minimumGasFunds"` amount of xDAI.
+* `"isFrozen"` - Indicates if your node is frozen, which may occur for [several reasons](./staking.md#diagnosing-freezing-issues).
+* `"isFullySynced"` - Whether your node has fully synced all the chunks in its `"storageRadius"` (the value returned from the `/reservestate` endpoint.)
+* `"phase"` - The current phase of the redistribution game (this does not indicate whether or not your node is participating in the current phase).
+* `"round"` - The current number of the round of the redistribution game.
+* `"lastWonRound"` - The last round number in which your node won the redistribution game.
+* `"lastPlayedRound"` - The last round number in which your node participating in the redistribution game. If this number matches the number of the current round shown in `"round"`, then your node is participating in the current round.
+* `"lastFrozenRound"` - The last round in which your node was frozen.
+* `"lastSelectedRound"` - The last round in which your node's neighborhood was selected. Note that it is possible for your node's neighborhood to be selected without your node playing in the redistribution game. This may potentially indicate your node's hardware is not sufficient to calculate the commitment hash fast enough. See [section on the `/rchash` endpoint](#rchash) for more information.
+* `"lastSampleDuration"` - The time it took for your node to calculate the sample commitment hash in nanoseconds.
+* `"block"` - current Gnosis block number
+* `"reward"` - The total all-time reward in PLUR earned by your node.
+* `"fees"` - The total amount in fees paid by your node denominated in xDAI wei.
+* `"isHealthy"` - a check of whether your node’s storage radius is the same as the most common radius from among its peer nodes
+* `"enabled"` - Whether your node will commit in new rounds of the redistribution game. You can pause and resume participation with a `PATCH` request to this endpoint (see [Pause Redistribution Participation](./staking.md#pause-redistribution-participation)).
+* `"hasCommittedThisRound"` - Whether your node has committed in the current round. If this is `false`, you can shut down your node without the risk of being frozen.
+* `"hasRevealedThisRound"` - Whether your node has revealed in the current round. After your node commits, it must reveal before it's safe to shut down.
+
+### _/reservestate_
+
+This endpoint shows key information about the reserve state of your node. You can use it to identify problems with your node related to its reserve (whether it is syncing chunks properly into its reserve for example).
+
+```bash
+curl -s  http://localhost:1633/reservestate | jq
+```
+```json
+{
+  "radius": 15,
+  "storageRadius": 10,
+  "commitment": 134121783296,
+  "reserveCapacityDoubling": 0
+}
+```
+
+Let's take a look at each of these values:
+* `"radius"` - Represents the maximum storage radius assuming all postage stamp batches are fully utilized.
+* `"storageRadius"` - The radius of responsibility - the proximity order of chunks for which your node is responsible for storing. It should generally match the radius shown on [Swarmscan](https://swarmscan.io/neighborhoods).
+* `"commitment"` - The total number of chunks which would be stored on the Swarm network if 100% of all postage batches were fully utilised.
+* `"reserveCapacityDoubling"` - Indicates whether your node is currently using the reserve doubling mechanism. See [Reserve Doubling](./staking.md#reserve-doubling) for details.
+
+### _/chainstate_
+
+This endpoint relates to your node's interactions with the Swarm Smart contracts on the Gnosis Chain.
+
+```bash
+  curl -s http://localhost:1633/chainstate | jq
+
+{
+  "chainTip": 41786513,
+  "block": 41786505,
+  "totalAmount": "293796491451",
+  "currentPrice": "56774"
+}
+```
+* `"chainTip"` - The latest Gnosis Chain block number. Should be as high as or almost as high as the block number shown at [GnosisScan](https://gnosisscan.io/).
+* `"block"` -  The latest block your node has fully synced from Gnosis Chain. If significantly behind `"chainTip"`, your node may still be catching up. Should be very close to `"chainTip"` if your node has already been operating for a while.
+* `"totalAmount"` - Cumulative value of all prices per chunk in PLUR for each block.
+* `"currentPrice"` - The price in PLUR to store a single chunk for each Gnosis Chain block.
+
+### _/topology_
+
+This endpoint allows you to explore the topology of your node within the Kademlia network. The results are split into 32 bins from bin_0 to bin_32. Each bin represents the nodes in the same neighborhood as your node at each proximity order from PO 0 to PO 32.
+
+As the output of this file can be very large, we save it to the `topology.json` file for easier inspection:
+
+```bash
+  curl -s http://localhost:1633/topology | jq '.' > topology.json
+```
+We open the file in vim for inspection:
+```bash
+vim topology.json
+```
+
+The `/topology` endpoint provides insights into how your node is positioned within the Swarm network. The response starts with global network statistics, followed by detailed bin-by-bin peer connections (for 32 bins). Lets first look at the global stats:
+
+```json
+  "baseAddr": "da7e5cc3ed9a46b6e7491d3bf738535d98112641380cbed2e9ddfe4cf4fc01c4",
+  "population": 20514,
+  "connected": 176,
+  "timestamp": "2024-02-08T20:57:03.815537925Z",
+  "nnLowWatermark": 3,
+  "depth": 10,
+  "reachability": "Public",
+  "networkAvailability": "Available",
+    ...
+```
+
+- `"baseAddr"` - Your node's overlay address.
+- `"population"` - The total number of nodes your node has collected information about. This number should be around ####. If it is far higher or lower it likely indicates a problem.
+- `"connected"` - The total number of nodes your node is currently connected to.
+- `"timestamp"` - The time at which this topology snapshot was taken.
+- `"nnLowWatermark"` - ???
+- `"depth"` -
+- `"reachability"`
+- `"networkAvailability"`
+  After the first section are 32 sections, one for each bin. At the front of each of these sections is a summary of information about the respective bin followed two list, one of disconnected peers and the other of connected peers. Let's take a look at bin_10 as an example:
+
+```json
+...
+  "bin_10": {
+      "population": 3, // The total number of peers in this bin including both connected and disconnected peers.
+      "connected": 2, // Number of connected peers
+      "disconnectedPeers": [ //List of all disconnected peers
+        {
+          "address": "3e06e4667260c761f1b6a8539a99621c1af1f945e97667376c13b5f84984bcbc",
+          "metrics": {
+            "lastSeenTimestamp": 1707426772,
+            "sessionConnectionRetry": 2,
+            "connectionTotalDuration": 104619,
+            "sessionConnectionDuration": 72,
+            "sessionConnectionDirection": "outbound",
+            "latencyEWMA": 849,
+            "reachability": "Public",
+            "healthy": true
+          }
+        }
+      ],
+      "connectedPeers": [ // List of all connected peers
+        {
+          "address": "3e09deca28d24a4c6dab9350dd0fb27a2333f03120b9f92f0ac0fd245707c9e3",
+          "metrics": {
+            "lastSeenTimestamp": 1707426766,
+            "sessionConnectionRetry": 2,
+            "connectionTotalDuration": 105059,
+            "sessionConnectionDuration": 33,
+            "sessionConnectionDirection": "outbound",
+            "latencyEWMA": 899,
+            "reachability": "Public",
+            "healthy": true
+          }
+        },
+        {
+          "address": "3e1cdf7b1072fcde264c75f70635b9c1e9c1623eab2de55a0380f17b07751955",
+          "metrics": {
+            "lastSeenTimestamp": 1707426741,
+            "sessionConnectionRetry": 1,
+            "connectionTotalDuration": 109216,
+            "sessionConnectionDuration": 59,
+            "sessionConnectionDirection": "outbound",
+            "latencyEWMA": 948,
+            "reachability": "Public",
+            "healthy": true
+          }
+        }
+      ]
+    },
+```
+
+### _/node_
+
+This endpoint returns info about options related to your node type and also displays your current node type.
+
+```bash
+curl -s http://localhost:1633/node | jq
+```
+```json
+{
+  "beeMode": "full",
+  "chequebookEnabled": true,
+  "swapEnabled": true
+}
+```
+* `"beeMode"` - The mode of your node, can be `"full"`, `"light"`, or `"ultraLight"`.
+* `"chequebookEnabled"` - Whether or not your node's `chequebook-enable` option is set to `true`.
+* `"swapEnabled"` - Whether or not your node's `swap-enable` option is set to `true`.
+
+If your node is not operating in the correct mode, this can help you to diagnose whether you have set your options correctly.
+
+### _/rchash_
+
+Calling the `/rchash` endpoint triggers the generation of a reserve commitment hash, which is used in the [redistribution game](/docs/bee/how-it-works/redistribution-game), and will report the amount of time it took to generate the hash. 
+This is useful for getting a performance benchmark to ensure that your node's processor and disk are fast enough.
+
+<Tabs
+defaultValue="swarm-cli"
+values={[
+{label: 'Swarm CLI', value: 'swarm-cli'},
+{label: 'API', value: 'api'},
+]}>
+<TabItem value="swarm-cli">
+
+The [`swarm-cli`](../../develop/reference/swarm-cli.md) command doesn't require arguments.
+It reads the node's overlay address and committed depth, and derives the anchor and depth parameters from them.
+
+```bash
+swarm-cli utility rchash
+```
+
+Pass `--depth` to benchmark against a depth other than the node's current one.
+
+The command gives as a result the time it took to generate the reserve commitment hash. 
+
+```bash
+Reserve sampling duration: 360.37808911 seconds
+```
+
+</TabItem>
+
+<TabItem value="api">
+
+The `/rchash` endpoint has 3 parameters: `depth`, `anchor1`, and `anchor2`.
+For both anchor parameters, use the first 4 hex digits from your node's overlay address (which you can find from the `/addresses` endpoint). 
+For depth, use your node's `committedDepth` from the `/status` endpoint. 
+For nodes which do not use [reserve doubling](./staking.md#reserve-doubling), `committedDepth` is equal to `storageRadius`:
+
+```text
+/rchash/{depth}/{anchor1}/{anchor2}
+```
+
+:::info anchor parameter details
+
+- The anchor parameters must match the prefix bits of the node's overlay address
+  up to at least the current storage depth (with each hex digit equal to 4 bits).
+- The anchor parameters also must have an even number of digits.
+
+Therefore you can use the first four digits of your node's overlay address since
+it will work for depths up to depth 16, which will not be approached unless the
+depth increases up to depth 17, which is not likely to happen in the near future.
+If it does increase to depth 17, then the first 6 overlay digits should be used.
+:::
+
+```bash
+curl -sX GET http://localhost:1633/rchash/10/1e20/1e20 | jq
+```
+
+The response includes a `hash`, `proofs` (used by the redistribution smart contract),
+and `durationSeconds` which is the benchmark metric. Here is an example of a
+successful result:
+
+```json
+{
+  "hash": "a1d6e1700dff0c5259029c8a58904251855911eb298b45fab4b0c26d4de0fa5f",
+  "proofs": { "proof1": { ... }, "proof2": { ... }, "proofLast": { ... } },
+  "durationSeconds": 287.52
+}
+```
+
+</TabItem>
+</Tabs>
+
+
+The `durationSeconds` value should not exceed roughly 6 minutes (360 seconds).
+
+:::caution A single measurement is not a guarantee
+Sampling time scales with how full the node's reserve is within its radius, since the sampler walks every chunk in radius. 
+Reserve occupancy depends on network conditions rather than on anything the operator sets, so a result measured against a half-full reserve says little about the same node once the reserve fills up. 
+A node holding around 2M chunks can complete a sample in roughly half the time of one at the full default reserve capacity of about 4M chunks. 
+Aim for a comfortable margin below 360 seconds; a marginal pass is not enough.
+:::
+
+:::warning Slow results
+If `durationSeconds` is much longer than 360 seconds (for example, 1191 seconds / ~20 minutes), the node will likely fail to submit proofs in time during the redistribution game, resulting in missed rewards or freezing. 
+The sampler reads every chunk in radius from local storage, so disk and processor speed are typically the bottlenecks. 
+Upgrade to a faster SSD first, then consider a faster processor or more cores.
+:::
+
+If while running the `/rchash` command there is an evictions related error such
+as the one below, try running the call to the `/rchash` endpoint again.
+
+```text
+error: "level"="error" "logger"="node/storageincentives" "msg"="make sample" "error"="sampler: failed creating sample: sampler stopped due to ongoing evictions"
+```
+
+While evictions are a normal part of Bee's standard operation, the event of an
+eviction will interrupt the sampler process.
+
+### _/health_
+
+The `/health` endpoint provides a quick status check for your Bee node which simply indicates whether the node is operating or not. It is often used in tools like Docker and Kubernetes.
+
+```bash
+curl -s http://localhost:1633/health | jq
+```
+
+```json
+{
+  "status": "ok",
+  "version": "2.8.5-8e9bb914",
+  "apiVersion": "8.2.1"
+}
+```
+
+- `"status"` - "ok" if the server is responsive.
+- `"version"` - The version of your Bee node. You can find latest version by checking the [Bee github repo](https://github.com/ethersphere/bee).
+- `"apiVersion"`

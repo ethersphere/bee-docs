@@ -30,6 +30,7 @@ const docsLinks = [
   { name: 'Blog', href: `${SITE}/blog` },
   { name: 'GitHub', href: 'https://github.com/ethersphere' },
   { name: 'Edit these docs', href: 'https://github.com/ethersphere/bee-docs' },
+  { name: 'llms.txt', href: 'https://docs.ethswarm.org/llms.txt' },
 ];
 
 const community = [
