@@ -149,7 +149,7 @@ To buy a batch with bee-js or the API, size it for your data, or check its cost 
 | Error | What it means | Fix |
 |---|---|---|
 | `fetch failed` | swarm-cli can't reach the Bee API. | Check that Bee is running and serves its API at `http://localhost:1633`. |
-| `out of funds` (HTTP 400) | The node holds less xBZZ than the batch costs. | Send more xBZZ to the node, or buy a smaller or shorter batch. |
+| `You do not have enough BZZ to create this postage stamp.` | The node holds less xBZZ than the batch costs. | Send more xBZZ to the node, or buy a smaller or shorter batch. |
 
 ## How it works
 
